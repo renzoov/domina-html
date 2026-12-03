@@ -112,6 +112,7 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "02-carta-de-cafeteria",
     titulo: "Carta de cafetería y glosario",
     resumen: "Menú navegable por anclas internas, precios con listas de definición, recetas numeradas y notas de cata.",
+    intro: "Construye la carta completa de una cafetería de especialidad en estética Coffee Lab urbana. El CSS brutalista ya viene incluido en estilos.css; tú estructuras toda la navegación interna, listas de definición, glosario técnico y receta paso a paso en HTML5.",
     nivel: "facil",
     tamano: "ancho",
     pasos: 6,
@@ -122,7 +123,57 @@ export const PROYECTOS: ProyectoMeta[] = [
       "listas-y-tablas/listas-de-descripcion",
       "texto-y-jerarquia/enfasis-e-importancia"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Crea la cabecera (<header>) con el sello superior (.sello), el <h1> de la carta, el subtítulo (.sub) y un menú <nav aria-label=\"Secciones de la carta\"> cuyos cuatro enlaces apunten con anclas internas (#espresso, #filtrados, #origenes, #metodos) a cada sección.",
+        comprobar: "Recarga y haz clic en cada botón del menú superior: la página debe desplazarse hasta el id correspondiente cuando completes los siguientes pasos.",
+        pistas: [
+          "Los enlaces internos dentro de la misma página empiezan por # seguido exactamente del id de la sección destino.",
+          "Usa aria-label=\"Secciones de la carta\" en <nav> para distinguirlo en el árbol de accesibilidad."
+        ]
+      },
+      {
+        explicacion: "Construye la primera sección (<section id=\"espresso\">) con su <h2> y una lista de definición <dl> donde cada bebida va en <dt> (con una breve nota dentro de <span>) y su precio justo debajo en <dd>.",
+        comprobar: "Verás la tabla de precios alineada a dos columnas dentro del recuadro blanco con separadores discontinuos.",
+        pistas: [
+          "Cada par bebida-precio usa un <dt> seguido inmediatamente de su <dd>.",
+          "Envolver la descripción secundaria en <span> permite a estilos.css mostrarla debajo del nombre en tono gris."
+        ]
+      },
+      {
+        explicacion: "Añade la sección de filtrados (<section id=\"filtrados\">) utilizando <mark> para destacar las recomendaciones del día, junto a <strong> para valores clave y <em> para términos extranjeros como batch brew.",
+        comprobar: "Las frases dentro de <mark> resaltarán con el verde ácido característico del proyecto.",
+        pistas: [
+          "Usa <mark> únicamente para resaltar fragmentos relevantes hoy, no como sustituto genérico de negrita.",
+          "Recuerda asignar id=\"filtrados\" y aria-labelledby=\"t-filtrados\" a la sección."
+        ]
+      },
+      {
+        explicacion: "Crea la sección de orígenes (<section id=\"origenes\">) introduciendo abreviaturas técnicas con <abbr title=\"...\"> (SCA, RoR, m s. n. m.) y dos tarjetas <article> dentro de <div class=\"origenes-grid\">.",
+        comprobar: "Al pasar el ratón sobre las abreviaturas verás el subrayado grueso y el significado completo en el tooltip nativo del navegador.",
+        pistas: [
+          "El atributo title en <abbr> guarda el texto expandido completo de la sigla o unidad.",
+          "Mantén los encabezados de cada tarjeta de origen en <h3> para respetar la jerarquía bajo <h2>."
+        ]
+      },
+      {
+        explicacion: "Arma la sección de método V60 (<section id=\"metodos\">) con una lista ordenada <ol start=\"1\"> que enumere los 4 pasos de preparación y marque las duraciones con <time datetime=\"PT...\">.",
+        comprobar: "Los tiempos (40 segundos, 2 minutos, 2 minutos y 45 segundos) se mostrarán en bloques negros con texto verde ácido.",
+        pistas: [
+          "El formato ISO para duraciones en <time datetime> empieza con PT: por ejemplo PT40S o PT2M45S.",
+          "Cuando el orden altera el resultado (como una receta), corresponde <ol> en lugar de <ul>."
+        ]
+      },
+      {
+        explicacion: "Separa el cierre con <hr>, agrega la cita del tostador usando <blockquote cite=\"...\"> y <cite>, y cierra fuera de <main> con <footer> indicando el horario en <time> y un enlace #inicio para volver arriba.",
+        comprobar: "Al pulsar «Subir a la carta ↑» la vista regresará suavemente al inicio de <body id=\"inicio\">.",
+        pistas: [
+          "El separador <hr> representa un cambio temático horizontal entre secciones.",
+          "<footer> va fuera de <main>, justo antes de cerrar <div class=\"carta\">."
+        ]
+      }
+    ]
   },
   {
     numero: 3,
