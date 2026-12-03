@@ -430,17 +430,90 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "06-formulario-de-reserva",
     titulo: "Formulario completo de inscripción",
     resumen: "Registro multipaso en un solo documento con validación declarativa sin JS, teclados móviles, datalist y medidores.",
+    intro: "Construye el formulario presencial de Imprenta Sur en estética Cuaderno Nocturno (pizarra oscura y ámbar). El diseño adaptable y los estados visuales (:user-invalid, :user-valid) ya están listos en estilos.css; tú estructuras los bloques con <fieldset>, teclados móviles, <datalist>, medidores y validación nativa sin JavaScript en 8 pasos.",
     nivel: "avanzado",
     tamano: "ancho",
     pasos: 8,
     horas: "3",
+    puntos: [
+      "Bloques semánticos con <fieldset>/<legend>, <progress> y <meter>",
+      "Teclados móviles y accesibilidad con inputmode, enterkeyhint y autocomplete",
+      "Desplegable agrupado <optgroup>, sugerencias <datalist> y selección radio/checkbox",
+      "Validación nativa sin JS y botón secundario con formnovalidate"
+    ],
     temas: ["<fieldset>", "inputmode", "<datalist>", "formnovalidate"],
     lecciones: [
       "formularios-modernos/label-fieldset-legend",
       "formularios-modernos/teclados-moviles-inputmode-enterkeyhint",
       "formularios-modernos/validacion-nativa-sin-js"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Crea la cabecera editorial (<header class=\"cabecera\">) y debajo la sección <section class=\"indicadores\"> con dos medidores nativos: <progress id=\"progreso-ficha\" value=\"3\" max=\"3\"> para el estado del formulario y <meter id=\"cupo-grupo\" value=\"18\" min=\"0\" max=\"24\" low=\"8\" high=\"20\" optimum=\"12\"> para la ocupación.",
+        comprobar: "Verás aparecer las dos tarjetas superiores con barras nativas en ámbar y verde sobre fondo oscuro.",
+        pistas: [
+          "Usa <progress> para avance de una tarea y <meter> para magnitudes acotadas dentro de un rango (como plazas ocupadas).",
+          "Asocia siempre cada barra con su <label for=\"...\">."
+        ]
+      },
+      {
+        explicacion: "Dentro de <form class=\"ficha-form\">, añade el primer <fieldset> («1. Identidad y contacto») con tres campos enlazados por <label for>: nombre (required, minlength=\"3\", autocomplete=\"name\"), correo (type=\"email\" required) y teléfono (type=\"tel\", inputmode=\"tel\", pattern).",
+        comprobar: "Si escribes un correo incompleto y sales del campo, el borde se pondrá en coral por :user-invalid sin una sola línea de JS.",
+        pistas: [
+          "<legend> debe ser el primer hijo dentro de <fieldset>.",
+          "autocomplete=\"name\", \"email\" y \"tel\" facilitan el autorrelleno nativo del navegador."
+        ]
+      },
+      {
+        explicacion: "Construye el segundo <fieldset> («2. Código postal y fecha preferida») combinando inputmode=\"numeric\" + pattern=\"[0-9]{5}\" + maxlength=\"5\" en el código postal y type=\"date\" con min=\"2026-05-01\" max=\"2026-10-31\" required en la fecha.",
+        comprobar: "Al enfocar el código postal en móvil abrirá teclado numérico y el calendario limitará fechas fuera del rango permitido.",
+        pistas: [
+          "Para códigos postales usa type=\"text\" con inputmode=\"numeric\" en lugar de type=\"number\" para no perder ceros iniciales.",
+          "Los límites min y max en fechas deben ir en formato YYYY-MM-DD."
+        ]
+      },
+      {
+        explicacion: "Añade el tercer <fieldset> («3. Turno formativo y sede habitual») con un <select id=\"turno\" required> organizado con dos <optgroup> y un campo de texto vinculado mediante list=\"ciudades-taller\" a un <datalist> con cinco ciudades.",
+        comprobar: "Al escribir en «Ciudad desde la que asistes» aparecerá el desplegable de autocompletado nativo manteniendo escritura libre.",
+        pistas: [
+          "La primera opción del <select required> debe tener value=\"\" para que la validación exija elegir una opción real.",
+          "El atributo list en <input> debe coincidir exactamente con el id del <datalist>."
+        ]
+      },
+      {
+        explicacion: "Crea el cuarto <fieldset> («4. Modalidad práctica y equipamiento») con tres botones radio que compartan name=\"mesa\" y dos casillas checkbox independientes bajo name=\"extras\".",
+        comprobar: "Podrás elegir exactamente una estación de trabajo y marcar o desmarcar ambos extras.",
+        pistas: [
+          "Compartir el mismo name=\"mesa\" vincula las opciones de radio como selección excluyente.",
+          "Envolver el <input> dentro de <label class=\"check-item\"> amplía toda la línea como área clicable."
+        ]
+      },
+      {
+        explicacion: "Construye el quinto <fieldset> («5. Experiencia previa y confirmación») con <textarea rows=\"3\" maxlength=\"320\">, un <input type=\"file\" accept=\".pdf,image/png,image/jpeg\"> y la casilla de aceptación legal obligatoria (required).",
+        comprobar: "Si intentas confirmar sin marcar la casilla final, el navegador mostrará el aviso nativo sobre el checkbox.",
+        pistas: [
+          "Usa enterkeyhint=\"done\" en el <textarea> o campos finales para adaptar la tecla Enter en teclados móviles.",
+          "accept filtra tipos MIME y extensiones recomendadas en el selector de archivos."
+        ]
+      },
+      {
+        explicacion: "Agrega debajo el bloque <div id=\"estado-envio\" class=\"estado\"> con un elemento semántico <output name=\"resumen\" for=\"nombre correo turno\"> explicando el comportamiento de envío y validación.",
+        comprobar: "Aparecerá el recuadro informativo inferior justo encima de los botones de acción.",
+        pistas: [
+          "El atributo for de <output> enumera separados por espacio los id de los campos relacionados.",
+          "Identificar el bloque con id=\"estado-envio\" coincide con action=\"#estado-envio\" del formulario."
+        ]
+      },
+      {
+        explicacion: "Cierra el formulario con <div class=\"acciones\"> y tres botones diferenciados: «Guardar borrador» (type=\"submit\" formnovalidate), «Limpiar ficha» (type=\"reset\") y «Confirmar inscripción» (type=\"submit\").",
+        comprobar: "Pulsa «Confirmar inscripción» con campos vacíos para ver las validaciones nativas, y luego pulsa «Guardar borrador» para comprobar que formnovalidate las omite.",
+        pistas: [
+          "formnovalidate solo surte efecto en botones o inputs de tipo submit.",
+          "El botón primario va al final en desktop para alinearse a la derecha siguiendo el orden natural de lectura."
+        ]
+      }
+    ]
   },
   {
     numero: 7,
