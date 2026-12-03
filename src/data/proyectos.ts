@@ -264,17 +264,82 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "04-portada-con-buscador",
     titulo: "Portada documental con buscador",
     resumen: "Portada de revista con skip link accesible, landmarks completos, buscador nativo y enlaces externos seguros.",
+    intro: "Maqueta la portada de la revista documental Hemeroteca Meridiano en estética Gaceta Nórdica (papel frío, tinta negra y azul cobalto). El CSS editorial ya viene listo en estilos.css; tú construyes los landmarks principales, el enlace accesible de salto, el buscador nativo con <search> y los enlaces externos seguros.",
     nivel: "intermedio",
     tamano: "ancho",
     pasos: 7,
     horas: "2",
+    puntos: [
+      "Enlace skip link para saltar directo al <main> desde el teclado",
+      "Landmarks completos: <header>, <nav>, <search>, <main>, <aside> y <footer>",
+      "Artículos con fechas <time> y jerarquía continua <h1> → <h2> → <h3>",
+      "Enlaces externos protegidos con target=\"_blank\" rel=\"noopener noreferrer\""
+    ],
     temas: ["<search>", "skip link", "<article>", "noopener"],
     lecciones: [
       "semantica-estructural/landmarks-principales",
       "semantica-estructural/elemento-search-y-maquetacion",
       "enlaces-y-navegacion/enlaces-especiales-y-skip-links"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Coloca al principio el enlace accesible .skip-link apuntando a #contenido y crea la cabecera <header class=\"cabecera\"> con el antetítulo (.cabecera-edicion), el <h1> de la revista y la bajada introductoria.",
+        comprobar: "Al abrir index.html y pulsar la tecla Tab una vez, verás aparecer arriba a la izquierda el botón «Saltar al contenido principal» en azul cobalto.",
+        pistas: [
+          "El skip link debe ser el primer elemento enfocable dentro del documento para ayudar a quienes navegan con teclado.",
+          "Apunta con href=\"#contenido\" al <main id=\"contenido\" tabindex=\"-1\"> que ya espera más abajo."
+        ]
+      },
+      {
+        explicacion: "Construye la barra <nav class=\"navegacion\" aria-label=\"Secciones de la portada\"> con cuatro enlaces por ancla (#top, #destacado, #archivo, #recursos) y marca el actual con aria-current=\"page\".",
+        comprobar: "El enlace «Portada» aparecerá resaltado con fondo oscuro mientras el resto muestra hover en cobalto.",
+        pistas: [
+          "aria-current=\"page\" indica a lectores de pantalla y CSS cuál es la vista activa sin depender solo del color.",
+          "Usa aria-label en <nav> para identificar la región de navegación principal."
+        ]
+      },
+      {
+        explicacion: "Añade el landmark nativo <search class=\"buscador\"> envolviendo un <form class=\"buscador-form\" action=\"#archivo\" method=\"get\"> con <label for=\"consulta\">, <input id=\"consulta\" type=\"search\"> y <button type=\"submit\">.",
+        comprobar: "Verás la caja blanca del buscador con su campo de texto y botón azul cobalto alineados a la derecha.",
+        pistas: [
+          "En HTML moderno, <search> representa directamente la región semántica de búsqueda sin necesidad de role=\"search\".",
+          "Conecta siempre el <label for=\"consulta\"> con el id=\"consulta\" del campo."
+        ]
+      },
+      {
+        explicacion: "Dentro de <main id=\"contenido\">, crea la primera sección (<section id=\"destacado\" aria-labelledby=\"t-destacado\">) con su <h2> y el reportaje central dentro de <article class=\"cronica-principal\"> usando <time datetime=\"...\">.",
+        comprobar: "Aparecerá la tarjeta principal con borde negro marcado sobre el bloque izquierdo de la gaceta.",
+        pistas: [
+          "El h2 lleva id=\"t-destacado\" y el titular de la crónica usa <h3> para mantener la jerarquía.",
+          "Usa formato ISO en datetime (como datetime=\"2026-04-12\" o \"1912\")."
+        ]
+      },
+      {
+        explicacion: "Crea debajo la sección de archivo (<section id=\"archivo\" aria-labelledby=\"t-archivo\">) y coloca dentro de <div class=\"rejilla-cronicas\"> tres fichas <article class=\"ficha\"> con categoría, fecha <time>, título <h3>, resumen y enlace.",
+        comprobar: "Las tres fichas se organizarán automáticamente en una cuadrícula de tres columnas en pantalla ancha.",
+        pistas: [
+          "Cada <article> agrupa contenido independiente con su propia cabecera <h3> y fecha.",
+          "En pantallas pequeñas CSS pasa de 3 columnas a 1 automáticamente."
+        ]
+      },
+      {
+        explicacion: "Fuera de </main> pero dentro de .cuerpo, añade <aside id=\"recursos\" class=\"lateral\" aria-labelledby=\"t-recursos\"> con una lista de archivos aliados cuyos enlaces externos usen target=\"_blank\" y rel=\"noopener noreferrer\".",
+        comprobar: "Verás el bloque lateral azul grisáceo a la derecha con los tres enlaces externos y su icono ↗ acompañado de aviso textual.",
+        pistas: [
+          "rel=\"noopener noreferrer\" evita que la pestaña abierta acceda a window.opener y protege el origen de la petición.",
+          "Avisar en el texto o con aria-hidden en el símbolo ayuda a anunciar cuándo un enlace abre una pestaña nueva."
+        ]
+      },
+      {
+        explicacion: "Cierra la portada con <footer class=\"pie\"> incluyendo el correo editorial dentro de <address> y un enlace .volver hacia #top.",
+        comprobar: "Al hacer clic en «Volver arriba ↑» regresarás suavemente a la cabecera superior.",
+        pistas: [
+          "<footer> va fuera de .cuerpo, justo al final de <div class=\"pagina\">.",
+          "Usa <address> para los datos de contacto de la redacción."
+        ]
+      }
+    ]
   },
   {
     numero: 5,
