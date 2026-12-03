@@ -1,0 +1,1217 @@
+---
+import CodeBlock from "./CodeBlock.astro";
+import { highlightHtml } from "../utils/highlightHtml";
+
+export interface QuizQuestion {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface OrderExercise {
+  title: string;
+  instruction: string;
+  items: string[];
+  correctOrder: number[];
+  explanation: string;
+}
+
+export interface DetectiveExercise {
+  title: string;
+  symptom: string;
+  lines: string[];
+  bugLineIndex: number;
+  hint: string;
+  fixes: string[];
+  correctFixIndex: number;
+  explanation: string;
+}
+
+export interface LabRule {
+  label: string;
+  type: "selector" | "forbidSelector" | "attr" | "text" | "doctype" | "countAtLeast";
+  selector?: string;
+  attr?: string;
+  value?: string;
+  expectedText?: string;
+  min?: number;
+}
+
+export interface LabExercise {
+  title: string;
+  instruction: string;
+  initialCode: string;
+  rules: LabRule[];
+  hints: string[];
+  solution: string;
+  solutionNote: string;
+}
+
+export interface LessonExercises {
+  topicId: string;
+  quiz: {
+    title: string;
+    questions: QuizQuestion[];
+  };
+  order: OrderExercise;
+  detective: DetectiveExercise;
+  lab: LabExercise;
+}
+
+interface Props {
+  exercises: LessonExercises;
+}
+
+const { exercises } = Astro.props;
+const labInitialHighlighted = highlightHtml(exercises.lab.initialCode);
+const tabs = [
+  { key: "quiz", label: "Autoevaluación" },
+  { key: "order", label: "Ordenar" },
+  { key: "detective", label: "Detective" },
+  { key: "lab", label: "Laboratorio" }
+] as const;
+---
+
+<section
+  class="practice-panel"
+  aria-labelledby="practica-titulo"
+  data-practice-suite
+  data-topic-id={exercises.topicId}
+  data-exercises={JSON.stringify(exercises)}
+>
+  <header class="practice-header">
+    <div class="practice-title-row">
+      <svg class="practice-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </svg>
+      <h2 id="practica-titulo">¡A practicar!</h2>
+    </div>
+    <span class="practice-status" data-suite-status>0/4 resueltos</span>
+  </header>
+
+  <nav class="practice-tabs" role="tablist" aria-label="Retos de la lección">
+    {tabs.map((t, i) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={i === 0 ? "true" : "false"}
+        class:list={["ptab", { active: i === 0 }]}
+        data-tab-target={t.key}
+      >
+        <span class="ptab-dot" data-tab-dot={t.key} aria-hidden="true"></span>
+        <span>{t.label}</span>
+      </button>
+    ))}
+  </nav>
+
+  <div class="practice-body">
+    <!-- 1. Autoevaluacion (pregunta por pregunta) -->
+    <article class="ex-pane" data-ex-pane="quiz" data-ex-block="quiz">
+      <div class="ex-head">
+        <span class="ex-pill">Autoevaluación</span>
+        <span class="badge" data-ex-badge="quiz">Pendiente</span>
+      </div>
+      <h3>{exercises.quiz.title}</h3>
+      <p class="ex-desc">Elige una respuesta en cada pregunta. Si fallas, puedes volver a intentarlo.</p>
+
+      <div class="quiz-stage">
+        {exercises.quiz.questions.map((q, qi) => (
+          <fieldset class="quiz-q" data-quiz-q={qi} hidden={qi !== 0}>
+            <legend>{q.prompt}</legend>
+            <div class="quiz-options">
+              {q.options.map((opt, oi) => (
+                <button
+                  type="button"
+                  class="quiz-opt"
+                  data-quiz-opt
+                  data-qi={qi}
+                  data-oi={oi}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+            <p class="ex-feedback" data-quiz-feedback={qi} hidden></p>
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="quiz-footer">
+        <div class="quiz-progress-group">
+          <span class="quiz-counter" data-quiz-counter>
+            Pregunta 1 de {exercises.quiz.questions.length}
+          </span>
+          <div class="quiz-dots" role="group" aria-label="Selector de pregunta">
+            {exercises.quiz.questions.map((_, qi) => (
+              <button
+                type="button"
+                class:list={["qdot", { active: qi === 0 }]}
+                data-quiz-dot={qi}
+                aria-label={`Ir a pregunta ${qi + 1}`}
+              ></button>
+            ))}
+          </div>
+        </div>
+
+        <div class="quiz-nav-btns">
+          <button type="button" class="btn btn-secondary btn-sm" data-quiz-prev hidden>
+            ← Anterior
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-quiz-next>
+            Siguiente pregunta →
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Ordena la estructura -->
+    <article class="ex-pane" data-ex-pane="order" data-ex-block="order" hidden>
+      <div class="ex-head">
+        <span class="ex-pill">Ordena la estructura</span>
+        <span class="badge" data-ex-badge="order">Pendiente</span>
+      </div>
+      <h3>{exercises.order.title}</h3>
+      <p class="ex-desc">{exercises.order.instruction}</p>
+
+      <ol class="order-list" data-order-list>
+        {exercises.order.items.map((item, idx) => (
+          <li class="order-item" data-orig-idx={idx}>
+            <code class="order-code" set:html={highlightHtml(item)} />
+            <div class="order-controls">
+              <button type="button" class="move-btn" data-move="up" aria-label={`Subir línea ${idx + 1}`}>↑</button>
+              <button type="button" class="move-btn" data-move="down" aria-label={`Bajar línea ${idx + 1}`}>↓</button>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="ex-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-order-check>Comprobar el orden</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-next-tab="detective">Ir a Detective →</button>
+      </div>
+      <p class="ex-feedback" data-order-feedback hidden></p>
+    </article>
+
+    <!-- 3. Detective -->
+    <article class="ex-pane" data-ex-pane="detective" data-ex-block="detective" hidden>
+      <div class="ex-head">
+        <span class="ex-pill">Detective de marcado</span>
+        <span class="badge" data-ex-badge="detective">Pendiente</span>
+      </div>
+      <h3>{exercises.detective.title}</h3>
+      <p class="ex-desc">{exercises.detective.symptom}</p>
+
+      <div class="detective-step">
+        <p class="step-label">Paso 1: toca la línea que causa el problema.</p>
+        <div class="code-lines" role="group" aria-label="Líneas de código para inspeccionar">
+          {exercises.detective.lines.map((line, li) => (
+            <button type="button" class="code-line-btn" data-detective-line={li}>
+              <span class="line-num">{li + 1}</span>
+              <code set:html={highlightHtml(line)} />
+            </button>
+          ))}
+        </div>
+        <div class="detective-tools">
+          <button type="button" class="btn btn-secondary btn-sm" data-detective-hint-btn>Ver pista</button>
+          <span class="hint-text" data-detective-hint hidden>{exercises.detective.hint}</span>
+        </div>
+        <p class="ex-feedback" data-detective-line-feedback hidden></p>
+      </div>
+
+      <div class="detective-step" data-detective-step2 hidden>
+        <p class="step-label">Paso 2: elige cómo corregirlo correctamente.</p>
+        <div class="quiz-options">
+          {exercises.detective.fixes.map((fix, fi) => (
+            <button type="button" class="quiz-opt" data-detective-fix={fi}>
+              {fix}
+            </button>
+          ))}
+        </div>
+        <p class="ex-feedback" data-detective-fix-feedback hidden></p>
+      </div>
+    </article>
+
+    <!-- 4. Laboratorio en vivo -->
+    <article class="ex-pane" data-ex-pane="lab" data-ex-block="lab" hidden>
+      <div class="ex-head">
+        <span class="ex-pill">Laboratorio en vivo</span>
+        <span class="badge" data-ex-badge="lab">Pendiente</span>
+      </div>
+      <h3>{exercises.lab.title}</h3>
+      <p class="ex-desc">{exercises.lab.instruction}</p>
+
+      <div class="lab-stack">
+        <div class="lab-editor-wrap">
+          <div class="lab-col-head">
+            <div class="ide-title">
+              <span class="ide-dots" aria-hidden="true">
+                <span class="ide-dot dot-red"></span>
+                <span class="ide-dot dot-amber"></span>
+                <span class="ide-dot dot-cobalt"></span>
+              </span>
+              <span class="ide-filename">practica.html</span>
+            </div>
+            <button
+              type="button"
+              class="copy-btn"
+              data-lab-copy
+              aria-label="Copiar tu código del laboratorio"
+            >
+              <svg class="copy-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <svg class="check-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-copy-label>Copiar</span>
+            </button>
+          </div>
+          <label for={`lab-ed-${exercises.topicId}`} class="sr-only">Editor HTML del laboratorio</label>
+          <div class="ide-editor-scroll lab-code-scroll">
+            <div class="ide-editor-stage">
+              <pre class="ide-hl-backdrop" aria-hidden="true" data-lab-hl set:html={labInitialHighlighted}></pre>
+              <textarea
+                id={`lab-ed-${exercises.topicId}`}
+                class="ide-textarea lab-textarea"
+                spellcheck="false"
+                rows="8"
+                data-lab-editor
+              >{exercises.lab.initialCode}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-side">
+          <div class="lab-col-head">
+            <span>Lo que debe cumplir</span>
+            <span data-lab-score>0/{exercises.lab.rules.length}</span>
+          </div>
+          <ul class="lab-checklist" data-lab-checklist>
+            {exercises.lab.rules.map((r, ri) => (
+              <li class="lab-rule" data-lab-rule={ri}>
+                <span class="rule-dot" aria-hidden="true"></span>
+                <span>{r.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="lab-col-head" style="border-top: 1.5px solid var(--border);">
+            <span>Vista previa</span>
+            <span>Navegador</span>
+          </div>
+          <div class="lab-frame" role="region" aria-label="Vista previa del laboratorio" data-lab-frame></div>
+        </div>
+      </div>
+
+      <div class="ex-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-lab-hint-btn>
+          Pista (0/{exercises.lab.hints.length})
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-lab-solution-btn>
+          Ver solución
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-lab-reset-btn>
+          Restaurar
+        </button>
+      </div>
+
+      <p class="ex-feedback" data-lab-hint-box hidden></p>
+      <div class="lab-solution" data-lab-solution hidden>
+        <CodeBlock code={exercises.lab.solution} filename="solucion.html" badge="Solución" />
+        <p class="solution-note">{exercises.lab.solutionNote}</p>
+      </div>
+    </article>
+  </div>
+
+  <footer class="practice-footer">
+    <p class="practice-foot-note">Resuelve los 4 retos para marcar la lección como completada.</p>
+    <div class="foot-bars" aria-hidden="true">
+      {tabs.map((t, i) => (
+        <span class:list={["foot-bar", { active: i === 0 }]} data-foot-bar={t.key}></span>
+      ))}
+    </div>
+  </footer>
+</section>
+
+<script>
+  import { highlightHtml, wireCopyButton } from "../utils/highlightHtml";
+
+  const PROGRESS_KEY = "domina-html-progress-v1";
+
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveTopicState(topicId, state) {
+    const all = loadProgress();
+    all[topicId] = {
+      ...state,
+      completed: Boolean(state.quiz && state.order && state.detective && state.lab),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+    } catch {}
+    window.dispatchEvent(new CustomEvent("domina-progress-updated"));
+  }
+
+  function renderLabPreview(host, code) {
+    const safeCode = code.replace(/<script[\s\S]*?<\/script>/gi, "");
+    const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bg = isDark ? "#192236" : "#EBE3D2";
+    const ink = isDark ? "#ECE6D8" : "#193A8A";
+    const border = isDark ? "#4D6BB3" : "#193A8A";
+    shadow.innerHTML = `<style>
+      :host { display: block; padding: 10px; min-height: 100%; background: ${bg}; color: ${ink}; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+      * { box-sizing: border-box; }
+      h1, h2, h3 { margin: 0 0 6px; color: ${ink}; }
+      p { margin: 0 0 6px; }
+      :is(header, nav, main, footer, section, article, search):not([popover]):not([hidden]) { display: block; border: 1px dashed ${border}; padding: 6px 8px; margin-bottom: 6px; border-radius: 4px; }
+      [popover]:not(:popover-open), dialog:not([open]), [hidden] { display: none; }
+      input, button, select, textarea { font: inherit; }
+    </style>${safeCode}`;
+  }
+
+  function checkRule(rule, rawCode, doc) {
+    switch (rule.type) {
+      case "doctype":
+        return /<!doctype\s+html>/i.test(rawCode);
+      case "selector":
+        return Boolean(rule.selector && doc.querySelector(rule.selector));
+      case "forbidSelector":
+        return Boolean(rule.selector && !doc.querySelector(rule.selector));
+      case "countAtLeast":
+        return Boolean(rule.selector && doc.querySelectorAll(rule.selector).length >= (rule.min || 1));
+      case "attr": {
+        if (!rule.selector || !rule.attr) return false;
+        const els = [...doc.querySelectorAll(rule.selector)];
+        return els.some((el) => {
+          const val = el.getAttribute(rule.attr);
+          if (val === null) return false;
+          return rule.value !== undefined ? val.trim().toLowerCase() === rule.value.toLowerCase() : val.trim().length > 0;
+        });
+      }
+      case "text": {
+        if (!rule.selector || !rule.expectedText) return false;
+        const els = [...doc.querySelectorAll(rule.selector)];
+        const needle = rule.expectedText.toLowerCase();
+        return els.some((el) => (el.textContent || "").toLowerCase().includes(needle));
+      }
+      default:
+        return false;
+    }
+  }
+
+  document.querySelectorAll("[data-practice-suite]").forEach((root) => {
+    const topicId = root.getAttribute("data-topic-id") || "";
+    const data = JSON.parse(root.getAttribute("data-exercises") || "{}");
+    const saved = loadProgress()[topicId] || {};
+    const state = {
+      quiz: Boolean(saved.quiz),
+      order: Boolean(saved.order),
+      detective: Boolean(saved.detective),
+      lab: Boolean(saved.lab)
+    };
+
+    // Cambio entre los 4 retos
+    const tabBtns = [...root.querySelectorAll("[data-tab-target]")];
+    const panes = [...root.querySelectorAll("[data-ex-pane]")];
+    const footBars = [...root.querySelectorAll("[data-foot-bar]")];
+
+    function activateTab(key) {
+      tabBtns.forEach((b) => {
+        const isMatch = b.getAttribute("data-tab-target") === key;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-selected", String(isMatch));
+      });
+      panes.forEach((p) => {
+        p.hidden = p.getAttribute("data-ex-pane") !== key;
+      });
+      footBars.forEach((fb) => {
+        fb.classList.toggle("active", fb.getAttribute("data-foot-bar") === key);
+      });
+    }
+
+    tabBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.getAttribute("data-tab-target");
+        if (key) activateTab(key);
+      });
+    });
+
+    root.querySelectorAll("[data-next-tab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.getAttribute("data-next-tab");
+        if (key) activateTab(key);
+      });
+    });
+
+    function refreshBadges() {
+      let count = 0;
+      ["quiz", "order", "detective", "lab"].forEach((k) => {
+        const badge = root.querySelector(`[data-ex-badge="${k}"]`);
+        const dot = root.querySelector(`[data-tab-dot="${k}"]`);
+        const fbar = root.querySelector(`[data-foot-bar="${k}"]`);
+        const ok = Boolean(state[k]);
+        if (ok) count++;
+        if (badge) {
+          badge.textContent = ok ? "Resuelto" : "Pendiente";
+          badge.classList.toggle("badge-ok", ok);
+        }
+        if (dot) dot.classList.toggle("done", ok);
+        if (fbar) fbar.classList.toggle("done", ok);
+      });
+      const status = root.querySelector("[data-suite-status]");
+      if (status) status.textContent = `${count}/4 resueltos`;
+    }
+
+    function markSolved(key) {
+      state[key] = true;
+      refreshBadges();
+      saveTopicState(topicId, state);
+    }
+
+    // 1. Quiz pregunta por pregunta
+    const totalQ = data.quiz?.questions?.length || 0;
+    const qSolved = new Set();
+    let currentQ = 0;
+    const qFieldsets = [...root.querySelectorAll("[data-quiz-q]")];
+    const qDots = [...root.querySelectorAll("[data-quiz-dot]")];
+    const qCounter = root.querySelector("[data-quiz-counter]");
+    const qPrev = root.querySelector("[data-quiz-prev]");
+    const qNext = root.querySelector("[data-quiz-next]");
+
+    function showQuestion(idx) {
+      currentQ = Math.max(0, Math.min(totalQ - 1, idx));
+      qFieldsets.forEach((fs, i) => {
+        fs.hidden = i !== currentQ;
+      });
+      qDots.forEach((d, i) => {
+        d.classList.toggle("active", i === currentQ);
+        d.classList.toggle("done", qSolved.has(i));
+      });
+      if (qCounter) qCounter.textContent = `Pregunta ${currentQ + 1} de ${totalQ}`;
+      if (qPrev) qPrev.hidden = currentQ === 0;
+      if (qNext) {
+        if (currentQ === totalQ - 1) {
+          qNext.textContent = "Ir a Ordenar →";
+        } else {
+          qNext.textContent = "Siguiente pregunta →";
+        }
+      }
+    }
+
+    qDots.forEach((d) => {
+      d.addEventListener("click", () => {
+        showQuestion(Number(d.getAttribute("data-quiz-dot") || 0));
+      });
+    });
+
+    qPrev?.addEventListener("click", () => showQuestion(currentQ - 1));
+    qNext?.addEventListener("click", () => {
+      if (currentQ < totalQ - 1) {
+        showQuestion(currentQ + 1);
+      } else {
+        activateTab("order");
+      }
+    });
+
+    root.querySelectorAll("[data-quiz-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qi = Number(btn.getAttribute("data-qi"));
+        const oi = Number(btn.getAttribute("data-oi"));
+        const q = data.quiz.questions[qi];
+        const fieldset = root.querySelector(`[data-quiz-q="${qi}"]`);
+        const fb = root.querySelector(`[data-quiz-feedback="${qi}"]`);
+        fieldset?.querySelectorAll("[data-quiz-opt]").forEach((b) => {
+          b.classList.remove("is-correct", "is-wrong");
+        });
+        const isCorrect = oi === q.correctIndex;
+        btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `ex-feedback ${isCorrect ? "ok" : "err"}`;
+          fb.textContent = isCorrect ? `Correcto. ${q.explanation}` : "No exactamente. Prueba otra opción.";
+        }
+        if (isCorrect) {
+          qSolved.add(qi);
+          showQuestion(currentQ);
+          if (qSolved.size === totalQ) markSolved("quiz");
+        }
+      });
+    });
+
+    showQuestion(0);
+
+    // 2. Order
+    const orderList = root.querySelector("[data-order-list]");
+    orderList?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-move]");
+      if (!btn) return;
+      const li = btn.closest(".order-item");
+      if (!li) return;
+      if (btn.getAttribute("data-move") === "up" && li.previousElementSibling) {
+        orderList.insertBefore(li, li.previousElementSibling);
+      } else if (btn.getAttribute("data-move") === "down" && li.nextElementSibling) {
+        orderList.insertBefore(li.nextElementSibling, li);
+      }
+    });
+
+    root.querySelector("[data-order-check]")?.addEventListener("click", () => {
+      const current = [...root.querySelectorAll(".order-item")].map((li) =>
+        Number(li.getAttribute("data-orig-idx"))
+      );
+      const ok = current.every((v, i) => v === data.order.correctOrder[i]);
+      const fb = root.querySelector("[data-order-feedback]");
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `ex-feedback ${ok ? "ok" : "err"}`;
+        fb.textContent = ok
+          ? `¡Orden exacto! ${data.order.explanation}`
+          : "Todavía no coincide. Revisa qué etiqueta debe envolver o preceder a las demás.";
+      }
+      if (ok) markSolved("order");
+    });
+
+    // 3. Detective
+    const step2 = root.querySelector("[data-detective-step2]");
+    const hintBtn = root.querySelector("[data-detective-hint-btn]");
+    const hintText = root.querySelector("[data-detective-hint]");
+    hintBtn?.addEventListener("click", () => {
+      if (hintText) hintText.hidden = false;
+    });
+
+    root.querySelectorAll("[data-detective-line]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const li = Number(btn.getAttribute("data-detective-line"));
+        const ok = li === data.detective.bugLineIndex;
+        root.querySelectorAll("[data-detective-line]").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
+        btn.classList.add(ok ? "is-correct" : "is-wrong");
+        const fb = root.querySelector("[data-detective-line-feedback]");
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `ex-feedback ${ok ? "ok" : "err"}`;
+          fb.textContent = ok
+            ? `Bien visto: la línea ${li + 1} es el origen del fallo. Ahora elige el arreglo.`
+            : `La línea ${li + 1} está bien. Busca dónde falla la etiqueta o su atributo.`;
+        }
+        if (ok && step2) step2.hidden = false;
+      });
+    });
+
+    root.querySelectorAll("[data-detective-fix]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fi = Number(btn.getAttribute("data-detective-fix"));
+        const ok = fi === data.detective.correctFixIndex;
+        root.querySelectorAll("[data-detective-fix]").forEach((b) => b.classList.remove("is-correct", "is-wrong"));
+        btn.classList.add(ok ? "is-correct" : "is-wrong");
+        const fb = root.querySelector("[data-detective-fix-feedback]");
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `ex-feedback ${ok ? "ok" : "err"}`;
+          fb.textContent = ok ? `¡Resuelto! ${data.detective.explanation}` : "Ese cambio no corrige el problema raíz.";
+        }
+        if (ok) markSolved("detective");
+      });
+    });
+
+    // 4. Lab
+    const labEditor = root.querySelector("[data-lab-editor]");
+    const labHl = root.querySelector("[data-lab-hl]");
+    const labCopyBtn = root.querySelector("[data-lab-copy]");
+    const labFrame = root.querySelector("[data-lab-frame]");
+    const labScore = root.querySelector("[data-lab-score]");
+    const labHintBtn = root.querySelector("[data-lab-hint-btn]");
+    const labHintBox = root.querySelector("[data-lab-hint-box]");
+    const labSolBtn = root.querySelector("[data-lab-solution-btn]");
+    const labSolBox = root.querySelector("[data-lab-solution]");
+    const labResetBtn = root.querySelector("[data-lab-reset-btn]");
+    let hintCount = 0;
+
+    wireCopyButton(labCopyBtn, () => labEditor?.value || "");
+
+    function validateLab() {
+      if (!labEditor || !labFrame) return;
+      const code = labEditor.value;
+      if (labHl) labHl.innerHTML = highlightHtml(code);
+      const doc = new DOMParser().parseFromString(code, "text/html");
+      let passed = 0;
+      data.lab.rules.forEach((rule, idx) => {
+        const ok = checkRule(rule, code, doc);
+        const li = root.querySelector(`[data-lab-rule="${idx}"]`);
+        if (li) li.classList.toggle("passed", ok);
+        if (ok) passed++;
+      });
+      if (labScore) labScore.textContent = `${passed}/${data.lab.rules.length}`;
+      renderLabPreview(labFrame, code);
+      if (passed === data.lab.rules.length) markSolved("lab");
+    }
+
+    labEditor?.addEventListener("input", validateLab);
+    labHintBtn?.addEventListener("click", () => {
+      if (hintCount < data.lab.hints.length) {
+        hintCount++;
+        if (labHintBox) {
+          labHintBox.hidden = false;
+          labHintBox.className = "ex-feedback ok";
+          labHintBox.textContent = `Pista ${hintCount}: ${data.lab.hints[hintCount - 1]}`;
+        }
+        labHintBtn.textContent = `Pista (${hintCount}/${data.lab.hints.length})`;
+      }
+    });
+    labSolBtn?.addEventListener("click", () => {
+      if (labSolBox) labSolBox.hidden = !labSolBox.hidden;
+    });
+    labResetBtn?.addEventListener("click", () => {
+      if (labEditor) {
+        labEditor.value = data.lab.initialCode;
+        validateLab();
+      }
+    });
+
+    const themeObs = new MutationObserver(validateLab);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    refreshBadges();
+    validateLab();
+  });
+</script>
+
+<style>
+  .practice-panel {
+    border: 2.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface-pressed);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .practice-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .practice-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .practice-header h2 {
+    font-size: 1.55rem;
+  }
+
+  .practice-status {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.62rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    white-space: nowrap;
+  }
+
+  .practice-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5px;
+    border-bottom: 2px solid var(--border);
+    background: var(--border-soft);
+  }
+
+  .ptab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.56rem 0.5rem;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ptab:hover {
+    background: var(--cobalt-tint);
+    color: var(--ink-strong);
+  }
+
+  .ptab.active {
+    background: var(--surface);
+    color: var(--ink-strong);
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+
+  .ptab-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .ptab-dot.done {
+    border-color: var(--ok);
+    background: var(--ok);
+  }
+
+  .practice-body {
+    padding: 1.15rem 1.15rem 1rem;
+  }
+
+  .ex-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .ex-pane[hidden] {
+    display: none;
+  }
+
+  .ex-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ex-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border: 1.5px solid var(--ok);
+    color: var(--ok);
+    background: var(--ok-tint);
+    border-radius: 4px;
+  }
+
+  .ex-pane h3 {
+    font-size: 1.45rem;
+  }
+
+  .ex-desc {
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .quiz-q {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .quiz-q[hidden] {
+    display: none;
+  }
+
+  .quiz-q legend {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-strong);
+    padding: 0;
+    margin-bottom: 0.65rem;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .quiz-opt {
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    padding: 0.62rem 0.85rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-strong);
+    cursor: pointer;
+    line-height: 1.38;
+  }
+
+  .quiz-opt:hover {
+    background: var(--cobalt-tint);
+  }
+
+  .quiz-opt.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-tint);
+  }
+
+  .quiz-opt.is-wrong {
+    border-color: var(--accent);
+    background: var(--warn-tint);
+  }
+
+  .quiz-footer {
+    margin-top: 0.45rem;
+    padding-top: 0.75rem;
+    border-top: 1.5px dashed var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .quiz-progress-group {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .quiz-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
+
+  .quiz-dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .qdot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .qdot.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--warn-tint);
+  }
+
+  .qdot.done {
+    border-color: var(--ok);
+    background: var(--ok);
+  }
+
+  .quiz-nav-btns {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .order-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.65rem;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 4px;
+  }
+
+  .order-code {
+    font-size: 0.8rem;
+    color: var(--ink-strong);
+    word-break: break-word;
+  }
+
+  .order-controls {
+    display: flex;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .move-btn {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-strong);
+    border-radius: 3px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .move-btn:hover {
+    background: var(--accent-fill);
+    color: var(--accent-fill-ink);
+  }
+
+  .detective-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .step-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink-strong);
+  }
+
+  .code-lines {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--code-bg);
+  }
+
+  .code-line-btn {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.44rem 0.7rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--ink-strong);
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .code-line-btn:last-child {
+    border-bottom: 0;
+  }
+
+  .code-line-btn:hover {
+    background: var(--cobalt-tint);
+  }
+
+  .code-line-btn.is-correct {
+    background: var(--ok-tint);
+  }
+
+  .code-line-btn.is-wrong {
+    background: var(--warn-tint);
+  }
+
+  .line-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    min-width: 1.1rem;
+  }
+
+  .detective-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hint-text {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .lab-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .lab-editor-wrap,
+  .lab-side {
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .lab-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.44rem 0.7rem;
+    background: var(--surface-pressed);
+    border-bottom: 1.5px dashed var(--border-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .lab-code-scroll {
+    min-height: 175px;
+    max-height: 240px;
+    padding: 0;
+  }
+
+  .lab-code-scroll :global(.ide-hl-backdrop),
+  .lab-code-scroll :global(.ide-textarea) {
+    padding: 0.75rem;
+  }
+
+  .lab-code-scroll :global(.ide-hl-backdrop) {
+    background: var(--code-bg);
+  }
+
+  .lab-checklist {
+    list-style: none;
+    padding: 0.6rem 0.75rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background: var(--surface);
+  }
+
+  .lab-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .rule-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--border-soft);
+    flex-shrink: 0;
+  }
+
+  .lab-rule.passed {
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .lab-rule.passed .rule-dot {
+    border-color: var(--ok);
+    background: var(--ok);
+  }
+
+  .lab-frame {
+    width: 100%;
+    min-height: 105px;
+    background: var(--surface);
+  }
+
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ex-feedback {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 0.75rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--border-soft);
+  }
+
+  .ex-feedback.ok {
+    border-color: var(--ok);
+    background: var(--ok-tint);
+    color: var(--ink-strong);
+  }
+
+  .ex-feedback.err {
+    border-color: var(--accent);
+    background: var(--warn-tint);
+    color: var(--ink-strong);
+  }
+
+  .lab-solution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .lab-solution[hidden] {
+    display: none;
+  }
+
+  .lab-solution :global(.code-block) {
+    box-shadow: none;
+    border-width: 1.5px;
+    border-radius: 0;
+  }
+
+  .solution-note {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .practice-footer {
+    padding: 0.75rem 1.15rem 0.85rem;
+    border-top: 1.5px dashed var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: var(--surface);
+  }
+
+  .practice-foot-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .foot-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+
+  .foot-bar {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border-soft);
+  }
+
+  .foot-bar.active {
+    background: var(--accent-fill);
+  }
+
+  .foot-bar.done {
+    background: var(--ok);
+  }
+</style>

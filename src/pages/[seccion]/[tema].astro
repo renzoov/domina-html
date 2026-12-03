@@ -1,0 +1,31 @@
+---
+import LessonLayout from "../../layouts/LessonLayout.astro";
+import { ALL_TOPICS, getTopicContext } from "../../data/curriculum";
+import { LESSONS_BY_ID } from "../../data/lessons";
+
+export function getStaticPaths() {
+  return ALL_TOPICS.filter((t) => t.published).map((t) => ({
+    params: {
+      seccion: t.sectionSlug,
+      tema: t.slug
+    }
+  }));
+}
+
+const { seccion, tema } = Astro.params;
+const ctx = getTopicContext(seccion, tema);
+const content = LESSONS_BY_ID[`${seccion}/${tema}`];
+
+if (!ctx || !content) {
+  throw new Error(`Lección no encontrada: ${seccion}/${tema}`);
+}
+---
+
+<LessonLayout
+  section={ctx.section}
+  topic={ctx.topic}
+  indexInSection={ctx.topicIndexInSection}
+  prev={ctx.prev}
+  next={ctx.next}
+  content={content}
+/>

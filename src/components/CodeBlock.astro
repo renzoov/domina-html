@@ -1,0 +1,57 @@
+---
+import { highlightHtml } from "../utils/highlightHtml";
+
+interface Props {
+  code: string;
+  filename?: string;
+  badge?: string;
+}
+
+const { code, filename = "ejemplo.html", badge = "HTML5" } = Astro.props;
+const highlighted = highlightHtml(code);
+---
+
+<figure class="code-block" data-ide-block>
+  <figcaption class="code-block-head">
+    <div class="ide-title">
+      <span class="ide-dots" aria-hidden="true">
+        <span class="ide-dot dot-red"></span>
+        <span class="ide-dot dot-amber"></span>
+        <span class="ide-dot dot-cobalt"></span>
+      </span>
+      <span class="ide-filename">{filename}</span>
+    </div>
+
+    <div class="ide-actions">
+      {badge && <span class="ide-lang">{badge}</span>}
+      <button
+        type="button"
+        class="copy-btn"
+        data-code-copy
+        aria-label={`Copiar código de ${filename}`}
+      >
+        <svg class="copy-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <svg class="check-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span data-copy-label>Copiar</span>
+      </button>
+    </div>
+  </figcaption>
+
+  <pre class="ide-pre"><code set:html={highlighted} /></pre>
+  <template data-raw-code>{code}</template>
+</figure>
+
+<script>
+  import { wireCopyButton } from "../utils/highlightHtml";
+
+  document.querySelectorAll<HTMLElement>("[data-ide-block]").forEach((block) => {
+    const btn = block.querySelector<HTMLButtonElement>("[data-code-copy]");
+    const tpl = block.querySelector<HTMLTemplateElement>("[data-raw-code]");
+    wireCopyButton(btn, () => tpl?.content.textContent || "");
+  });
+</script>

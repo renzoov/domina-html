@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { GLOSSARY } from "../data/glossary";
+
+const letters = [...new Set(GLOSSARY.map((g) => g.letter))].sort();
+---
+
+<BaseLayout
+  title="Glosario HTML5 · domina-html"
+  description="Diccionario rápido de etiquetas, atributos modernos y conceptos de accesibilidad de HTML5."
+>
+  <header class="glossary-head">
+    <h1>Glosario HTML5</h1>
+    <p class="glossary-sub">
+      Términos, etiquetas y atributos modernos del estándar HTML Living explicados sin rodeos.
+    </p>
+
+    <div class="glossary-controls">
+      <search class="glossary-search">
+        <label for="filtro-glosario" class="sr-only">Filtrar términos del glosario</label>
+        <input id="filtro-glosario" type="search" placeholder="Filtrar término o etiqueta..." data-glossary-filter />
+      </search>
+
+      <nav class="alpha-nav" aria-label="Índice alfabético">
+        {letters.map((l) => (
+          <a href={`#letra-${l}`} class="alpha-link">{l}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <div class="glossary-groups">
+    {letters.map((l) => (
+      <section class="letter-group" id={`letra-${l}`} data-letter-group>
+        <h2 class="letter-title">{l}</h2>
+        <dl class="term-list">
+          {GLOSSARY.filter((g) => g.letter === l).map((item) => (
+            <div
+              class="term-card"
+              data-glossary-item
+              data-text={`${item.term} ${item.tag || ""} ${item.definition}`.toLowerCase()}
+            >
+              <dt>
+                <span class="term-name">{item.term}</span>
+                {item.tag && <code class="badge badge-accent">{item.tag}</code>}
+              </dt>
+              <dd>
+                <p>{item.definition}</p>
+                {item.relatedHref && (
+                  <a href={item.relatedHref} class="term-link">Ver lección relacionada →</a>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector("[data-glossary-filter]");
+  const groups = [...document.querySelectorAll("[data-letter-group]")];
+  input?.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    groups.forEach((group) => {
+      const items = [...group.querySelectorAll("[data-glossary-item]")];
+      let visible = 0;
+      items.forEach((item) => {
+        const match = !q || (item.getAttribute("data-text") || "").includes(q);
+        item.hidden = !match;
+        if (match) visible++;
+      });
+      group.hidden = visible === 0;
+    });
+  });
+</script>
+
+<style>
+  .glossary-head h1 {
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+
+  .glossary-sub {
+    color: var(--ink-muted);
+    max-width: 58ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .glossary-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2.5px solid var(--border);
+    margin-bottom: 1.75rem;
+  }
+
+  .glossary-search input {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-strong);
+    padding: 0.52rem 0.85rem;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-width: min(100%, 300px);
+  }
+
+  .alpha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .alpha-link {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink-strong);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .alpha-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .glossary-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .letter-title {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+
+  .term-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .term-card {
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .term-card[hidden] {
+    display: none;
+  }
+
+  .term-card dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .term-name {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .term-card dd {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .term-link {
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+</style>

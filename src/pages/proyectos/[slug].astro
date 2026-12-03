@@ -1,0 +1,565 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PasoProyecto from "../../components/proyectos/PasoProyecto.astro";
+import { NIVELES_PROYECTO, PROYECTOS } from "../../data/proyectos";
+import { getTopicContext, topicUrl } from "../../data/curriculum";
+import { analizar, paso } from "../../lib/pasos-proyecto.mjs";
+
+export function getStaticPaths() {
+  return PROYECTOS.filter((p) => p.publicado).map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto }
+  }));
+}
+
+const { proyecto } = Astro.props;
+const nivel = NIVELES_PROYECTO[proyecto.nivel];
+const finalPath = join(process.cwd(), "proyectos", proyecto.carpeta, "final", "index.html");
+const an = analizar(readFileSync(finalPath, "utf8"));
+
+const pasos = an.bloques.map((b, idx) => {
+  const extra = paso(an, b.n);
+  const metaGuia = proyecto.guiasPasos?.[idx];
+  return {
+    n: b.n,
+    titulo: b.titulo,
+    codigo: extra.codigo,
+    antes: extra.antes,
+    arreglar: extra.arreglar,
+    explicacion: metaGuia?.explicacion || `Implementa el paso ${b.n}: ${b.titulo}.`,
+    comprobar: metaGuia?.comprobar || "Abre index.html en tu navegador y comprueba la estructura en DevTools.",
+    pistas: metaGuia?.pistas || []
+  };
+});
+
+const stepIds = pasos.map((p) => `proyecto/${proyecto.slug}/paso-${p.n}`);
+
+const capturas = import.meta.glob<{ default: ImageMetadata }>("/proyectos/*/captura.png", { eager: true });
+const captura = capturas[`/proyectos/${proyecto.carpeta}/captura.png`]?.default;
+const readmePath = join(process.cwd(), "proyectos", proyecto.carpeta, "README.md");
+const readme = readFileSync(readmePath, "utf8");
+const altCaptura =
+  readme.match(/!\[([^\]]+)\]\(captura\.png\)/)?.[1] ??
+  `Vista previa del proyecto ${proyecto.titulo} terminado.`;
+
+const lecciones = proyecto.lecciones
+  .map((clave) => {
+    const [sec, top] = clave.split("/");
+    const ctx = getTopicContext(sec, top);
+    if (!ctx) return null;
+    return { href: topicUrl(ctx.topic), titulo: ctx.topic.title };
+  })
+  .filter(Boolean) as { href: string; titulo: string }[];
+
+const demosBase = import.meta.env.PUBLIC_PROJECTS_DEMO_URL;
+const demoUrl = demosBase
+  ? `${demosBase.replace(/\/$/, "")}/${proyecto.carpeta}/final/`
+  : `/proyectos/${proyecto.slug}/demo/`;
+
+const repoUrl = `https://github.com/renzoov/domina-html-proyectos/tree/main/${proyecto.carpeta}`;
+const siguiente = PROYECTOS.find((p) => p.numero === proyecto.numero + 1);
+---
+
+<BaseLayout
+  hideSidebar
+  backLink={{ href: "/proyectos", label: "Todos los proyectos" }}
+  title={`${proyecto.titulo} · Proyectos · domina-html`}
+  description={proyecto.resumen}
+>
+  <div class="guia-page" data-guia data-ids={stepIds.join(",")}>
+    <header class="apertura">
+      <div class="apertura-texto">
+        <p class="apertura-meta">
+          <span>Proyecto {proyecto.numero}</span>
+          <span aria-hidden="true">·</span>
+          <span class={`nivel-tag tone-${nivel.tono}`}>{nivel.nombre}</span>
+          <span aria-hidden="true">·</span>
+          <span>unas {proyecto.horas} h</span>
+          <span aria-hidden="true">·</span>
+          <span>{pasos.length} pasos</span>
+        </p>
+
+        <h1>{proyecto.titulo}</h1>
+        <p class="apertura-lead">{proyecto.intro || proyecto.resumen}</p>
+
+        <div class="apertura-acciones">
+          <a class="btn btn-primary" href={`/proyectos/${proyecto.slug}/proyecto-inicial.zip`} download>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+            </svg>
+            Descargar el proyecto inicial
+          </a>
+
+          <a class="btn btn-secondary" href={demoUrl} target="_blank" rel="noopener">
+            <span>Ver el proyecto terminado</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">(se abre en otra pestaña)</span>
+          </a>
+        </div>
+
+        <p class="apertura-extra">
+          ¿Solo quieres revisar el código final?{" "}
+          <a href={`/proyectos/${proyecto.slug}/proyecto-final.zip`} download>Descarga el proyecto completo</a>{" "}
+          o{" "}
+          <a href={repoUrl} target="_blank" rel="noopener">míralo en GitHub</a>.
+        </p>
+      </div>
+
+      {captura && (
+        <figure class="apertura-captura">
+          <img
+            src={captura.src}
+            width={captura.width}
+            height={captura.height}
+            alt={altCaptura}
+            loading="eager"
+          />
+          <figcaption>Resultado final del proyecto terminado</figcaption>
+        </figure>
+      )}
+    </header>
+
+    <div class="guia-cuerpo">
+      <div class="guia-pasos">
+        {lecciones.length > 0 && (
+          <div class="frescas-box">
+            <span class="frescas-label">Conviene tener frescas:</span>
+            <div class="frescas-links">
+              {lecciones.map((l) => (
+                <a href={l.href} class="fresca-pill">{l.titulo}</a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="inicio-nota">
+          <h2>Antes de empezar</h2>
+          <p>
+            Descomprime <code>proyecto-inicial.zip</code> y abre la carpeta en tu editor. Verás dos archivos principales: <code>estilos.css</code> (ya terminado) e <code>index.html</code> con comentarios numerados del <code>PASO 1</code> al <code>PASO {pasos.length}</code>. Abre <code>index.html</code> en tu navegador y recarga tras completar cada paso.
+          </p>
+        </div>
+
+        <div class="pasos-lista">
+          {pasos.map((p) => (
+            <PasoProyecto
+              n={p.n}
+              slug={proyecto.slug}
+              titulo={p.titulo}
+              explicacion={p.explicacion}
+              comprobar={p.comprobar}
+              pistas={p.pistas}
+              codigo={p.codigo}
+              antes={p.antes}
+              arreglar={p.arreglar}
+            />
+          ))}
+        </div>
+
+        {siguiente && (
+          <div class="sigue-box">
+            <span class="sigue-pre">Siguiente en la ruta</span>
+            <strong>
+              {String(siguiente.numero).padStart(2, "0")}. {siguiente.titulo}
+            </strong>
+            <p>{siguiente.publicado ? "" : "Próximamente · "}{siguiente.resumen}</p>
+            {siguiente.publicado && (
+              <a href={`/proyectos/${siguiente.slug}`} class="btn btn-secondary btn-sm">
+                Abrir proyecto {siguiente.numero} →
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <aside class="avance-rail" aria-labelledby="avance-titulo">
+        <div class="avance-card">
+          <h2 id="avance-titulo">Tu avance</h2>
+          <p class="avance-cuenta" data-cuenta>0 de {pasos.length} pasos</p>
+          <div class="avance-barra" aria-hidden="true">
+            <span class="avance-fill" data-barra></span>
+          </div>
+          <ol class="avance-indice">
+            {pasos.map((p) => (
+              <li>
+                <a href={`#paso-${p.n}`} data-enlace-paso={`proyecto/${proyecto.slug}/paso-${p.n}`}>
+                  <span class="idx-n">{p.n}</span>
+                  <span class="idx-t">{p.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const PROGRESS_KEY = "domina-html-progress-v1";
+
+  function loadAllProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveStep(stepId, done) {
+    const all = loadAllProgress();
+    const prevProjects = all.projects || {};
+    if (done) prevProjects[stepId] = true;
+    else delete prevProjects[stepId];
+    all.projects = prevProjects;
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+    } catch {}
+  }
+
+  const guia = document.querySelector("[data-guia]");
+  const ids = (guia?.getAttribute("data-ids") || "").split(",").filter(Boolean);
+
+  function renderProgress() {
+    const projectsState = loadAllProgress().projects || {};
+
+    document.querySelectorAll("[data-hecho-paso]").forEach((cb) => {
+      const id = cb.getAttribute("data-hecho-paso") || "";
+      const done = Boolean(projectsState[id]);
+      cb.checked = done;
+      const card = cb.closest(".paso-card");
+      card?.classList.toggle("completo", done);
+      const badge = card?.querySelector("[data-marca-hecho]");
+      if (badge) badge.hidden = !done;
+    });
+
+    document.querySelectorAll("[data-enlace-paso]").forEach((a) => {
+      const id = a.getAttribute("data-enlace-paso") || "";
+      a.classList.toggle("hecho", Boolean(projectsState[id]));
+    });
+
+    const count = ids.filter((id) => Boolean(projectsState[id])).length;
+    const cuentaEl = document.querySelector("[data-cuenta]");
+    if (cuentaEl) cuentaEl.textContent = `${count} de ${ids.length} pasos`;
+
+    const barra = document.querySelector("[data-barra]");
+    if (barra) {
+      const pct = ids.length ? Math.round((count / ids.length) * 100) : 0;
+      barra.style.width = `${pct}%`;
+    }
+  }
+
+  document.querySelectorAll("[data-hecho-paso]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const id = cb.getAttribute("data-hecho-paso") || "";
+      saveStep(id, cb.checked);
+      renderProgress();
+    });
+  });
+
+  renderProgress();
+</script>
+
+<style>
+  .guia-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .apertura {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 460px);
+    gap: 1.75rem 2.5rem;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 2.5px solid var(--border);
+  }
+
+  .apertura-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .nivel-tag {
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 3px;
+    border: 1.5px solid var(--ok);
+    background: var(--ok-tint);
+    color: var(--ok);
+  }
+
+  .nivel-tag.tone-cobalt {
+    border-color: var(--cobalt);
+    background: var(--cobalt-tint);
+    color: var(--cobalt);
+  }
+
+  .nivel-tag.tone-accent {
+    border-color: var(--accent);
+    background: var(--warn-tint);
+    color: var(--accent);
+  }
+
+  .apertura-texto h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .apertura-lead {
+    font-size: 1.08rem;
+    color: var(--ink);
+    max-width: 62ch;
+    margin-bottom: 1.35rem;
+  }
+
+  .apertura-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .apertura-extra {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .apertura-captura {
+    margin: 0;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .apertura-captura img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .apertura-captura figcaption {
+    padding: 0.5rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    border-top: 1.5px dashed var(--border-soft);
+    background: var(--surface-pressed);
+  }
+
+  .guia-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .guia-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .frescas-box {
+    padding: 0.95rem 1.15rem;
+    background: var(--surface);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .frescas-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .frescas-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .fresca-pill {
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--ink-strong);
+    text-decoration: none;
+  }
+
+  .fresca-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .inicio-nota {
+    padding: 1.15rem 1.35rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .inicio-nota h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .inicio-nota code {
+    font-size: 0.86em;
+    padding: 0.08rem 0.35rem;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+  }
+
+  .pasos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sigue-box {
+    padding: 1.2rem 1.35rem;
+    border: 2px dashed var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+
+  .sigue-pre {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .sigue-box strong {
+    font-size: 1.15rem;
+    color: var(--ink-strong);
+  }
+
+  .sigue-box p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .avance-rail {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .avance-card {
+    padding: 1.15rem 1.2rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .avance-card h2 {
+    font-size: 1.35rem;
+  }
+
+  .avance-cuenta {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .avance-barra {
+    height: 8px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .avance-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width 200ms ease;
+  }
+
+  .avance-indice {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .avance-indice a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.38rem 0.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+
+  .avance-indice a:hover {
+    background: var(--cobalt-tint);
+    color: var(--ink-strong);
+  }
+
+  .avance-indice a.hecho {
+    background: var(--ok-tint);
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .idx-n {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    min-width: 1.2rem;
+  }
+
+  @media (max-width: 1040px) {
+    .apertura,
+    .guia-cuerpo {
+      grid-template-columns: 1fr;
+    }
+
+    .avance-rail {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

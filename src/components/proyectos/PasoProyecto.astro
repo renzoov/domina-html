@@ -1,0 +1,221 @@
+---
+import CodeBlock from "../CodeBlock.astro";
+
+interface Props {
+  n: number;
+  slug: string;
+  titulo: string;
+  explicacion: string;
+  comprobar: string;
+  pistas: string[];
+  codigo: string;
+  antes?: string;
+  arreglar?: boolean;
+}
+
+const {
+  n,
+  slug,
+  titulo,
+  explicacion,
+  comprobar,
+  pistas,
+  codigo,
+  antes = "",
+  arreglar = false
+} = Astro.props;
+
+const stepId = `proyecto/${slug}/paso-${n}`;
+const tituloFormatted = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+---
+
+<section class="paso-card" id={`paso-${n}`} data-paso={stepId} aria-labelledby={`paso-${n}-t`}>
+  <header class="paso-head">
+    <span class="paso-num" aria-hidden="true">{n}</span>
+    <h3 id={`paso-${n}-t`}>
+      <span class="sr-only">Paso {n}: </span>
+      {tituloFormatted}
+    </h3>
+    <span class="paso-badge-hecho" data-marca-hecho hidden>Hecho</span>
+  </header>
+
+  <p class="paso-desc">{explicacion}</p>
+
+  <div class="paso-check-tip">
+    <strong>Cómo comprobarlo:</strong> {comprobar}
+  </div>
+
+  {pistas.length > 0 && (
+    <details class="paso-details">
+      <summary>Ver pistas del paso {n} ({pistas.length})</summary>
+      <ul class="paso-pistas">
+        {pistas.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  <details class="paso-details paso-solucion">
+    <summary>Ver la solución del paso {n}</summary>
+    <div class="solucion-body">
+      {arreglar && antes && (
+        <div class="antes-box">
+          <p class="sol-note">Sustituye en <code>index.html</code> este fragmento antiguo:</p>
+          <CodeBlock code={antes} filename="index.html (antes)" badge="Obsoleto" />
+        </div>
+      )}
+      <p class="sol-note">
+        {arreglar
+          ? `Por esta versión corregida en el paso ${n}:`
+          : `Escribe dentro de <!-- PASO ${n} --> en index.html:`}
+      </p>
+      <CodeBlock code={codigo} filename="index.html" badge={`Paso ${n}`} />
+    </div>
+  </details>
+
+  <label class="paso-done-label">
+    <input type="checkbox" data-hecho-paso={stepId} />
+    <span>Terminé este paso</span>
+  </label>
+</section>
+
+<style>
+  .paso-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.35rem 1.45rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .paso-card.completo {
+    border-color: var(--ok);
+  }
+
+  .paso-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .paso-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 0.3rem 0.55rem;
+    border: 2px solid var(--cobalt);
+    border-radius: 4px;
+    background: var(--cobalt-tint);
+    color: var(--cobalt);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .paso-head h3 {
+    font-size: 1.38rem;
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  .paso-badge-hecho {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border: 1.5px solid var(--ok);
+    border-radius: 4px;
+    background: var(--ok-tint);
+    color: var(--ok);
+  }
+
+  .paso-desc {
+    color: var(--ink);
+    font-size: 1.02rem;
+    line-height: 1.58;
+  }
+
+  .paso-check-tip {
+    padding: 0.65rem 0.9rem;
+    background: var(--cobalt-tint);
+    border: 1.5px solid var(--cobalt);
+    border-radius: 4px;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .paso-details {
+    border: 1.5px solid var(--border-soft);
+    border-radius: 5px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .paso-details summary {
+    padding: 0.6rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .paso-details summary:hover {
+    background: var(--cobalt-tint);
+  }
+
+  .paso-pistas {
+    margin: 0;
+    padding: 0.2rem 1rem 0.85rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .solucion-body {
+    padding: 0.35rem 0.9rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sol-note {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .paso-done-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    padding: 0.42rem 0.8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+    cursor: pointer;
+    margin-top: 0.25rem;
+  }
+
+  .paso-done-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ok);
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,445 @@
+---
+import { SECTIONS, TOTAL_TOPICS, PUBLISHED_TOPICS, topicUrl } from "../data/curriculum";
+import ThemeToggle from "./ThemeToggle.astro";
+import BrandMark from "./BrandMark.astro";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalizedPath = currentPath.replace(/\/$/, "") || "/";
+---
+
+<aside id="barra-curso" class="sidebar" aria-label="Navegación del curso">
+  <div class="sidebar-top">
+    <div class="brand-row">
+      <BrandMark />
+      <ThemeToggle />
+    </div>
+
+    <search class="search-box">
+      <label for="buscador-curso" class="sr-only">Buscar temas en el curso</label>
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        id="buscador-curso"
+        type="search"
+        placeholder="Buscar en el curso"
+        autocomplete="off"
+        data-course-search
+      />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </search>
+
+    <div class="status-line">
+      <span>{PUBLISHED_TOPICS}/{TOTAL_TOPICS} publicados</span>
+      <span class="progress-pill" data-sidebar-progress>0 resueltos</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Páginas principales">
+      <a
+        href="/temario"
+        class:list={["nav-pill", { active: normalizedPath === "/temario" }]}
+        aria-current={normalizedPath === "/temario" ? "page" : undefined}
+      >
+        <span>Temario</span>
+        <span class="mono-num">13</span>
+      </a>
+      <a
+        href="/glosario"
+        class:list={["nav-pill", { active: normalizedPath === "/glosario" }]}
+        aria-current={normalizedPath === "/glosario" ? "page" : undefined}
+      >
+        <span>Glosario</span>
+        <span class="mono-num">A–W</span>
+      </a>
+    </nav>
+  </div>
+
+  <nav class="sections-nav" aria-label="Secciones y lecciones" data-sections-nav>
+    <p class="empty-search" data-empty-search hidden>
+      Ningún tema coincide con esa búsqueda.
+    </p>
+    {SECTIONS.map((sec) => {
+      const hasCurrent = sec.topics.some((t) => topicUrl(t) === normalizedPath);
+      const publishedCount = sec.topics.filter((t) => t.published).length;
+      const shouldOpen = hasCurrent || (normalizedPath === "/" && sec.number === 0);
+      return (
+        <details class="sec-group" open={shouldOpen} data-section-group>
+          <summary class="sec-summary">
+            <span class="sec-num">{String(sec.number).padStart(2, "0")}</span>
+            <span class="sec-title">{sec.title}</span>
+            <span class="sec-count">{publishedCount}/{sec.topics.length}</span>
+          </summary>
+          <ul class="topic-list">
+            {sec.topics.map((t) => {
+              const href = topicUrl(t);
+              const isCurrent = href === normalizedPath;
+              const topicId = `${t.sectionSlug}/${t.slug}`;
+              return (
+                <li
+                  class="topic-item"
+                  data-topic-item
+                  data-search-text={`${t.title} ${t.summary} ${sec.title}`.toLowerCase()}
+                >
+                  {t.published ? (
+                    <a
+                      href={href}
+                      class:list={["topic-link", { current: isCurrent }]}
+                      aria-current={isCurrent ? "page" : undefined}
+                      data-topic-id={topicId}
+                    >
+                      <span class="topic-check" data-topic-check={topicId} aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3.2 8.4 6.5 11.7 13 4.8" />
+                        </svg>
+                      </span>
+                      <span class="topic-name">{t.title}</span>
+                    </a>
+                  ) : (
+                    <span class="topic-upcoming" title="Próximamente">
+                      <span class="upcoming-dot" aria-hidden="true" />
+                      <span class="topic-name">{t.title}</span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </nav>
+</aside>
+
+<style>
+  .sidebar {
+    background: var(--surface);
+    border-right: 2.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-top {
+    padding: 1.15rem 1.05rem 0.9rem;
+    border-bottom: 2px dashed var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.65rem;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--ink-strong);
+    letter-spacing: 0.01em;
+  }
+
+  .brand-ext {
+    background: var(--accent-fill);
+    color: var(--accent-fill-ink);
+    padding: 0.04em 0.28em;
+    margin-left: 0.14em;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 0.42rem 0.6rem;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--accent);
+  }
+
+  .search-icon {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink-strong);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .search-box input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .search-kbd {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--border);
+    color: var(--surface);
+    padding: 0.08rem 0.4rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  :global(html[data-theme="dark"]) .search-kbd {
+    background: var(--surface-raised);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .progress-pill {
+    color: var(--accent);
+  }
+
+  .primary-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.42rem 0.58rem;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg);
+    color: var(--ink-strong);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .nav-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-pill.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  :global(html[data-theme="dark"]) .nav-pill.active {
+    background: var(--cobalt);
+    color: var(--bg);
+    border-color: var(--cobalt);
+  }
+
+  .mono-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    opacity: 0.9;
+  }
+
+  .sections-nav {
+    padding: 0.8rem 0.9rem 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .empty-search {
+    font-size: 0.88rem;
+    padding: 0.85rem;
+    border: 1.5px dashed var(--border-soft);
+    border-radius: 4px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .sec-group {
+    border: 1.5px solid var(--border-soft);
+    border-radius: 4px;
+    background: var(--bg);
+  }
+
+  .sec-group[open] {
+    border-color: var(--border);
+  }
+
+  .sec-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.89rem;
+    color: var(--ink-strong);
+    user-select: none;
+  }
+
+  .sec-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sec-group[open] > .sec-summary {
+    border-bottom: 1.5px solid var(--border-soft);
+    background: var(--surface-raised);
+  }
+
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .sec-title {
+    flex: 1;
+    line-height: 1.25;
+  }
+
+  .sec-count {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .topic-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0.35rem 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .topic-link,
+  .topic-upcoming {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.36rem 0.45rem;
+    border-radius: 3px;
+    font-size: 0.84rem;
+    line-height: 1.32;
+    text-decoration: none;
+  }
+
+  .topic-link {
+    color: var(--ink);
+  }
+
+  .topic-link:hover {
+    background: var(--cobalt-tint);
+    color: var(--ink-strong);
+  }
+
+  .topic-link.current {
+    background: var(--accent-fill);
+    color: var(--accent-fill-ink);
+    font-weight: 700;
+  }
+
+  .topic-link.current:hover {
+    background: var(--accent-fill-hover);
+    color: var(--accent-fill-ink);
+  }
+
+  .topic-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    color: transparent;
+  }
+
+  .topic-check.done {
+    border-color: var(--ok);
+    background: var(--ok);
+    color: var(--accent-ink);
+  }
+
+  .topic-link.current .topic-check {
+    border-color: var(--accent-fill-ink);
+  }
+
+  .topic-link.current .topic-check.done {
+    border-color: var(--accent-fill-ink);
+    background: var(--accent-fill-ink);
+    color: var(--accent-fill);
+  }
+
+  .topic-upcoming {
+    color: var(--ink-muted);
+    opacity: 0.72;
+    cursor: default;
+  }
+
+  .upcoming-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-soft);
+    flex-shrink: 0;
+    margin: 0.35rem 4px 0;
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(86vw, 330px);
+      z-index: 120;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0);
+    }
+  }
+</style>

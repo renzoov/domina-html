@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T20:56:00.000Z",
+  "title": "Design System: domina-html",
+  "extensions": {
+    "colorMeta": {
+      "kraft-ground": {
+        "role": "neutral",
+        "displayName": "Papel Kraft Base",
+        "canonical": "#E3D9C3",
+        "tonalRamp": ["#2F291E", "#5A503E", "#8A7C64", "#B8AA8F", "#D7CBB0", "#E3D9C3", "#EBE3D2", "#F1EAD9"]
+      },
+      "cobalt-ink": {
+        "role": "secondary",
+        "displayName": "Tinta Cobalto",
+        "canonical": "#193A8A",
+        "tonalRamp": ["#0C1D47", "#112863", "#193A8A", "#2F4D94", "#4D6BB3", "#7BA4FF", "#ADC6FF", "#DCE6FF"]
+      },
+      "riso-orange": {
+        "role": "primary",
+        "displayName": "Tinta Naranja Riso",
+        "canonical": "#F06A43",
+        "tonalRamp": ["#4D1204", "#7B2009", "#95290D", "#BA3B19", "#D44821", "#F06A43", "#F58462", "#FDE0D7"]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Papel Noche Nocturna",
+        "canonical": "#121826",
+        "tonalRamp": ["#0B0F18", "#121826", "#192236", "#202B44", "#324267", "#4D6BB3", "#AFC0E4", "#ECE6D8"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Barlow Condensed", "purpose": "Titulares de portada y encabezados de sección." },
+      "body": { "displayName": "Source Sans 3", "purpose": "Lectura corrida de lecciones y ejercicios." },
+      "label": { "displayName": "Martian Mono", "purpose": "Etiquetas HTML, código, badges y contadores tabulares." }
+    },
+    "shadows": [
+      { "name": "soft-print", "value": "0 2px 6px rgba(17, 40, 99, 0.08), 0 8px 20px rgba(17, 40, 99, 0.06)", "purpose": "Elevación sutil para visores de código y tarjetas de práctica." }
+    ],
+    "motion": [
+      { "name": "button-press", "value": "background-color 0.16s ease, color 0.16s ease, transform 0.14s ease", "purpose": "Respuesta táctil discreta en botones y controles." }
+    ],
+    "breakpoints": [
+      { "name": "tablet-drawer", "value": "960px" },
+      { "name": "visor-stack", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal del curso (empezar lección o comprobar ejercicio).",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Empieza desde cero</button>",
+      "css": ".ds-btn-primary { background: var(--accent-fill, #F06A43); color: var(--accent-fill-ink, #121826); border: 2px solid var(--border, #193A8A); border-radius: 4px; padding: 0.72rem 1.3rem; font-weight: 700; cursor: pointer; } .ds-btn-primary:hover { background: var(--accent-fill-hover, #F58462); }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Botón persistente para alternar entre papel kraft y modo oscuro nocturno.",
+      "html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z\"/></svg><span>Modo oscuro</span></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.62rem; border-radius: 4px; border: 2px solid var(--border, #193A8A); background: var(--surface, #EBE3D2); color: var(--ink-strong, #112863); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; cursor: pointer; } .ds-theme-toggle:hover { background: var(--accent, #95290D); border-color: var(--accent, #95290D); color: var(--accent-ink, #FAF4E8); }"
+    },
+    {
+      "name": "Badge Técnico",
+      "kind": "chip",
+      "description": "Etiqueta monoespaciada para marcar Visor DOM, Baseline 2025 o Retos.",
+      "html": "<span class=\"ds-badge\">Baseline 2025</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.52rem; border-radius: 3px; border: 1.5px solid var(--accent, #95290D); background: var(--surface-raised, #F1EAD9); color: var(--accent, #95290D); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Imprenta Risográfica a Dos Tintas",
+    "overview": "domina-html rechaza deliberadamente tanto la documentación blanca genérica como el pizarrón verde de domina-js. La interfaz entera está concebida como un pliego de imprenta risográfica sobre papel kraft sin blanquear (#E3D9C3), impreso con dos tintas funcionales: azul cobalto (#193A8A) para la lectura, bordes estructurales y etiquetas HTML, y naranja riso (#95290D) para acciones primarias, focos y énfasis semántico.",
+    "keyCharacteristics": [
+      "Cero fondo #FFFFFF en modo claro o modo oscuro.",
+      "Retícula de bordes nítidos de 2 px en tinta cobalto y trama sutil de puntos en el lienzo base.",
+      "Visor interactivo nativo Código ↔ Árbol DOM & A11y ↔ Vista previa en Shadow DOM en tiempo real.",
+      "Lecciones con medida editorial cómoda (70ch) y cuatro motores de práctica autocorregible al pie."
+    ],
+    "rules": [
+      { "name": "The No-White-Canvas Rule", "body": "Ninguna superficie principal ni tarjeta de contenido usa #FFFFFF. La claridad proviene del papel kraft tibio (#E3D9C3 / #EBE3D2) y el contraste de tinta cobalto.", "section": "colors" }
+    ],
+    "dos": [
+      "Do mantener el texto funcional y metadatos en 0.78rem (~12.5px) o superior para superar siempre el umbral mínimo de legibilidad.",
+      "Do verificar contraste ≥ 4.5:1 en cualquier combinación nueva de tinta naranja o verde imprenta sobre kraft.",
+      "Do priorizar elementos nativos HTML5 (<search>, <details>, <dialog>, popover) en la propia interfaz del curso."
+    ],
+    "donts": [
+      "Don't usar #FFFFFF como fondo ni incluir kickers/eyebrows encima de los encabezados <h1>.",
+      "Don't usar sombras duras desplazadas (4px 4px 0) ni gradientes brillantes sobre texto o tarjetas.",
+      "Don't sustituir los íconos SVG consistentes por emojis en botones o avisos."
+    ]
+  }
+}

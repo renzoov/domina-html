@@ -1,0 +1,241 @@
+export type NivelProyecto = "facil" | "intermedio" | "avanzado" | "final";
+
+export type TamanoBento = "chico" | "destacado" | "ancho" | "final";
+
+export interface PasoGuia {
+  explicacion: string;
+  comprobar: string;
+  pistas: string[];
+}
+
+export interface ProyectoMeta {
+  numero: number;
+  slug: string;
+  carpeta: string;
+  titulo: string;
+  resumen: string;
+  intro?: string;
+  nivel: NivelProyecto;
+  tamano: TamanoBento;
+  pasos: number;
+  horas: string;
+  temas: string[];
+  puntos?: string[];
+  lecciones: string[];
+  publicado: boolean;
+  guiasPasos?: PasoGuia[];
+}
+
+export const NIVELES_PROYECTO: Record<
+  NivelProyecto,
+  { nombre: string; plural: string; tono: "cobalt" | "accent" | "ok" }
+> = {
+  facil: { nombre: "Fácil", plural: "Fáciles", tono: "ok" },
+  intermedio: { nombre: "Intermedio", plural: "Intermedios", tono: "cobalt" },
+  avanzado: { nombre: "Avanzado", plural: "Avanzados", tono: "accent" },
+  final: { nombre: "Proyecto final", plural: "Proyecto final", tono: "cobalt" }
+};
+
+export const PROYECTOS: ProyectoMeta[] = [
+  {
+    numero: 1,
+    slug: "ficha-de-perfil",
+    carpeta: "01-ficha-de-perfil",
+    titulo: "Ficha editorial de perfil",
+    resumen: "Currículum y bio profesional en HTML5 semántico con jerarquía limpia, citas, fechas y bloque de contacto.",
+    intro: "Tu primer proyecto integrador: una ficha editorial limpia y accesible construida solo con HTML5. El archivo estilos.css y el retrato SVG ya vienen listos; tú armas la estructura completa de la página en 6 pasos.",
+    nivel: "facil",
+    tamano: "ancho",
+    pasos: 6,
+    horas: "1–2",
+    temas: ["<!DOCTYPE>", "<header>", "<time>", "<address>"],
+    lecciones: [
+      "anatomia-y-fundamentos/esqueleto-minimo-html5",
+      "texto-y-jerarquia/encabezados-y-hgroup",
+      "texto-y-jerarquia/texto-tecnico-y-fechas"
+    ],
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Completa el <head> con la tríada esencial de cualquier documento HTML5 moderno: codificación UTF-8, escala adaptable a móvil, título descriptivo de pestaña y descripción breve para buscadores.",
+        comprobar: "Abre index.html en el navegador y verifica que la pestaña muestre el título con el punto medio (·) bien codificado.",
+        pistas: [
+          "Coloca <meta charset=\"utf-8\"> en la primera línea dentro de <!-- PASO 1 -->.",
+          "Usa <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">, <title>...</title> y <meta name=\"description\" content=\"...\">."
+        ]
+      },
+      {
+        explicacion: "Construye la cabecera visual (<header>) dentro de <div class=\"ficha\">: un bloque izquierdo con el antetítulo (.etiqueta), el <h1> principal con el nombre y el subtítulo (.rol), acompañado de un <figure> con el retrato SVG (retrato.svg) y su <figcaption>.",
+        comprobar: "Al recargar deberías ver el encabezado en dos columnas con el retrato editorial a la derecha y su pie debajo.",
+        pistas: [
+          "Envuelve el texto en un <div> para que el grid de CSS lo coloque a la izquierda del <figure>.",
+          "En <img src=\"retrato.svg\" width=\"240\" height=\"280\" alt=\"...\"> añade un texto alternativo que describa la ilustración."
+        ]
+      },
+      {
+        explicacion: "Dentro de <main>, crea la primera <section aria-labelledby=\"bio-titulo\"> con su encabezado <h2> y dos párrafos narrativos combinando fechas reales (<time datetime=\"...\">), énfasis clave (<strong>) y matiz (<em>).",
+        comprobar: "Comprueba que la fecha aparezca resaltada por estilos.css y que el navegador asocie la sección con su <h2>.",
+        pistas: [
+          "El id del <h2> debe coincidir exactamente con el valor de aria-labelledby en <section>.",
+          "Para fechas de mes usa formato ISO como datetime=\"2018-09\" dentro de <time>."
+        ]
+      },
+      {
+        explicacion: "Añade la segunda sección («Trayectoria y especialidades») combinando una lista cronológica <ul> con etiquetas <time> por año y una lista de descripción <dl> (<dt> para etiqueta técnica y <dd> para detalle) con estándares, herramientas e idiomas.",
+        comprobar: "Deberías ver tres hitos en viñetas y debajo la caja crema de dos columnas con términos en naranja a la izquierda.",
+        pistas: [
+          "Cada pareja en <dl> usa un <dt> seguido inmediatamente de su <dd>.",
+          "Recuerda envolver cada año (2023, 2021, 2019) en <time datetime=\"AAAA\">."
+        ]
+      },
+      {
+        explicacion: "Crea la tercera sección («Criterio y trabajos recientes») con una cita destacada usando <blockquote> y <cite> para su autoría, seguida de un contenedor <div class=\"proyectos-lista\"> con dos <article> independientes encabezados por <h3>.",
+        comprobar: "La cita mostrará una barra vertical naranja a la izquierda y debajo verás dos tarjetas paralelas con sus títulos en <h3>.",
+        pistas: [
+          "No saltes de <h2> a <h4>: los títulos dentro de cada <article> van en <h3>.",
+          "Dentro de <blockquote> pon el texto en <p> y debajo la firma en <cite>."
+        ]
+      },
+      {
+        explicacion: "Cierra la ficha con un <footer> que incluya un bloque semántico <address> con correo electrónico enlazado (mailto:) y ubicación, junto al enlace de regreso al principio (<a class=\"subir\" href=\"#arriba\">).",
+        comprobar: "Al hacer clic en «Volver arriba ↑» la ventana regresará suavemente al inicio de <body id=\"arriba\">.",
+        pistas: [
+          "Usa <address> únicamente para información de contacto de la persona autora, nunca para direcciones físicas genéricas sin relación.",
+          "El href=\"#arriba\" apunta al id=\"arriba\" ya presente en la etiqueta <body>."
+        ]
+      }
+    ]
+  },
+  {
+    numero: 2,
+    slug: "carta-de-cafeteria",
+    carpeta: "02-carta-de-cafeteria",
+    titulo: "Carta de cafetería y glosario",
+    resumen: "Menú navegable por anclas internas, precios con listas de definición, recetas numeradas y notas de cata.",
+    nivel: "facil",
+    tamano: "ancho",
+    pasos: 6,
+    horas: "1–2",
+    temas: ["<dl>/<dt>/<dd>", "<ol>", "#anclas", "<mark>"],
+    lecciones: [
+      "enlaces-y-navegacion/etiqueta-a-y-rutas",
+      "listas-y-tablas/listas-de-descripcion",
+      "texto-y-jerarquia/enfasis-e-importancia"
+    ],
+    publicado: false
+  },
+  {
+    numero: 3,
+    slug: "tabla-de-planes",
+    carpeta: "03-tabla-de-planes",
+    titulo: "Comparativa accesible de planes",
+    resumen: "Tabla de suscripción legible para humanos y lectores de pantalla, con grupos de columnas y pie comparativo.",
+    nivel: "intermedio",
+    tamano: "destacado",
+    pasos: 7,
+    horas: "2",
+    puntos: [
+      "Título <caption> vinculado y filas agrupadas en <thead>, <tbody> y <tfoot>",
+      "Atributos scope=\"col\" y scope=\"row\" para navegar celda por celda",
+      "Estilos de columna declarados sin hacks usando <colgroup> y <col>",
+      "Separadores de categoría con colspan y notas aclaratorias al pie"
+    ],
+    temas: ["<table>", "<colgroup>", "scope", "colspan"],
+    lecciones: [
+      "listas-y-tablas/anatomia-tabla-semantica",
+      "listas-y-tablas/encabezados-scope-y-fusion",
+      "listas-y-tablas/colgroup-y-accesibilidad-tablas"
+    ],
+    publicado: false
+  },
+  {
+    numero: 4,
+    slug: "portada-con-buscador",
+    carpeta: "04-portada-con-buscador",
+    titulo: "Portada documental con buscador",
+    resumen: "Portada de revista con skip link accesible, landmarks completos, buscador nativo y enlaces externos seguros.",
+    nivel: "intermedio",
+    tamano: "ancho",
+    pasos: 7,
+    horas: "2",
+    temas: ["<search>", "skip link", "<article>", "noopener"],
+    lecciones: [
+      "semantica-estructural/landmarks-principales",
+      "semantica-estructural/elemento-search-y-maquetacion",
+      "enlaces-y-navegacion/enlaces-especiales-y-skip-links"
+    ],
+    publicado: false
+  },
+  {
+    numero: 5,
+    slug: "galeria-multimedia",
+    carpeta: "05-galeria-multimedia",
+    titulo: "Galería multimedia adaptable",
+    resumen: "Láminas responsivas con <picture>, carga optimizada, reproductor de video con subtítulos WebVTT y audioguía.",
+    nivel: "intermedio",
+    tamano: "ancho",
+    pasos: 7,
+    horas: "2–3",
+    temas: ["<picture>", "fetchpriority", "<track>", "<audio>"],
+    lecciones: [
+      "imagenes-multimedia-graficos/picture-y-formatos-modernos",
+      "imagenes-multimedia-graficos/rendimiento-loading-fetchpriority",
+      "imagenes-multimedia-graficos/subtitulos-con-track"
+    ],
+    publicado: false
+  },
+  {
+    numero: 6,
+    slug: "formulario-de-reserva",
+    carpeta: "06-formulario-de-reserva",
+    titulo: "Formulario completo de inscripción",
+    resumen: "Registro multipaso en un solo documento con validación declarativa sin JS, teclados móviles, datalist y medidores.",
+    nivel: "avanzado",
+    tamano: "ancho",
+    pasos: 8,
+    horas: "3",
+    temas: ["<fieldset>", "inputmode", "<datalist>", "formnovalidate"],
+    lecciones: [
+      "formularios-modernos/label-fieldset-legend",
+      "formularios-modernos/teclados-moviles-inputmode-enterkeyhint",
+      "formularios-modernos/validacion-nativa-sin-js"
+    ],
+    publicado: false
+  },
+  {
+    numero: 7,
+    slug: "centro-de-ayuda",
+    carpeta: "07-centro-de-ayuda",
+    titulo: "Centro de ayuda interactivo sin JS",
+    resumen: "Acordeones exclusivos, menú flotante con popover, búsqueda en página y ventana modal con Invoker Commands.",
+    nivel: "avanzado",
+    tamano: "ancho",
+    pasos: 8,
+    horas: "3",
+    temas: ["popover", "<dialog>", "commandfor", "until-found"],
+    lecciones: [
+      "html-interactivo-declarativo/details-summary-y-name",
+      "html-interactivo-declarativo/popover-y-popovertarget",
+      "html-interactivo-declarativo/invoker-commands"
+    ],
+    publicado: false
+  },
+  {
+    numero: 8,
+    slug: "rescate-html-roto",
+    carpeta: "08-rescate-html-roto",
+    titulo: "Auditoría y rescate de HTML roto",
+    resumen: "Recibes una web heredada llena de etiquetas obsoletas, divs clicables e inputs sin label, y la reparas en 8 pasos.",
+    nivel: "final",
+    tamano: "final",
+    pasos: 8,
+    horas: "3–4",
+    temas: ["A11y audit", "Landmarks", "Teclado", "HTML Living"],
+    lecciones: [
+      "accesibilidad-desde-html/el-arbol-de-accesibilidad",
+      "accesibilidad-desde-html/primera-regla-de-aria",
+      "estandares-legado-y-futuro/museo-html-obsoleto"
+    ],
+    publicado: false
+  }
+];

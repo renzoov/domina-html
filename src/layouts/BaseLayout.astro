@@ -1,0 +1,442 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import BrandMark from "../components/BrandMark.astro";
+import BotonProyectos from "../components/BotonProyectos.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  hideSidebar?: boolean;
+  backLink?: { href: string; label: string };
+}
+
+const {
+  title,
+  description = "Aprende HTML5 moderno en español, paso a paso, viendo su estructura real en el árbol DOM y practicando en vivo.",
+  hideSidebar = false,
+  backLink = { href: "/", label: "Volver al curso" }
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const isTemario = currentPath === "/temario" || currentPath === "/temario/";
+const isGlosario = currentPath === "/glosario" || currentPath === "/glosario/";
+const isProyectos = currentPath.startsWith("/proyectos");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#E3D9C3" id="meta-theme-color" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const qp = new URLSearchParams(location.search).get("tema");
+          const saved = localStorage.getItem("domina-html-theme");
+          const theme = (qp === "dark" || qp === "light") ? qp : (saved === "dark" ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          const meta = document.getElementById("meta-theme-color");
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#121826" : "#E3D9C3");
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+    <header class="mobile-bar">
+      {hideSidebar ? (
+        <a href={backLink.href} class="menu-btn back-mobile-btn" aria-label={backLink.label} title={backLink.label}>
+          <span aria-hidden="true">←</span>
+          <span class="menu-label">{backLink.label}</span>
+        </a>
+      ) : (
+        <button
+          type="button"
+          class="menu-btn"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="barra-curso"
+          aria-label="Abrir temario"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span class="menu-label">Temario</span>
+        </button>
+      )}
+
+      <BrandMark compact />
+
+      <div class="mobile-actions">
+        <BotonProyectos compact current={isProyectos} />
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <div class:list={["app-shell", { "no-sidebar": hideSidebar }]}>
+      {!hideSidebar && <Sidebar currentPath={currentPath} />}
+
+      <div class="content-column">
+        <header class:list={["top-header", { "with-brand": hideSidebar }]}>
+          {hideSidebar && (
+            <div class="top-brand-group">
+              <BrandMark compact />
+              <a href={backLink.href} class="top-back-link">← {backLink.label}</a>
+            </div>
+          )}
+
+          <nav class="top-nav" aria-label="Navegación rápida">
+            <a href="/temario" class="top-nav-link" aria-current={isTemario ? "page" : undefined}>
+              Temario
+            </a>
+            <a href="/glosario" class="top-nav-link" aria-current={isGlosario ? "page" : undefined}>
+              Glosario
+            </a>
+            <BotonProyectos current={isProyectos} />
+            {hideSidebar && <ThemeToggle />}
+          </nav>
+        </header>
+
+        <main id="contenido-principal" class:list={["main-area", { "main-full": hideSidebar }]} tabindex="-1">
+          <slot />
+        </main>
+
+        <footer class="site-footer">
+          <p>
+            <strong>domina.html</strong> · Curso abierto en español sobre el estándar HTML Living.
+            Tu progreso y tema se guardan solo en este navegador.
+          </p>
+          <div class="footer-links">
+            <a href="/temario">Temario completo</a>
+            <a href="/glosario">Glosario HTML5</a>
+            <a href="/proyectos">Proyectos</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const THEME_KEY = "domina-html-theme";
+      const PROGRESS_KEY = "domina-html-progress-v1";
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#121826" : "#E3D9C3");
+        document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(theme === "dark"));
+          const nextText = theme === "dark" ? "Cambiar a modo papel kraft" : "Cambiar a modo oscuro";
+          btn.setAttribute("title", nextText);
+          btn.setAttribute("aria-label", nextText);
+        });
+      }
+
+      const initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(initialTheme);
+
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch {}
+          applyTheme(next);
+        });
+      });
+
+      // Drawer movil
+      const sidebar = document.getElementById("barra-curso");
+      const menuBtn = document.querySelector("[data-menu-toggle]");
+      const backdrop = document.querySelector("[data-drawer-backdrop]");
+
+      function setDrawer(open) {
+        if (!sidebar || !menuBtn || !backdrop) return;
+        sidebar.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        backdrop.hidden = !open;
+      }
+
+      menuBtn?.addEventListener("click", () => {
+        const open = !sidebar?.classList.contains("is-open");
+        setDrawer(open);
+      });
+      backdrop?.addEventListener("click", () => setDrawer(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar?.classList.contains("is-open")) {
+          setDrawer(false);
+          menuBtn?.focus();
+        }
+      });
+
+      // Buscador en barra lateral + atajo '/'
+      const searchInput = document.querySelector("[data-course-search]");
+      const sectionGroups = [...document.querySelectorAll("[data-section-group]")];
+      const emptySearch = document.querySelector("[data-empty-search]");
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          document.activeElement &&
+          !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) &&
+          !document.activeElement.isContentEditable
+        ) {
+          e.preventDefault();
+          if (window.innerWidth <= 960) setDrawer(true);
+          searchInput?.focus();
+        }
+      });
+
+      searchInput?.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        let anyVisible = false;
+        sectionGroups.forEach((group) => {
+          const items = [...group.querySelectorAll("[data-topic-item]")];
+          let matchesInSec = 0;
+          items.forEach((item) => {
+            const text = item.getAttribute("data-search-text") || "";
+            const match = !q || text.includes(q);
+            item.hidden = !match;
+            if (match) matchesInSec++;
+          });
+          group.hidden = matchesInSec === 0;
+          if (q && matchesInSec > 0) group.open = true;
+          if (matchesInSec > 0) anyVisible = true;
+        });
+        if (emptySearch) emptySearch.hidden = anyVisible;
+      });
+
+      // Progreso en barra lateral desde localStorage
+      function syncSidebarProgress() {
+        let solved = {};
+        try {
+          solved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+        } catch {}
+        let doneTopics = 0;
+        document.querySelectorAll("[data-topic-check]").forEach((badge) => {
+          const id = badge.getAttribute("data-topic-check");
+          const entry = id ? solved[id] : null;
+          const isDone = Boolean(entry && entry.completed);
+          badge.classList.toggle("done", isDone);
+          if (isDone) doneTopics++;
+        });
+        const pill = document.querySelector("[data-sidebar-progress]");
+        if (pill) {
+          pill.textContent = `${doneTopics} ${doneTopics === 1 ? "resuelto" : "resueltos"}`;
+        }
+      }
+
+      syncSidebarProgress();
+      window.addEventListener("domina-progress-updated", syncSidebarProgress);
+    </script>
+  </body>
+</html>
+
+<style>
+  .app-shell {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .app-shell.no-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .content-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .top-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem clamp(1rem, 2.2vw, 2rem) 0;
+  }
+
+  .top-header.with-brand {
+    justify-content: space-between;
+    padding: 0.9rem clamp(1rem, 3vw, 2.5rem);
+    border-bottom: 2px solid var(--border-soft);
+    background: var(--surface);
+  }
+
+  .top-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .top-back-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.3rem 0.65rem;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 4px;
+    background: var(--bg);
+  }
+
+  .top-back-link:hover {
+    color: var(--ink-strong);
+    border-color: var(--accent);
+  }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .top-nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.32rem 0.55rem;
+    border-radius: 4px;
+  }
+
+  .top-nav-link:hover,
+  .top-nav-link[aria-current="page"] {
+    color: var(--ink-strong);
+    background: var(--cobalt-tint);
+  }
+
+  .main-area {
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: clamp(1rem, 1.8vw, 1.5rem) clamp(1rem, 2.2vw, 2rem) 3.5rem;
+  }
+
+  .main-area.main-full {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 4rem;
+  }
+
+  .mobile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .back-mobile-btn {
+    text-decoration: none;
+  }
+
+  .site-footer {
+    border-top: 2px solid var(--border);
+    background: var(--surface);
+    padding: 1.15rem clamp(1.1rem, 4vw, 3.2rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.1rem;
+    font-weight: 700;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 16, 26, 0.55);
+    z-index: 110;
+  }
+
+  @media (max-width: 960px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .top-header {
+      display: none;
+    }
+
+    .mobile-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg);
+      color: var(--ink-strong);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      padding: 0.4rem 0.7rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .mobile-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+
+    .mobile-brand-ext {
+      background: var(--accent-fill);
+      color: var(--accent-fill-ink);
+      padding: 0.03em 0.24em;
+      margin-left: 0.1em;
+      border-radius: 3px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .mobile-bar {
+      padding: 0.6rem 0.75rem;
+      gap: 0.45rem;
+    }
+
+    .menu-label {
+      display: none;
+    }
+
+    .menu-btn {
+      padding: 0.4rem 0.55rem;
+      min-height: 36px;
+    }
+  }
+</style>

@@ -1,11 +1,267 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HtmlDomVisor, { type VisorPreset } from "../components/HtmlDomVisor.astro";
+import { SECTIONS, TOTAL_TOPICS, PUBLISHED_TOPICS } from "../data/curriculum";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const homePresets: VisorPreset[] = [
+  {
+    label: "Semántica + <search>",
+    note: "Edita una etiqueta o prueba añadir un <footer> para ver cómo cambia el árbol de accesibilidad.",
+    code: `<header>
+  <h1>Guía HTML5</h1>
+</header>
+<main>
+  <search>
+    <input type="search" placeholder="Buscar tema...">
+  </search>
+  <p>Estructura clara antes que decoración.</p>
+</main>`
+  },
+  {
+    label: "Modal <dialog>",
+    note: "HTML moderno incluye ventanas modales nativas sin librerías externas.",
+    code: `<main>
+  <h2>Confirmar envío</h2>
+  <dialog open>
+    <p>Aviso nativo dentro de dialog.</p>
+    <form method="dialog">
+      <button>Cerrar</button>
+    </form>
+  </dialog>
+</main>`
+  },
+  {
+    label: "Acordeón sin JS",
+    note: "Cuando dos <details> comparten el mismo name, forman un acordeón exclusivo.",
+    code: `<section>
+  <details name="faq" open>
+    <summary>¿Necesito JavaScript aquí?</summary>
+    <p>No: el atributo name coordina el cierre automático.</p>
+  </details>
+  <details name="faq">
+    <summary>¿Funciona en lectores de pantalla?</summary>
+    <p>Sí, summary expone su estado abierto o cerrado.</p>
+  </details>
+</section>`
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="domina-html · Aprende HTML5 moderno paso a paso"
+  description="Aprende HTML5 en español, paso a paso, viendo su estructura real en el árbol DOM y practicando en vivo. Gratis y sin registro."
+>
+  <section class="hero">
+    <h1>Aprende HTML5 viendo su estructura real</h1>
+    <p class="hero-sub">
+      Lecciones cortas en español, un visor vivo que traduce tu código al árbol DOM y ejercicios autocorregibles.
+      {" "}<strong>{SECTIONS.length} secciones y {TOTAL_TOPICS} temas</strong> al día con el estándar HTML Living, gratis y sin crear cuenta.
+    </p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="/antes-de-empezar/que-es-html-hoy">
+        Empieza desde cero
+      </a>
+      <a class="btn btn-secondary" href="/temario">
+        Ver el temario ({PUBLISHED_TOPICS}/{TOTAL_TOPICS})
+      </a>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-label="Demostración interactiva de HTML5">
+    <HtmlDomVisor
+      id="visor-portada"
+      heading="Pruébalo aquí: escribe HTML y mira el árbol DOM al instante"
+      presets={homePresets}
+      editable={true}
+    />
+  </section>
+
+  <section class="method-section" aria-labelledby="metodo-titulo">
+    <h2 id="metodo-titulo">Cómo se aprende aquí</h2>
+    <dl class="method-ledger">
+      <div class="method-row">
+        <dt>Lees poco</dt>
+        <dd>Cada lección explica una sola idea en español directo, sin rodeos ni capítulos interminables.</dd>
+      </div>
+      <div class="method-row">
+        <dt>Miras la estructura</dt>
+        <dd>El visor vivo convierte tus etiquetas en árbol DOM y roles de accesibilidad en tiempo real.</dd>
+      </div>
+      <div class="method-row">
+        <dt>HTML primero</dt>
+        <dd>Aprendes lo que HTML5 resuelve por sí solo (formularios, <code>&lt;dialog&gt;</code>, <code>popover</code>, <code>&lt;search&gt;</code>) antes de tocar CSS o JS.</dd>
+      </div>
+      <div class="method-row">
+        <dt>Practicas al instante</dt>
+        <dd>En el panel lateral de cada tema te esperan 4 retos: autoevaluación, ordenar marcado, cazar errores y laboratorio en vivo.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="start-section" aria-labelledby="empezar-titulo">
+    <div class="start-copy">
+      <h2 id="empezar-titulo">Por dónde empezar</h2>
+      <h3>Qué es HTML hoy y cómo lo interpreta el navegador</h3>
+      <p>
+        De dónde viene HTML5, por qué hoy es un estándar vivo mantenido por WHATWG, cómo transforma tu archivo de texto en un árbol navegable y qué papel cumplen CSS y JavaScript alrededor.
+      </p>
+      <div class="start-meta">
+        <span class="badge">Sección 0 · Lección 1</span>
+        <span class="badge">7 min</span>
+        <span class="badge badge-ok">4 ejercicios</span>
+      </div>
+      <div class="start-actions">
+        <a class="btn btn-primary" href="/antes-de-empezar/que-es-html-hoy">Abrir la primera lección</a>
+        <a class="btn btn-secondary" href="/anatomia-y-fundamentos/el-arbol-dom">Saltar directo al árbol DOM</a>
+      </div>
+    </div>
+
+    <aside class="release-note">
+      <h3>Curso completo (80/80)</h3>
+      <p>
+        Las 13 secciones y los {TOTAL_TOPICS} temas ya están publicados con explicaciones originales, visores DOM interactivos y ejercicios autocorregibles. Explora el mapa entero en <a href="/temario">el temario</a>.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-bottom: 1.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 5.4vw, 4.35rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.96;
+    max-width: 17ch;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+    max-width: 60ch;
+    color: var(--ink);
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .demo-section {
+    margin-bottom: 2.8rem;
+  }
+
+  .method-section {
+    padding-top: 2rem;
+    border-top: 2.5px solid var(--border);
+    margin-bottom: 2.8rem;
+  }
+
+  .method-section h2,
+  .start-section h2 {
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    text-transform: uppercase;
+    margin-bottom: 1.15rem;
+  }
+
+  .method-ledger {
+    margin: 0;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    background: var(--surface);
+  }
+
+  .method-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+    gap: 0.75rem 1.5rem;
+    align-items: baseline;
+    padding: 0.95rem 1.2rem;
+    border-bottom: 1.5px dashed var(--border-soft);
+  }
+
+  .method-row:last-child {
+    border-bottom: 0;
+  }
+
+  .method-row dt {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  .method-row dd {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .start-section {
+    padding-top: 2rem;
+    border-top: 2.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .start-copy h3 {
+    font-size: 1.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .start-copy p {
+    max-width: 58ch;
+    margin-bottom: 0.9rem;
+  }
+
+  .start-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .release-note {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .release-note h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .release-note p {
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 980px) {
+    .start-section {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .method-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

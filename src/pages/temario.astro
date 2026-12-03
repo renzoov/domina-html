@@ -1,0 +1,288 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SECTIONS, TOTAL_TOPICS, PUBLISHED_TOPICS, topicUrl } from "../data/curriculum";
+---
+
+<BaseLayout
+  title="El temario · domina-html"
+  description="Mapa completo de las 13 secciones y 80 temas de domina-html, con respaldo local de progreso."
+>
+  <header class="temario-head">
+    <h1>El temario</h1>
+    <p class="temario-lead">
+      <strong>{SECTIONS.length} secciones y {TOTAL_TOPICS} temas</strong> de HTML5 moderno, de cero al estándar vivo de 2026 sin depender de JavaScript o CSS avanzados. {PUBLISHED_TOPICS === TOTAL_TOPICS ? <>Los <strong>{PUBLISHED_TOPICS} temas</strong> ya están publicados y disponibles para practicar.</> : <>Ya hay <strong>{PUBLISHED_TOPICS} temas publicados</strong> y los demás se irán abriendo por bloques.</>}
+    </p>
+    <div class="legend">
+      <span class="badge badge-cobalt">Visor DOM</span>
+      <span class="badge badge-accent">HTML Living / Baseline 2025</span>
+      <span class="badge badge-ok">Reto de marcado</span>
+      <span class="badge">A11y</span>
+    </div>
+  </header>
+
+  <section class="progress-box" aria-labelledby="progreso-titulo">
+    <div class="progress-copy">
+      <h2 id="progreso-titulo">Tu progreso</h2>
+      <p data-temario-progress-text>
+        Todavía no resolviste ningún tema por completo. Se guarda solo en este navegador; descarga una copia si cambias de equipo o limpias tus datos.
+      </p>
+    </div>
+    <div class="progress-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-export-progress>Descargar copia (.json)</button>
+      <label class="btn btn-secondary btn-sm file-btn">
+        Cargar copia
+        <input type="file" accept="application/json,.json" data-import-progress class="sr-only" />
+      </label>
+    </div>
+  </section>
+
+  <div class="sections-grid">
+    {SECTIONS.map((sec) => (
+      <section class="sec-card" aria-labelledby={`sec-${sec.number}`}>
+        <div class="sec-card-head">
+          <h2 id={`sec-${sec.number}`}>
+            <span class="sec-num">{String(sec.number).padStart(2, "0")}</span>
+            <span>{sec.title}</span>
+          </h2>
+          <p>{sec.description}</p>
+        </div>
+
+        <ol class="sec-topics">
+          {sec.topics.map((t) => {
+            const href = topicUrl(t);
+            const topicId = `${t.sectionSlug}/${t.slug}`;
+            return (
+              <li class="sec-topic-row">
+                <div class="topic-main">
+                  {t.published ? (
+                    <a href={href} class="topic-title-link" data-temario-link={topicId}>
+                      {t.title}
+                    </a>
+                  ) : (
+                    <span class="topic-title-muted">{t.title}</span>
+                  )}
+                  <span class="topic-summary">{t.summary}</span>
+                </div>
+                <div class="topic-badges">
+                  {t.hasVisor && <span class="badge badge-cobalt">Visor DOM</span>}
+                  {t.badge && <span class="badge badge-accent">{t.badge}</span>}
+                  {t.isChallenge && <span class="badge badge-ok">Reto</span>}
+                  {!t.published && <span class="badge">Próximamente</span>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  const PROGRESS_KEY = "domina-html-progress-v1";
+
+  function readProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function renderTemarioProgress() {
+    const data = readProgress();
+    const completed = Object.values(data).filter((x) => x && x.completed).length;
+    const textEl = document.querySelector("[data-temario-progress-text]");
+    if (textEl) {
+      textEl.textContent =
+        completed > 0
+          ? `Llevas ${completed} ${completed === 1 ? "tema completado" : "temas completados"} en este navegador.`
+          : "Todavía no resolviste ningún tema por completo. Se guarda solo en este navegador; descarga una copia si cambias de equipo o limpias tus datos.";
+    }
+    document.querySelectorAll("[data-temario-link]").forEach((a) => {
+      const id = a.getAttribute("data-temario-link");
+      if (id && data[id]?.completed) {
+        a.classList.add("is-completed");
+      }
+    });
+  }
+
+  document.querySelector("[data-export-progress]")?.addEventListener("click", () => {
+    const payload = JSON.stringify(readProgress(), null, 2);
+    const blob = new Blob([payload], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "domina-html-progreso.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.querySelector("[data-import-progress]")?.addEventListener("change", async (e) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed && typeof parsed === "object") {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(parsed));
+        window.dispatchEvent(new CustomEvent("domina-progress-updated"));
+        renderTemarioProgress();
+      }
+    } catch {
+      alert("El archivo no parece una copia válida de progreso.");
+    }
+  });
+
+  renderTemarioProgress();
+</script>
+
+<style>
+  .temario-head h1 {
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+
+  .temario-lead {
+    max-width: 64ch;
+    font-size: 1.06rem;
+    margin-bottom: 1rem;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .progress-box {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .progress-copy h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .progress-copy p {
+    max-width: 60ch;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .progress-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .file-btn {
+    cursor: pointer;
+  }
+
+  .sections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sec-card {
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .sec-card-head {
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--border);
+    background: var(--surface-pressed);
+  }
+
+  .sec-card-head h2 {
+    font-size: 1.7rem;
+    margin: 0 0 0.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .sec-card-head p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .sec-topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sec-topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .sec-topic-row:last-child {
+    border-bottom: 0;
+  }
+
+  .topic-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 240px;
+    flex: 1;
+  }
+
+  .topic-title-link {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--ink-strong);
+  }
+
+  .topic-title-link.is-completed::after {
+    content: " ✓";
+    color: var(--ok);
+  }
+
+  .topic-title-muted {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+  }
+
+  .topic-summary {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .topic-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+</style>

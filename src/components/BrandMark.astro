@@ -1,0 +1,95 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a href="/" class:list={["brand-mark", { compact }]} aria-label="domina.html, ir a la portada">
+  <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect class="emblem-box" x="2" y="2" width="32" height="32" rx="5" stroke-width="2.6" />
+    <path class="emblem-angle" d="M12.2 12 6.8 18l5.4 6" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="emblem-angle" d="M23.8 12 29.2 18l-5.4 6" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="emblem-slash" d="M19.8 11.2 16.2 24.8" stroke-width="2.8" stroke-linecap="round" />
+  </svg>
+  <span class="brand-copy">
+    <span class="brand-name">domina<span class="brand-dot">.</span><span class="brand-ext">html</span></span>
+    {!compact && <span class="brand-tagline">HTML5 PASO A PASO</span>}
+  </span>
+</a>
+
+<style>
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--ink-strong);
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark.compact .brand-emblem {
+    width: 28px;
+    height: 28px;
+  }
+
+  .emblem-box {
+    fill: var(--bg);
+    stroke: var(--ink-strong);
+  }
+
+  .emblem-angle {
+    stroke: var(--ink-strong);
+  }
+
+  .emblem-slash {
+    stroke: var(--accent-fill);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 0.16rem;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.65rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-strong);
+  }
+
+  .brand-mark.compact .brand-name {
+    font-size: 1.42rem;
+  }
+
+  .brand-dot {
+    color: var(--accent);
+  }
+
+  .brand-ext {
+    color: var(--accent);
+  }
+
+  :global(html[data-theme="dark"]) .brand-ext,
+  :global(html[data-theme="dark"]) .brand-dot {
+    color: var(--accent-fill);
+  }
+
+  .brand-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+</style>

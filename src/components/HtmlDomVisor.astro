@@ -1,0 +1,649 @@
+---
+import { highlightHtml } from "../utils/highlightHtml";
+
+export interface VisorPreset {
+  label: string;
+  code: string;
+  note?: string;
+}
+
+interface Props {
+  id?: string;
+  heading?: string;
+  presets: VisorPreset[];
+  editable?: boolean;
+}
+
+const {
+  id = "visor-dom",
+  heading = "Visor vivo: Código ↔ Árbol DOM ↔ Vista previa",
+  presets,
+  editable = true
+} = Astro.props;
+
+const first = presets[0];
+const initialHighlighted = highlightHtml(first?.code || "");
+---
+
+<section class="visor-wrap" id={id} data-dom-visor data-presets={JSON.stringify(presets)}>
+  <div class="visor-toolbar">
+    <div class="visor-title-group">
+      <strong class="visor-title">{heading}</strong>
+      {first?.note && <span class="visor-note" data-visor-note>{first.note}</span>}
+    </div>
+    <div class="visor-actions">
+      {presets.length > 1 && (
+        <div class="preset-tabs" role="tablist" aria-label="Ejemplos HTML5">
+          {presets.map((p, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              class:list={["preset-btn", { active: idx === 0 }]}
+              data-preset-idx={idx}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {editable && (
+        <button type="button" class="reset-btn" data-visor-reset>
+          Restaurar
+        </button>
+      )}
+    </div>
+  </div>
+
+  <div class="visor-grid">
+    <div class="visor-col">
+      <div class="col-head col-head-ide">
+        <div class="ide-title">
+          <span class="ide-dots" aria-hidden="true">
+            <span class="ide-dot dot-red"></span>
+            <span class="ide-dot dot-amber"></span>
+            <span class="ide-dot dot-cobalt"></span>
+          </span>
+          <span class="ide-filename">index.html</span>
+        </div>
+        <div class="ide-actions">
+          {!editable && <span class="col-meta">Solo lectura</span>}
+          <button
+            type="button"
+            class="copy-btn copy-btn-on-head"
+            data-visor-copy
+            aria-label="Copiar código HTML5 del visor"
+          >
+            <svg class="copy-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <svg class="check-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span data-copy-label>Copiar</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-body code-col">
+        <label for={`${id}-editor`} class="sr-only">Editor de código HTML5</label>
+        <div class="ide-editor-scroll visor-code-scroll">
+          <div class="ide-editor-stage">
+            <pre class="ide-hl-backdrop" aria-hidden="true" data-visor-hl set:html={initialHighlighted}></pre>
+            <textarea
+              id={`${id}-editor`}
+              class="ide-textarea code-editor"
+              spellcheck="false"
+              readonly={!editable}
+              data-visor-editor
+              rows="11"
+            >{first?.code || ""}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visor-col">
+      <div class="col-head head-accent">
+        <span>Árbol DOM &amp; A11y</span>
+        <span class="col-meta" data-node-count>0 nodos</span>
+      </div>
+      <div class="col-body tree-col" data-visor-tree aria-live="polite"></div>
+    </div>
+
+    <div class="visor-col">
+      <div class="col-head">
+        <span>Vista previa</span>
+        <span class="col-meta">Navegador real</span>
+      </div>
+      <div class="col-body preview-col">
+        <div
+          class="preview-frame"
+          role="region"
+          aria-label="Resultado HTML5 renderizado"
+          data-visor-frame
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { highlightHtml, wireCopyButton } from "../utils/highlightHtml";
+
+  const IMPLICIT_ROLES = {
+    header: "banner",
+    nav: "navigation",
+    main: "main",
+    aside: "complementary",
+    footer: "contentinfo",
+    search: "search",
+    article: "article",
+    section: "region",
+    h1: "heading · 1",
+    h2: "heading · 2",
+    h3: "heading · 3",
+    h4: "heading · 4",
+    h5: "heading · 5",
+    h6: "heading · 6",
+    button: "button",
+    a: "link",
+    ul: "list",
+    ol: "list",
+    li: "listitem",
+    table: "table",
+    th: "columnheader",
+    td: "cell",
+    form: "form",
+    dialog: "dialog",
+    details: "group",
+    summary: "button (disclosure)",
+    progress: "progressbar",
+    meter: "meter",
+    output: "status",
+    img: "img",
+    input: "textbox / control",
+    select: "combobox",
+    textarea: "textbox"
+  };
+
+  function buildTreeNodes(el, depth, out) {
+    if (depth > 8) return;
+    for (const child of el.children) {
+      const tag = child.tagName.toLowerCase();
+      if (tag === "script" || tag === "style") continue;
+      const explicitRole = child.getAttribute("role");
+      const role = explicitRole || IMPLICIT_ROLES[tag] || "";
+      const attrs = [];
+      if (child.hasAttribute("open")) attrs.push("open");
+      if (child.hasAttribute("name")) attrs.push(`name="${child.getAttribute("name")}"`);
+      if (child.hasAttribute("type")) attrs.push(`type="${child.getAttribute("type")}"`);
+      if (child.hasAttribute("popover")) attrs.push("popover");
+      if (child.hasAttribute("popovertarget")) attrs.push("popovertarget");
+      if (child.hasAttribute("command")) attrs.push(`command="${child.getAttribute("command")}"`);
+      if (child.hasAttribute("inert")) attrs.push("inert");
+      if (child.hasAttribute("alt")) attrs.push(`alt="${child.getAttribute("alt")}"`);
+      out.push({ tag, role, attrs, depth });
+      buildTreeNodes(child, depth + 1, out);
+    }
+  }
+
+  function renderShadowPreview(host, code) {
+    const safeCode = code.replace(/<script[\s\S]*?<\/script>/gi, "");
+    const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bg = isDark ? "#192236" : "#EBE3D2";
+    const ink = isDark ? "#ECE6D8" : "#193A8A";
+    const surface = isDark ? "#202B44" : "#E3D9C3";
+    const border = isDark ? "#4D6BB3" : "#193A8A";
+    const accent = isDark ? "#F06A43" : "#95290D";
+    const accentInk = isDark ? "#121826" : "#FAF4E8";
+
+    shadow.innerHTML = `<style>
+      :host {
+        display: block;
+        padding: 14px;
+        min-height: 100%;
+        background: ${bg};
+        color: ${ink};
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      * { box-sizing: border-box; }
+      h1, h2, h3 { margin: 0 0 8px; line-height: 1.15; color: ${ink}; }
+      p { margin: 0 0 8px; }
+      :is(header, nav, main, aside, footer, search, section, article):not([popover]):not([hidden]) {
+        display: block;
+        border: 1.5px dashed ${border};
+        border-radius: 4px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        background: ${surface};
+      }
+      [popover]:not(:popover-open), dialog:not([open]), [hidden] {
+        display: none;
+      }
+      [popover]:popover-open {
+        border: 2px solid ${border};
+        border-radius: 6px;
+        padding: 12px 14px;
+        background: ${surface};
+        color: ${ink};
+      }
+      input, select, textarea {
+        font: inherit;
+        color: ${ink};
+        background: ${bg};
+        border: 1.5px solid ${border};
+        border-radius: 4px;
+        padding: 5px 8px;
+        max-width: 100%;
+      }
+      button {
+        font: inherit;
+        font-weight: 700;
+        background: ${accent};
+        color: ${accentInk};
+        border: 1.5px solid ${accent};
+        border-radius: 4px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+      dialog[open] {
+        position: static;
+        margin: 8px 0 0;
+        border: 2px solid ${accent};
+        background: ${bg};
+        color: ${ink};
+        border-radius: 5px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      details {
+        border: 1.5px solid ${border};
+        border-radius: 4px;
+        padding: 6px 9px;
+        margin-bottom: 6px;
+        background: ${bg};
+      }
+      summary { font-weight: 700; cursor: pointer; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+      th, td { border: 1.5px solid ${border}; padding: 5px 7px; text-align: left; }
+      th { background: ${surface}; }
+    </style>${safeCode}`;
+  }
+
+  function initVisor(root) {
+    const presets = JSON.parse(root.getAttribute("data-presets") || "[]");
+    const editor = root.querySelector("[data-visor-editor]");
+    const hlEl = root.querySelector("[data-visor-hl]");
+    const copyBtn = root.querySelector("[data-visor-copy]");
+    const treeEl = root.querySelector("[data-visor-tree]");
+    const countEl = root.querySelector("[data-node-count]");
+    const frame = root.querySelector("[data-visor-frame]");
+    const noteEl = root.querySelector("[data-visor-note]");
+    const resetBtn = root.querySelector("[data-visor-reset]");
+    const tabs = [...root.querySelectorAll("[data-preset-idx]")];
+
+    let activeIdx = 0;
+
+    wireCopyButton(copyBtn, () => editor?.value || "");
+
+    function update() {
+      if (!editor || !treeEl || !frame) return;
+      const code = editor.value;
+      if (hlEl) {
+        hlEl.innerHTML = highlightHtml(code);
+      }
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(code, "text/html");
+      const nodes = [];
+      buildTreeNodes(doc.body, 0, nodes);
+
+      if (countEl) {
+        countEl.textContent = `${nodes.length} ${nodes.length === 1 ? "nodo" : "nodos"}`;
+      }
+
+      const frag = document.createDocumentFragment();
+      if (nodes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "tree-empty";
+        empty.textContent = "Escribe etiquetas HTML para ver su árbol.";
+        frag.appendChild(empty);
+      } else {
+        nodes.forEach((n) => {
+          const row = document.createElement("div");
+          row.className = "tree-node";
+          row.style.marginLeft = `${Math.min(n.depth, 5) * 14}px`;
+
+          const tagSpan = document.createElement("span");
+          tagSpan.className = "tree-tag";
+          tagSpan.textContent = `<${n.tag}${n.attrs.length ? " " + n.attrs.join(" ") : ""}>`;
+          row.appendChild(tagSpan);
+
+          if (n.role) {
+            const roleSpan = document.createElement("span");
+            roleSpan.className = "tree-role";
+            roleSpan.textContent = n.role;
+            row.appendChild(roleSpan);
+          }
+          frag.appendChild(row);
+        });
+      }
+      treeEl.replaceChildren(frag);
+      renderShadowPreview(frame, code);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-preset-idx") || 0);
+        activeIdx = idx;
+        tabs.forEach((t, i) => {
+          t.classList.toggle("active", i === idx);
+          t.setAttribute("aria-selected", String(i === idx));
+        });
+        if (editor && presets[idx]) editor.value = presets[idx].code;
+        if (noteEl && presets[idx]?.note) noteEl.textContent = presets[idx].note;
+        update();
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      if (editor && presets[activeIdx]) {
+        editor.value = presets[activeIdx].code;
+        update();
+      }
+    });
+
+    editor?.addEventListener("input", update);
+
+    // Actualizar vista previa si cambia el tema claro/oscuro
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    update();
+  }
+
+  document.querySelectorAll("[data-dom-visor]").forEach(initVisor);
+</script>
+
+<style>
+  .visor-wrap {
+    container-type: inline-size;
+    border: 2.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .visor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface-pressed);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .visor-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .visor-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-strong);
+  }
+
+  .visor-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .visor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .preset-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .preset-btn,
+  .reset-btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-strong);
+    cursor: pointer;
+  }
+
+  .preset-btn.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  :global(html[data-theme="dark"]) .preset-btn.active {
+    background: var(--cobalt);
+    color: var(--bg);
+    border-color: var(--cobalt);
+  }
+
+  .reset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .visor-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .visor-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 2px solid var(--border);
+  }
+
+  .visor-col:last-child {
+    border-right: 0;
+  }
+
+  .col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.85rem;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :global(html[data-theme="dark"]) .col-head {
+    background: var(--surface-pressed);
+    color: var(--cobalt);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .col-head.head-accent,
+  :global(html[data-theme="dark"]) .col-head.head-accent {
+    background: var(--accent-fill);
+    color: var(--accent-fill-ink);
+  }
+
+  .col-meta {
+    opacity: 0.9;
+    font-weight: 400;
+  }
+
+  .col-body {
+    padding: 0.75rem;
+    min-height: 245px;
+    background: var(--code-bg);
+  }
+
+  .code-col {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .visor-code-scroll {
+    max-height: 300px;
+    min-height: 245px;
+  }
+
+  .col-head-ide {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    gap: 0.5rem;
+  }
+
+  .copy-btn-on-head {
+    background: var(--surface);
+    color: var(--ink-strong);
+    border-color: var(--border);
+  }
+
+  .tree-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    overflow-y: auto;
+    max-height: 300px;
+  }
+
+  .tree-col :global(.tree-node) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.36rem 0.55rem;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .tree-col :global(.tree-tag) {
+    color: var(--ink-strong);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .tree-col :global(.tree-role) {
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .tree-col :global(.tree-empty) {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .preview-col {
+    padding: 0;
+  }
+
+  .preview-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 245px;
+    border: 0;
+    display: block;
+    background: var(--surface);
+  }
+
+  @container (max-width: 720px) {
+    .visor-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .visor-col:nth-child(2) {
+      border-right: 0;
+    }
+
+    .visor-col:last-child {
+      grid-column: 1 / -1;
+      border-right: 0;
+      border-top: 2px solid var(--border);
+    }
+
+    .visor-col:last-child .col-body,
+    .visor-col:last-child .preview-frame {
+      min-height: 150px;
+      height: auto;
+    }
+  }
+
+  @container (max-width: 500px) {
+    .visor-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .visor-col {
+      border-right: 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .visor-col:last-child {
+      grid-column: auto;
+      border-top: 0;
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .visor-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .visor-col {
+      border-right: 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .visor-col:last-child {
+      border-bottom: 0;
+    }
+
+    .col-body {
+      min-height: 180px;
+    }
+
+    .visor-code-scroll {
+      min-height: 245px;
+      height: auto;
+    }
+
+    .preview-frame {
+      min-height: 150px;
+      height: auto;
+    }
+  }
+</style>
