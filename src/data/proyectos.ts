@@ -347,17 +347,82 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "05-galeria-multimedia",
     titulo: "Galería multimedia adaptable",
     resumen: "Láminas responsivas con <picture>, carga optimizada, reproductor de video con subtítulos WebVTT y audioguía.",
+    intro: "Construye la sala digital de Galería Luz y Forma en estética Fundación Gráfica (rosa empolvado, tinta oscura y granate). Todos los medios (.webp, .jpg, .webm, subtítulos .vtt y audioguía .wav) y estilos.css ya vienen preparados; tú armas la dirección de arte con <picture>, prioridades de carga, video con subtítulos y audio accesible en 7 pasos.",
     nivel: "intermedio",
     tamano: "ancho",
     pasos: 7,
     horas: "2–3",
+    puntos: [
+      "Dirección de arte responsiva con <picture>, <source media> y formatos .webp/.jpg",
+      "Prioridad de carga con fetchpriority=\"high\" en portada y loading=\"lazy\" en archivo",
+      "Reproductor <video> con póster local, <source> WebM y subtítulos WebVTT (<track>)",
+      "Audioguía en <audio>, descarga directa (download) y transcripción en <details>"
+    ],
     temas: ["<picture>", "fetchpriority", "<track>", "<audio>"],
     lecciones: [
       "imagenes-multimedia-graficos/picture-y-formatos-modernos",
       "imagenes-multimedia-graficos/rendimiento-loading-fetchpriority",
       "imagenes-multimedia-graficos/subtitulos-con-track"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Crea la cabecera de exposición (<header class=\"cabecera\">) con su antetítulo, <h1> y bajada, seguida de la barra de navegación <nav class=\"salas\" aria-label=\"Salas de la exposición\"> apuntando a #obra-principal, #sala-laminas y #audiovisual.",
+        comprobar: "Verás el título editorial sobre rosa empolvado y los tres botones de sala con borde granate al pasar el cursor.",
+        pistas: [
+          "Usa <nav aria-label=\"Salas de la exposición\"> con enlaces internos mediante anclas #.",
+          "Los id destino (#obra-principal, #sala-laminas, #audiovisual) ya esperan dentro de <main>."
+        ]
+      },
+      {
+        explicacion: "Inserta la obra protagonista dentro de <figure class=\"obra-hero\"> usando <picture>: dos <source type=\"image/webp\"> con media queries (min-width: 720px para la panorámica y max-width: 719px para la cuadrada) y el <img> de respaldo con fetchpriority=\"high\" y width/height reales.",
+        comprobar: "En escritorio cargará portada-ancha.webp y al estrechar la ventana por debajo de 720 px cambiará automáticamente a portada-cuadrada.webp.",
+        pistas: [
+          "El atributo alt siempre va en el <img> final dentro de <picture>, nunca en <source>.",
+          "Indica fetchpriority=\"high\" y decoding=\"sync\" únicamente en la imagen hero visible al instante."
+        ]
+      },
+      {
+        explicacion: "Añade <figcaption> inmediatamente debajo de </picture> con el título de la obra en <strong>, el año en <time datetime=\"1964\">1964</time> y el detalle de formato.",
+        comprobar: "Debajo de la lámina protagonista aparecerá la ficha técnica en tipografía suave dentro del mismo marco.",
+        pistas: [
+          "<figcaption> debe permanecer como hijo directo de <figure class=\"obra-hero\">.",
+          "Envuelve el año en <time datetime=\"1964\"> para que tenga significado temporal explícito."
+        ]
+      },
+      {
+        explicacion: "Construye <div class=\"rejilla-laminas\"> con tres <figure class=\"lamina\">; cada una usa <picture> (<source srcset=\"...webp\" type=\"image/webp\"> + <img src=\"...jpg\" loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"520\">) y su <figcaption>.",
+        comprobar: "Verás tres láminas alineadas en columnas iguales con marco oscuro y ficha inferior.",
+        pistas: [
+          "loading=\"lazy\" aplaza la descarga de láminas fuera del primer pantallazo sin retrasar la portada.",
+          "Incluir width y height evita saltos de diseño (CLS) mientras cargan las imágenes."
+        ]
+      },
+      {
+        explicacion: "Crea la ficha de video (<figure class=\"video-ficha\">) con <video controls preload=\"metadata\" width=\"1200\" height=\"675\" poster=\"medios/cartel-video.webp\">, su <source src=\"medios/recorrido.webm\" type=\"video/webm\"> y la pista de subtítulos <track kind=\"subtitles\" src=\"medios/subtitulos.vtt\" srclang=\"es\" label=\"Español\" default>.",
+        comprobar: "Aparecerá el cartel del Pabellón Solar; al pulsar reproducir verás los 4 segundos animados con los subtítulos en español activados.",
+        pistas: [
+          "preload=\"metadata\" descarga solo metadatos iniciales sin consumir ancho de banda completo antes del clic.",
+          "El atributo booleano default activa automáticamente la pista de subtítulos en español."
+        ]
+      },
+      {
+        explicacion: "Añade la ficha de audioguía (<figure class=\"audio-ficha\">) con <audio controls preload=\"metadata\" src=\"medios/audioguia.wav\">, el botón de descarga con download=\"luz-y-forma-audioguia.wav\" y una transcripción desplegable con <details> y <summary>.",
+        comprobar: "Podrás escuchar el acorde introductorio en el reproductor nativo, descargar el .wav y abrir la transcripción sin JavaScript.",
+        pistas: [
+          "El atributo download fuerza la descarga del archivo con el nombre sugerido en lugar de abrirlo en otra pestaña.",
+          "Ofrecer una transcripción escrita junto a audio/video garantiza acceso a personas con discapacidad auditiva."
+        ]
+      },
+      {
+        explicacion: "Cierra la galería con <footer class=\"pie\"> mostrando el horario dentro de <time> y un enlace de regreso a #top.",
+        comprobar: "Al pulsar «Volver a la entrada ↑» la ventana se desplazará suavemente al inicio de la exposición.",
+        pistas: [
+          "<footer> va fuera de <main>, justo antes de cerrar <div class=\"pagina\">.",
+          "Usa <time datetime=\"10:00\"> y <time datetime=\"20:00\"> para estructurar las horas de visita."
+        ]
+      }
+    ]
   },
   {
     numero: 6,
