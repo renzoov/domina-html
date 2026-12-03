@@ -181,6 +181,7 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "03-tabla-de-planes",
     titulo: "Comparativa accesible de planes",
     resumen: "Tabla de suscripción legible para humanos y lectores de pantalla, con grupos de columnas y pie comparativo.",
+    intro: "Construye una tabla comparativa real del Club Folio en estética Cianotipo Técnico (Prusia profundo y ocre). El diseño visual ya viene preparado en estilos.css; tú estructuras la tabla en HTML5 semántico para que cualquier persona y lector de pantalla recorra cada celda sin perder el contexto.",
     nivel: "intermedio",
     tamano: "destacado",
     pasos: 7,
@@ -197,7 +198,65 @@ export const PROYECTOS: ProyectoMeta[] = [
       "listas-y-tablas/encabezados-scope-y-fusion",
       "listas-y-tablas/colgroup-y-accesibilidad-tablas"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Añade <caption> justo dentro de <table> para asignar un título programático a la comparativa de suscripciones. Los lectores de pantalla anuncian este título antes de entrar en las celdas.",
+        comprobar: "Recarga en el navegador y verás aparecer el título superior en ocre encima de las columnas.",
+        pistas: [
+          "El elemento <caption> debe ser el primer hijo directo de <table>.",
+          "Evita sustituirlo por un <h3> externo si el texto describe exactamente los datos de la tabla."
+        ]
+      },
+      {
+        explicacion: "Define la estructura física de las cuatro columnas con <colgroup> y cuatro <col>, añadiendo la clase .col-destacado a la tercera columna («Edición Completa»).",
+        comprobar: "Cuando añadas las filas en los pasos siguientes, toda la columna central recibirá un sutil sombreado cian sin repetir clases en cada <td>.",
+        pistas: [
+          "Usa una etiqueta <col> por cada columna visual de la tabla (4 en total).",
+          "En CSS, <col> acepta propiedades como background o width aplicándolas a toda la columna vertical."
+        ]
+      },
+      {
+        explicacion: "Crea la cabecera <thead> con una fila <tr> y cuatro encabezados <th scope=\"col\">: la primera columna indica el concepto y las tres siguientes cada plan con su precio mensual dentro de <span class=\"precio\">.",
+        comprobar: "Verás la línea cian inferior separando los encabezados y el plan recomendado destacado en bloque ocre.",
+        pistas: [
+          "El atributo scope=\"col\" vincula explícitamente cada encabezado con toda su columna vertical.",
+          "Incluye el precio dentro de <span class=\"precio\"> para que estilos.css lo muestre en línea inferior con números tabulares."
+        ]
+      },
+      {
+        explicacion: "Dentro de <tbody>, escribe las tres primeras filas de prestaciones digitales e impresas usando <th scope=\"row\"> para el nombre de cada fila y <abbr title=\"...\"> para siglas como EPUB y DRM.",
+        comprobar: "Al pasar el ratón sobre EPUB o DRM verás el subrayado punteado y la descripción completa al detenerte.",
+        pistas: [
+          "Las celdas de etiqueta de fila deben ser <th scope=\"row\">, no <td>.",
+          "Completa exactamente 3 <td> por fila para alinear cada valor con su plan en <thead>."
+        ]
+      },
+      {
+        explicacion: "Inserta una fila divisoria <tr class=\"grupo-fila\"> cuyo <th scope=\"colgroup\" colspan=\"4\"> abarque todo el ancho para agrupar el bloque «Comunidad, club de debate y eventos», seguido de sus dos filas de prestaciones.",
+        comprobar: "Aparecerá la banda horizontal azul oscuro separando las ventajas de comunidad de las de lectura.",
+        pistas: [
+          "Como la tabla tiene 4 columnas en total, usa colspan=\"4\" en la celda agrupadora.",
+          "El valor scope=\"colgroup\" indica que esa cabecera abarca todo el grupo de filas inferior."
+        ]
+      },
+      {
+        explicacion: "Añade <tfoot> con la fila resumen de pago anual («Total con pago anual (2 meses gratis)»), utilizando nuevamente <th scope=\"row\"> en la primera celda y los importes anuales en <td>.",
+        comprobar: "En la parte inferior de la tabla verás la fila de cierre en ocre separada por otra línea cian.",
+        pistas: [
+          "<tfoot> agrupa totales o resúmenes de columnas para que tanto el DOM como lectores de pantalla lo reconozcan como pie de tabla.",
+          "Respeta las 4 celdas (1 <th scope=\"row\"> + 3 <td>) para conservar la alineación."
+        ]
+      },
+      {
+        explicacion: "Completa <figure> con su <figcaption> explicando condiciones e impuestos, cierra </figure> y añade debajo un <aside aria-label=\"Información para bibliotecas y centros educativos\"> con enlace mailto: para licencias institucionales.",
+        comprobar: "Verás la nota legal en tipografía suave bajo la tabla y la tarjeta inferior con el correo enlazado en ocre.",
+        pistas: [
+          "<figcaption> debe permanecer dentro de <figure>, inmediatamente después de cerrar </table>.",
+          "<aside> representa contenido complementario independiente de la tabla principal."
+        ]
+      }
+    ]
   },
   {
     numero: 4,

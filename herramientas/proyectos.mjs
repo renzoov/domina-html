@@ -207,7 +207,7 @@ function verificar(pedida) {
       const an = analizar(readFileSync(finalPath, 'utf8'));
       if (!an.bloques.length) throw new Error('Sin pasos');
       if (!existsSync(iniPath)) throw new Error('Falta inicial/index.html');
-      if (readFileSync(iniPath, 'utf8') !== archivoEnPaso(an, 0)) {
+      if (readFileSync(iniPath, 'utf8').replace(/\r\n/g, '\n') !== archivoEnPaso(an, 0)) {
         throw new Error('inicial/index.html desincronizado respecto a final/index.html');
       }
       if (!existsSync(capPath)) throw new Error('Falta captura.png');
