@@ -38,6 +38,10 @@ const isProyectos = currentPath.startsWith("/proyectos");
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#E3D9C3" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Precarga de las fuentes que se ven al abrir cualquier página (texto, títulos y código) -->
+    <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <script is:inline>
       (() => {

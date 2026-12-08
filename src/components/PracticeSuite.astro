@@ -370,7 +370,7 @@ const tabs = [
     const ink = isDark ? "#ECE6D8" : "#193A8A";
     const border = isDark ? "#4D6BB3" : "#193A8A";
     shadow.innerHTML = `<style>
-      :host { display: block; padding: 10px; min-height: 100%; background: ${bg}; color: ${ink}; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+      :host { display: block; padding: 10px; min-height: 100%; background: ${bg}; color: ${ink}; font-family: "Source Sans 3", "Source Sans 3 Fallback", system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
       * { box-sizing: border-box; }
       h1, h2, h3 { margin: 0 0 6px; color: ${ink}; }
       p { margin: 0 0 6px; }

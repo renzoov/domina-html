@@ -1,0 +1,8 @@
+# Cabeceras de Cloudflare Pages.
+# Fuentes y archivos con hash de Astro: caché de un año, sin revalidar en cada página.
+# Si cambias una fuente, cámbiale también el nombre del archivo para que los navegadores la descarguen de nuevo.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

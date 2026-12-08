@@ -113,11 +113,54 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+
+/*
+  Respaldos con métricas ajustadas: mientras carga la fuente web, el texto se dibuja
+  con una fuente del sistema escalada para ocupar el mismo espacio, así el cambio
+  no mueve el diseño. Valores calculados con fontTools a partir de los .woff2 de /public/fonts.
+*/
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  font-weight: 400;
+  size-adjust: 92.64%;
+  ascent-override: 110.53%;
+  descent-override: 43.18%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold");
+  font-weight: 600 700;
+  size-adjust: 90.95%;
+  ascent-override: 112.59%;
+  descent-override: 43.98%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
+  font-weight: 700 800;
+  size-adjust: 93.90%;
+  ascent-override: 106.50%;
+  descent-override: 21.30%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Martian Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  font-weight: 400 700;
+  size-adjust: 116.65%;
+  ascent-override: 85.73%;
+  descent-override: 17.15%;
+  line-gap-override: 0.00%;
+}
+
 :root {
   color-scheme: light;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
-  --font-mono: "Martian Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "Martian Mono", "Martian Mono Fallback", ui-monospace, Consolas, monospace;
 
   /* Imprenta Risografica — Claro (Kraft sin blanquear + Cobalto + Naranja) */
   --bg: #E3D9C3;
