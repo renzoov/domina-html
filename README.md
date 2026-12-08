@@ -14,6 +14,7 @@
 | **4 retos por lección** | Autoevaluación paso a paso, Ordenar marcado, Detective de errores y Laboratorio en vivo (`328` ejercicios en total) |
 | **Proyectos HTML5** | sección [`/proyectos`](https://domina-html.pages.dev/proyectos) en Bento Grid con descargas `.zip`, demo viva y guía paso a paso |
 | **Glosario A–W** | términos, etiquetas modernas y conceptos de accesibilidad con filtro instantáneo y enlace directo al temario |
+| **Reporte de errores** | cada lección, reto y proyecto termina con «¿Viste un error…? Avísame en GitHub», que abre un formulario de issue con la página ya rellenada |
 
 ## Qué lo hace distinto
 
@@ -81,8 +82,8 @@ No necesitas cuenta ni backend: todo el avance de lecciones, retos resueltos, pa
 
 ## Diseño y tecnología
 
-- **Dirección visual:** *Imprenta Risográfica* (`DESIGN.md`), con paleta en papel kraft cálido (`#E3D9C3`), tinta azul cobalto (`#193A8A`), naranja risográfico (`#F06A43`) y modo oscuro dedicado (`#121826`), usando las fuentes autoalojadas **Barlow Condensed**, **Source Sans 3** y **Martian Mono**.
-- **Stack:** [Astro](https://astro.build) en generación estática (`90+` rutas HTML puras), TypeScript y JavaScript vanilla sin frameworks de UI pesados ni dependencias externas de resaltado.
+- **Dirección visual:** *Imprenta Risográfica* (`DESIGN.md`), con paleta en papel kraft cálido (`#E3D9C3`), tinta azul cobalto (`#193A8A`), naranja risográfico (`#F06A43`) y modo oscuro dedicado (`#121826`), usando las fuentes autoalojadas **Barlow Condensed**, **Source Sans 3** y **Martian Mono**, precargadas, con caché de un año (`public/_headers`) y respaldos del sistema con métricas ajustadas para que el texto no salte mientras cargan.
+- **Stack:** [Astro](https://astro.build) en generación estática (`90+` rutas HTML puras, más una página 404 propia), TypeScript y JavaScript vanilla sin frameworks de UI pesados ni dependencias externas de resaltado.
 
 ## Cómo ejecutarlo en local
 
@@ -129,15 +130,17 @@ Si no se define, los enlaces de **Ver el proyecto terminado** usan la copia loca
 │   │   ├── curriculum.ts   13 secciones y 82 temas completos
 │   │   ├── glossary.ts     glosario A–W enlazado a lecciones
 │   │   ├── proyectos.ts    metadatos, pasos, pistas y lecciones de cada proyecto
+│   │   ├── sitio.ts        URL del sitio y del repositorio, y enlaces de reporte a GitHub
 │   │   └── lessons/        contenido y 4 ejercicios por tema (sec0.ts .. sec12.ts)
 │   ├── layouts/            BaseLayout (barra lateral, cabecera rápida y tema) y LessonLayout (split + panel fijo)
 │   ├── lib/                analizador de pasos HTML para los proyectos (pasos-proyecto.mjs)
-│   ├── pages/              portada, temario, glosario, rutas dinámicas de lecciones y sección /proyectos
+│   ├── pages/              portada, temario, glosario, 404, rutas dinámicas de lecciones y sección /proyectos
 │   ├── styles/             tokens.css (claro/oscuro) y global.css
 │   └── utils/              tokenizador y copiado HTML5 estilo IDE (highlightHtml.ts)
 ├── proyectos/              submódulo Git → renzoov/domina-html-proyectos
 ├── herramientas/           script Node para generar iniciales, capturas, verificar pasos y zips
-├── public/                 favicon.svg y fuentes autoalojadas (.woff2)
+├── public/                 favicon.svg, fuentes autoalojadas (.woff2) y _headers (caché en Cloudflare Pages)
+├── .github/ISSUE_TEMPLATE/ formularios para reportar errores de lecciones, del sitio y sugerencias
 └── docs/capturas/          capturas de este README
 ```
 
