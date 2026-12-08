@@ -249,7 +249,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         calloutTitle: "Compatibilidad",
-        text: "<dialog> y method=\"dialog\" funcionan en todos los navegadores modernos desde hace años. closedby es más reciente: lo soportan Chrome y Edge desde la versión 134 y Firefox desde la 141. Revisa su insignia Baseline en MDN antes de depender de él. Si un navegador no lo reconoce, el <dialog> sigue funcionando: solo pierde el cierre que configuraste, y un modal abierto con showModal() se seguirá cerrando con Esc."
+        text: "<dialog> y method=\"dialog\" funcionan en todos los navegadores modernos desde hace años. closedby es más reciente: lo soportan Chrome y Edge desde la versión 134 y Firefox desde la 141, y Safari lo incorpora en la 27.3, todavía en beta cuando se escribió esta lección. Revisa su insignia Baseline en MDN antes de depender de él. Si un navegador no lo reconoce, el <dialog> sigue funcionando: solo pierde el cierre que configuraste, y un modal abierto con showModal() se seguirá cerrando con Esc."
       }
     ],
     summary: [
@@ -387,7 +387,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         items: [
           "popover (o popover=\"auto\"): comportamiento estándar. Al abrirlo cierra otros popovers automáticos abiertos y se cierra solo al hacer clic fuera o pulsar Escape (light-dismiss).",
           "popover=\"manual\": no cierra otros popovers ni se cierra al hacer clic fuera; resulta útil para notificaciones tipo toast o paneles persistentes que deben cerrarse explícitamente.",
-          "popover=\"hint\" (novedad, por ahora solo en Chromium): pensado para tooltips. Se cierra con clic fuera como auto, pero al abrirse no cierra los popovers auto que ya estén abiertos, así que puedes mostrar una pista sobre un menú desplegado."
+          "popover=\"hint\" (novedad: completo en Chrome y Edge 151 y en Firefox 153; Safari lo trae en la 27.3): pensado para tooltips. Se cierra con clic fuera como auto, pero al abrirse no cierra los popovers auto que ya estén abiertos, así que puedes mostrar una pista sobre un menú desplegado."
         ]
       },
       { type: "h2", text: "2. Conectar botones con popovertarget y popovertargetaction" },
@@ -417,7 +417,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         calloutTitle: "Compatibilidad y siguiente paso",
-        text: "popover (auto y manual) es Baseline desde 2024: funciona en Chrome, Edge, Firefox y Safari. popover=\"hint\" es más nuevo y conviene tratarlo como mejora progresiva. Por defecto el navegador centra los popovers en la pantalla; para pegarlos al botón que los abre se usa CSS Anchor Positioning (position-anchor y position-area), que ya es trabajo de CSS y no de HTML."
+        text: "popover (auto y manual) es Baseline desde 2024: funciona en Chrome, Edge, Firefox y Safari. popover=\"hint\" es más nuevo (Chrome y Edge 151, Firefox 153 y Safari a partir de la 27.3), así que trátalo como mejora progresiva. Por defecto el navegador centra los popovers en la pantalla; para pegarlos al botón que los abre se usa CSS Anchor Positioning (position-anchor y position-area), que ya es trabajo de CSS y no de HTML."
       }
     ],
     summary: [
@@ -731,7 +731,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         calloutTitle: "Compatibilidad",
-        text: "inert es Baseline desde 2023. hidden=\"until-found\" funciona en Chrome y Edge desde 2022 y en Firefox desde la versión 139. En un navegador sin soporte, el bloque se comporta como un hidden normal: queda oculto y la búsqueda en página no lo encuentra. No escondas ahí información imprescindible sin otra forma de llegar a ella, como un <details> o un enlace."
+        text: "inert es Baseline desde 2023. hidden=\"until-found\" funciona en Chrome y Edge desde la versión 102 (2022) y en Firefox desde la 148. Firefox 139 a 147 y Safari 26.2 ya lo reconocen, pero no desplazan bien la página hasta el texto encontrado. En un navegador sin soporte, el bloque se comporta como un hidden normal: queda oculto y la búsqueda en página no lo encuentra. No escondas ahí información imprescindible sin otra forma de llegar a ella, como un <details> o un enlace."
       }
     ],
     summary: [
@@ -871,7 +871,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "ul",
         items: [
           "Separadores nativos con <hr>: puedes colocar <hr> directamente entre <option> o <optgroup> para dividir bloques visualmente. Funciona hoy en los navegadores principales.",
-          "<select> personalizable (con CSS appearance: base-select, por ahora solo en navegadores Chromium como Chrome y Edge 135 o posteriores): permite incluir un <button><selectedcontent></selectedcontent></button> para controlar el botón disparador y colocar iconos o subtítulos dentro de cada <option>, manteniendo navegación por teclado y envío en <form>."
+          "<select> personalizable (con CSS appearance: base-select, disponible en Chrome y Edge 135 y en Safari 27; Firefox todavía no lo activa por defecto): permite incluir un <button><selectedcontent></selectedcontent></button> para controlar el botón disparador y colocar iconos o subtítulos dentro de cada <option>, manteniendo navegación por teclado y envío en <form>."
         ]
       },
       {
@@ -890,14 +890,14 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         calloutTitle: "Mejora progresiva, no Baseline",
-        text: "El <select> personalizable todavía no es Baseline: Firefox y Safari aún no lo incorporan. Úsalo como mejora progresiva: un navegador sin soporte descarta el <button> y el <selectedcontent> al leer el HTML y muestra el <select> clásico, que sigue funcionando con teclado y enviándose en el formulario. Consulta su insignia en MDN antes de depender de él."
+        text: "El <select> personalizable todavía no es Baseline: Firefox aún no lo activa por defecto (solo con una opción experimental). Úsalo como mejora progresiva: un navegador sin soporte descarta el <button> y el <selectedcontent> al leer el HTML y muestra el <select> clásico, que sigue funcionando con teclado y enviándose en el formulario. Consulta su insignia en MDN antes de depender de él."
       }
     ],
     summary: [
       "contenteditable=\"plaintext-only\" habilita edición en línea evitando que se pegue HTML no deseado.",
       "spellcheck=\"false\" evita marcas ortográficas en campos técnicos o código.",
       "draggable=\"true\" permite arrastrar elementos distintos de <a> e <img>.",
-      "<select> moderno admite <hr> como separador nativo y, con appearance: base-select (por ahora solo en Chromium), <button><selectedcontent></selectedcontent></button> y opciones enriquecidas."
+      "<select> moderno admite <hr> como separador nativo y, con appearance: base-select (Chrome, Edge y Safari 27; aún no en Firefox), <button><selectedcontent></selectedcontent></button> y opciones enriquecidas."
     ],
     exercises: {
       topicId: "html-interactivo-declarativo/edicion-arrastre-y-select-moderno",
