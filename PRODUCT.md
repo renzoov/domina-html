@@ -16,17 +16,18 @@ Enseñar HTML5 moderno (estándar WHATWG vigente hasta 2026) paso a paso, median
 
 ## Positioning
 
-Curso hermano de `domina-js`, con una estructura editorial y pedagógica equivalente (13 secciones y 80 temas en Astro, `/temario`, `/glosario`, búsqueda rápida y progreso local exportable), pero con una identidad visual totalmente nueva y 100 % enfocada en HTML5 declarativo y moderno — dejando fuera Rayos X, Proyectos y contenidos profundos de CSS o JavaScript.
+Curso hermano de `domina-js`, con una estructura editorial y pedagógica equivalente (13 secciones y 80 temas en Astro, `/temario`, `/glosario`, búsqueda rápida y progreso local exportable), pero con una identidad visual totalmente nueva y 100 % enfocada en HTML5 declarativo y moderno — dejando fuera Rayos X y contenidos profundos de CSS o JavaScript. Incluye una sección propia de 8 proyectos integradores solo con HTML5.
 
 ## Operating Context
 
-Lectura y práctica interactiva en navegador (escritorio y móvil). El curso opera como sitio estático en Astro (`astro: ^7.4.14`), con 13 secciones numeradas (0 a 12), 80 temas (incluyendo retos de marcado al cierre de cada sección), barra lateral persistente con buscador (`/`), página de `/temario` con respaldo/carga de progreso en `localStorage` y `/glosario` alfabético de etiquetas y atributos HTML.
+Lectura y práctica interactiva en navegador (escritorio y móvil). El curso opera como sitio estático en Astro (`astro: ^7.4.14`), con 13 secciones numeradas (0 a 12), 80 temas (incluyendo retos de marcado al cierre de cada sección), barra lateral persistente con buscador (`/`), página de `/temario` con respaldo/carga de progreso en `localStorage` `/glosario` alfabético de etiquetas y atributos HTML, y `/proyectos` con 8 proyectos guiados (submódulo Git `proyectos/` → `domina-html-proyectos`).
 
 ## Capabilities and Constraints
 
 - **Contenido original:** El temario toma como guía estructural los índices de *Manning - HTML5 in Action* y *O'Reilly - HTML5 The Missing Manual, 2nd Edition*, actualizado con especificaciones modernas de HTML (2024–2026) y redactado con explicaciones, ejemplos y ejercicios 100 % originales.
 - **Alcance técnico:** Enfoque estricto en HTML5. CSS y JavaScript solo se mencionan en lo mínimo necesario (enlaces `<link>`, `<script>`, `class`/`id`, `data-*`) y se destacan las capacidades HTML declarativas actuales (`<dialog>`, `popover`, Invoker Commands `command`/`commandfor`, `<details name="...">`, `inert`, `hidden="until-found"`, `<search>`, `<picture>`).
-- **Sin Rayos X ni Proyectos:** No incluye sandbox libre de ejecución ni sección de proyectos completos.
+- **Sin Rayos X:** No incluye sandbox libre de ejecución.
+- **Proyectos HTML5:** `/proyectos` en Bento Grid con 8 proyectos por niveles (Fácil, Intermedio, Avanzado y Proyecto final). Cada uno tiene una guía paso a paso con explicación, comprobación, pistas y solución copiable; descargas `proyecto-inicial.zip` y `proyecto-final.zip`, y una demo viva. Cada proyecto lleva su propia estética en `estilos.css` ya terminado, para que el alumno solo escriba HTML. El proyecto final (08) funciona en modo «arreglar»: parte de una web heredada rota y la repara paso a paso.
 - **Mecánica de lección:** Lectura breve + avisos (`¡ojo!`, `tip`) + visor vivo (`Código ↔ Árbol DOM / Accesibilidad + Vista previa`) + resumen + bloque `¡A practicar!` (Autoevaluación, Ordenar, Detective y Laboratorio con pistas y validación en vivo).
 - **Sin cuenta ni backend:** Gratis, sin registro; el progreso se guarda localmente en `localStorage` con exportación/importación en JSON.
 
@@ -34,7 +35,7 @@ Lectura y práctica interactiva en navegador (escritorio y móvil). El curso ope
 
 - Nombre del producto: `domina-html`
 - Idioma: Español (`lang="es"`)
-- Diseño visual aprobado por el usuario: **Imprenta Risográfica** (papel kraft `#E3D9C3` con tintas cobalto `#193A8A` y naranja riso `#E85A32` / tinta `#95290D`, cero fondo blanco) más **botón de cambio a modo oscuro** (papel carbón/azul noche `#121826` con tintas hueso `#ECE6D8`, cobalto claro `#7BA4FF` y naranja riso `#F06A43`).
+- Diseño visual aprobado por el usuario: **Imprenta Risográfica** (papel kraft `#E3D9C3` con tintas cobalto `#193A8A` y naranja riso `#F06A43` como relleno / `#95290D` como texto, cero fondo blanco) más **botón de cambio a modo oscuro** (papel carbón/azul noche `#121826` con tintas hueso `#ECE6D8`, cobalto claro `#7BA4FF` y naranja riso `#F06A43`).
 - El diseño debe ser totalmente nuevo y distinto al pizarrón verde con tiza de `domina-js`.
 
 ## Evidence on Hand

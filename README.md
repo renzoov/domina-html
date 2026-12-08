@@ -38,11 +38,22 @@ Cada lección mantiene fijado en escritorio el panel **¡A practicar!** (`Autoev
 
 ### 3. Proyectos integradores solo con HTML5
 
-Desde el botón **Proyectos** en la cabecera superior accedes al [mapa en Bento Grid](https://domina-html.pages.dev/proyectos) con 8 proyectos reales por niveles (*Fácil*, *Intermedio*, *Avanzado* y *Proyecto final*). Cada proyecto vive en su propio repositorio ([`domina-html-proyectos`](https://github.com/renzoov/domina-html-proyectos)), conectado aquí mediante submódulo en `proyectos/`:
+Desde el botón **Proyectos** en la cabecera superior accedes al [mapa en Bento Grid](https://domina-html.pages.dev/proyectos) con 8 proyectos reales por niveles (*Fácil*, *Intermedio*, *Avanzado* y *Proyecto final*), todos publicados. Cada proyecto vive en su propio repositorio ([`domina-html-proyectos`](https://github.com/renzoov/domina-html-proyectos)), conectado aquí mediante submódulo en `proyectos/`:
 
-- Descargas **`proyecto-inicial.zip`** (`estilos.css` terminado + `index.html` con comentarios `<!-- PASO n -->` para enfocarte solo en HTML5).
+- Descargas **`proyecto-inicial.zip`** (`estilos.css` terminado + `index.html` con comentarios `<!-- PASO n -->` para enfocarte solo en HTML5). En el proyecto final el inicial es una web heredada rota y cada paso te muestra el fragmento antiguo que debes sustituir.
 - Sigues la guía paso a paso con pistas, solución copiable y casillas de avance.
 - Comparas tu trabajo abriendo la **demo en ejecución** o descargando **`proyecto-final.zip`**.
+
+| N.º | Proyecto | Nivel | Conceptos clave |
+|---|---|---|---|
+| 01 | [Ficha editorial de perfil](https://domina-html.pages.dev/proyectos/ficha-de-perfil) | Fácil | `<!DOCTYPE>`, `<header>`, `<time>`, `<address>` |
+| 02 | [Carta de cafetería y glosario](https://domina-html.pages.dev/proyectos/carta-de-cafeteria) | Fácil | `<dl>`/`<dt>`/`<dd>`, `<ol>`, anclas `#`, `<mark>` |
+| 03 | [Comparativa accesible de planes](https://domina-html.pages.dev/proyectos/tabla-de-planes) | Intermedio | `<table>`, `<colgroup>`, `scope`, `colspan` |
+| 04 | [Portada documental con buscador](https://domina-html.pages.dev/proyectos/portada-con-buscador) | Intermedio | `<search>`, skip link, `<article>`, `noopener` |
+| 05 | [Galería multimedia adaptable](https://domina-html.pages.dev/proyectos/galeria-multimedia) | Intermedio | `<picture>`, `fetchpriority`, `<track>`, `<audio>` |
+| 06 | [Formulario completo de inscripción](https://domina-html.pages.dev/proyectos/formulario-de-reserva) | Avanzado | `<fieldset>`, `inputmode`, `<datalist>`, `formnovalidate` |
+| 07 | [Centro de ayuda interactivo sin JS](https://domina-html.pages.dev/proyectos/centro-de-ayuda) | Avanzado | `popover`, `<dialog>`, `commandfor`, `hidden="until-found"` |
+| 08 | [Auditoría y rescate de HTML roto](https://domina-html.pages.dev/proyectos/rescate-html-roto) | Proyecto final | auditoría de accesibilidad, landmarks, teclado, HTML Living |
 
 ![Pantalla Bento Grid de Proyectos HTML5 agrupados por dificultad](docs/capturas/proyectos.png)
 
@@ -71,11 +82,11 @@ No necesitas cuenta ni backend: todo el avance de lecciones, retos resueltos, pa
 ## Diseño y tecnología
 
 - **Dirección visual:** *Imprenta Risográfica* (`DESIGN.md`), con paleta en papel kraft cálido (`#E3D9C3`), tinta azul cobalto (`#193A8A`), naranja risográfico (`#F06A43`) y modo oscuro dedicado (`#121826`), usando las fuentes autoalojadas **Barlow Condensed**, **Source Sans 3** y **Martian Mono**.
-- **Stack:** [Astro](https://astro.build) en generación estática (`85+` rutas HTML puras), TypeScript y JavaScript vanilla sin frameworks de UI pesados ni dependencias externas de resaltado.
+- **Stack:** [Astro](https://astro.build) en generación estática (`90+` rutas HTML puras), TypeScript y JavaScript vanilla sin frameworks de UI pesados ni dependencias externas de resaltado.
 
 ## Cómo ejecutarlo en local
 
-Requiere Node.js 22 o superior y clonar con el submódulo de proyectos:
+Requiere Node.js 22.23 o superior (ver `engines` en `package.json`) y clonar con el submódulo de proyectos:
 
 ```sh
 git clone --recurse-submodules https://github.com/renzoov/domina-html.git
@@ -113,7 +124,7 @@ Si no se define, los enlaces de **Ver el proyecto terminado** usan la copia loca
 
 ```text
 ├── src/
-│   ├── components/         BrandMark, Sidebar, ThemeToggle, BotonProyectos, HtmlDomVisor, PracticeSuite, CodeBlock, PasoProyecto
+│   ├── components/         BrandMark, Sidebar, ThemeToggle, BotonProyectos, HtmlDomVisor, PracticeSuite, CodeBlock, Callout y proyectos/PasoProyecto
 │   ├── data/
 │   │   ├── curriculum.ts   13 secciones y 80 temas completos
 │   │   ├── glossary.ts     glosario A–W enlazado a lecciones
