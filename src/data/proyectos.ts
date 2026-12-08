@@ -612,16 +612,89 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "08-rescate-html-roto",
     titulo: "Auditoría y rescate de HTML roto",
     resumen: "Recibes una web heredada llena de etiquetas obsoletas, divs clicables e inputs sin label, y la reparas en 8 pasos.",
+    intro: "Rescata la web de 2009 del taller de bicicletas Rueda Libre, en estética Señal de Taller (papel crema, tinta negra, amarillo de señalización y azul). Esta vez no partes de una página vacía: el index.html inicial funciona a medias, con doctype HTML 4.01, <center>, <font>, <marquee>, spans clicables, una tabla sin encabezados y un formulario sin etiquetas. En cada paso auditas un fragmento y lo sustituyes por HTML Living Standard accesible, sin tocar estilos.css.",
     nivel: "final",
     tamano: "final",
     pasos: 8,
     horas: "3–4",
+    puntos: [
+      "Doctype, lang, codificación UTF-8 y viewport que permite hacer zoom",
+      "Landmarks header, nav, main y footer con enlace para saltar al contenido",
+      "Enlaces y botones nativos en lugar de spans y divs con onclick",
+      "Tabla de datos con <caption> y <th scope>, imagen con alt y formulario con <label>"
+    ],
     temas: ["A11y audit", "Landmarks", "Teclado", "HTML Living"],
     lecciones: [
       "accesibilidad-desde-html/el-arbol-de-accesibilidad",
       "accesibilidad-desde-html/primera-regla-de-aria",
       "estandares-legado-y-futuro/museo-html-obsoleto"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Abre el index.html inicial en el navegador: verás acentos rotos («cÃ¡maras», «DÃa»). Audita las primeras líneas del documento: el doctype HTML 4.01, el <html> sin lang, el <meta http-equiv> que declara iso-8859-1 cuando el archivo está en UTF-8, un viewport de 1024 px que bloquea el zoom y un <title> genérico. Sustitúyelos por <!doctype html>, <html lang=\"es\">, <meta charset=\"utf-8\">, un viewport adaptable y un título descriptivo.",
+        comprobar: "Recarga la página: los acentos y la ñ se ven bien y la pestaña muestra «Rueda Libre · Taller de bicicletas en Valparaíso». En el móvil ya puedes ampliar con dos dedos.",
+        pistas: [
+          "La codificación declarada debe coincidir con la real del archivo; hoy siempre es UTF-8, y <meta charset> debe aparecer en los primeros 1024 bytes.",
+          "user-scalable=no y maximum-scale=1 impiden ampliar el texto: es un fallo de accesibilidad (WCAG 1.4.4)."
+        ]
+      },
+      {
+        explicacion: "Elimina bgcolor de <body>: el color de fondo pertenece a estilos.css. Después añade como primer hijo del body un enlace <a class=\"saltar\" href=\"#contenido\"> y convierte el <div class=\"cabecera\"> con <center> y <font> en un <header class=\"cabecera\"> con un <h1> real y un párrafo <p class=\"lema\">.",
+        comprobar: "Pulsa Tab nada más cargar la página: aparece arriba el enlace «Saltar al contenido principal». En DevTools (pestaña Accesibilidad), el header expone el rol banner y el título es un heading de nivel 1.",
+        pistas: [
+          "<center> y <font> son obsoletos: solo cambiaban la apariencia y no aportaban ningún significado.",
+          "El enlace para saltar debe ser lo primero que alcance el teclado; aunque esté oculto, el CSS lo muestra al recibir el foco."
+        ]
+      },
+      {
+        explicacion: "Los <span class=\"enlace\" onclick=\"location.href=...\"> parecen enlaces, pero no reciben foco con Tab, no se anuncian como enlaces y no se pueden abrir en otra pestaña. Reemplaza el <div class=\"menu\"> por <nav class=\"menu\" aria-label=\"Principal\"> con una lista <ul> de tres <a href> reales, y quita los separadores «|».",
+        comprobar: "Recorre el menú con Tab: los tres enlaces reciben foco con su contorno y Enter te lleva a cada sección. El lector de pantalla anuncia «navegación Principal, lista, 3 elementos».",
+        pistas: [
+          "Primera regla de ARIA: si existe un elemento nativo (<a>, <button>), úsalo en lugar de añadir role y tabindex a un span.",
+          "Agrupar los enlaces en una <ul> le dice a la tecnología de apoyo cuántas opciones tiene el menú."
+        ]
+      },
+      {
+        explicacion: "El contenido principal está dentro de un <div id=\"contenido\"> sin significado. Cambia solo la etiqueta de apertura por <main id=\"contenido\" tabindex=\"-1\">; el cierre lo corregirás en el paso 8.",
+        comprobar: "Activa el enlace para saltar del paso 2: el foco aterriza en el contenido y la siguiente pulsación de Tab sigue desde la primera sección, no desde el menú.",
+        pistas: [
+          "Una página solo debe tener un <main> visible; es el landmark al que saltan los usuarios de lector de pantalla.",
+          "tabindex=\"-1\" permite que el elemento reciba el foco desde el enlace sin añadirlo al recorrido normal con Tab."
+        ]
+      },
+      {
+        explicacion: "Audita la sección de servicios: el título es un <div class=\"titulo\">, la imagen no tiene alt y la lista está hecha con &bull; y <br>. Sustitúyela por <section id=\"servicios\" aria-labelledby=\"t-servicios\"> con un <h2 id=\"t-servicios\">, la imagen con alt descriptivo, width y height, y una <ul class=\"servicios\"> de cuatro <li>.",
+        comprobar: "La lista muestra viñetas azules y, en el panel de accesibilidad, la imagen tiene nombre accesible y aparece la región «Nuestros servicios».",
+        pistas: [
+          "Sin alt, muchos lectores de pantalla leen el nombre del archivo («taller punto svg»). Si una imagen fuera decorativa usarías alt=\"\".",
+          "width y height reservan el espacio de la imagen antes de que cargue y evitan saltos en el diseño."
+        ]
+      },
+      {
+        explicacion: "La tabla de horarios no tiene <caption> ni encabezados: los títulos son celdas <td> con <b>, y border, cellpadding y width son atributos de presentación obsoletos. Reescríbela dentro de <section id=\"horarios\"> con <caption>, un <thead> con tres <th scope=\"col\"> y un <tbody> en el que la primera celda de cada fila sea <th scope=\"row\">.",
+        comprobar: "La fila de encabezados aparece en negro y amarillo, y la descripción sale encima de la tabla. Un lector de pantalla leerá «Sábado, Tarde: Cerrado» al moverse por las celdas.",
+        pistas: [
+          "<caption> debe ser el primer hijo de <table>: es el nombre accesible de la tabla.",
+          "scope=\"col\" y scope=\"row\" indican qué celdas describe cada encabezado."
+        ]
+      },
+      {
+        explicacion: "El formulario usa placeholder en lugar de etiquetas, type=\"text\" para el correo, un <select> sin opción vacía y un <div class=\"boton\" onclick> que no funciona con el teclado. Reescríbelo en <section id=\"cita\"> con un <label for> por campo, type=\"email\", autocomplete, required, una primera <option value=\"\"> y un <button type=\"submit\" class=\"boton\">.",
+        comprobar: "Haz clic en «Nombre» y el cursor salta a su campo. Pulsa «Pedir cita» con todo vacío y el navegador muestra sus avisos nativos; con Tab, el botón recibe el foco y se activa con Enter o Espacio.",
+        pistas: [
+          "El placeholder desaparece al escribir y no sustituye a un <label>: el nombre accesible debe estar siempre visible.",
+          "Un <button type=\"submit\"> envía el formulario sin JavaScript y respeta la validación nativa; el div con onclick se la saltaba."
+        ]
+      },
+      {
+        explicacion: "Cierra el contenido principal cambiando el </div> por </main>. Después sustituye el <div class=\"pie\"> con <marquee> y <font> por un <footer class=\"pie\"> con un aviso estático <p class=\"aviso\">, un <address> con un enlace tel: y el copyright actualizado dentro de <small>.",
+        comprobar: "El texto ya no se desplaza solo y el teléfono se puede pulsar. Valida el resultado en validator.w3.org («Check by file upload»): no debe aparecer ningún error. Compáralo con la demo terminada.",
+        pistas: [
+          "<marquee> es obsoleto y el movimiento automático sin pausa incumple WCAG 2.2.2: un texto estático es más legible.",
+          "<address> marca la información de contacto del autor o del negocio, y <small> la letra pequeña como los derechos de autor."
+        ]
+      }
+    ]
   }
 ];

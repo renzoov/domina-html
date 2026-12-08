@@ -14,6 +14,7 @@ const grupos = (Object.keys(NIVELES_PROYECTO) as NivelProyecto[]).map((nivel) =>
 });
 
 const finalProject = PROYECTOS.find((p) => p.nivel === "final")!;
+const FinalTag = finalProject.publicado ? "a" : "article";
 ---
 
 <BaseLayout
@@ -127,7 +128,12 @@ const finalProject = PROYECTOS.find((p) => p.nivel === "final")!;
       </header>
 
       <div class="final-wrap">
-        <article class="bento-card final-card" data-proyecto={finalProject.slug} data-pasos={finalProject.pasos}>
+        <FinalTag
+          class:list={["bento-card", "final-card", { "is-preview": !finalProject.publicado }]}
+          href={finalProject.publicado ? `/proyectos/${finalProject.slug}` : undefined}
+          data-proyecto={finalProject.slug}
+          data-pasos={finalProject.pasos}
+        >
           <div class="final-copy">
             <div class="card-top">
               <span class="card-num">0{finalProject.numero}</span>
@@ -171,7 +177,7 @@ const finalProject = PROYECTOS.find((p) => p.nivel === "final")!;
               <path d="M246 174h48" stroke="var(--ok)" stroke-width="2.4" />
             </g>
           </svg>
-        </article>
+        </FinalTag>
       </div>
     </section>
   </div>
