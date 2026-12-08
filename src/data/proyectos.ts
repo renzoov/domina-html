@@ -521,17 +521,90 @@ export const PROYECTOS: ProyectoMeta[] = [
     carpeta: "07-centro-de-ayuda",
     titulo: "Centro de ayuda interactivo sin JS",
     resumen: "Acordeones exclusivos, menú flotante con popover, búsqueda en página y ventana modal con Invoker Commands.",
+    intro: "Construye el centro de ayuda de Atlas Desk en estética Menta Operativa (tablero de soporte en menta con tinta verde petróleo y acento violeta). Los estilos de acordeones, popovers y ventana modal ya están listos en estilos.css; tú añades toda la interactividad con HTML declarativo —<details name>, popover, hidden=\"until-found\", <dialog closedby> e Invoker Commands— sin una sola línea de JavaScript en 8 pasos.",
     nivel: "avanzado",
     tamano: "ancho",
     pasos: 8,
     horas: "3",
+    puntos: [
+      "Acordeones exclusivos agrupados con <details name=\"...\">",
+      "Menús flotantes con popover=\"auto\", popovertarget y popovertargetaction",
+      "Contenido oculto que se revela al buscar en página con hidden=\"until-found\"",
+      "Ventana modal <dialog closedby=\"any\"> abierta y cerrada con commandfor y command"
+    ],
     temas: ["popover", "<dialog>", "commandfor", "until-found"],
     lecciones: [
       "html-interactivo-declarativo/details-summary-y-name",
       "html-interactivo-declarativo/popover-y-popovertarget",
       "html-interactivo-declarativo/invoker-commands"
     ],
-    publicado: false
+    publicado: true,
+    guiasPasos: [
+      {
+        explicacion: "Crea la cabecera del centro de ayuda (<header class=\"cabecera\">) con un antetítulo <p class=\"antetitulo\">, el único <h1> de la página («Centro de ayuda interactivo») y una bajada <p class=\"bajada\"> que resuma qué funciona sin scripts.",
+        comprobar: "Verás el antetítulo violeta en monoespaciada sobre el gran título verde petróleo y la bajada en gris verdoso.",
+        pistas: [
+          "Una página debe tener un único <h1> que nombre su contenido principal.",
+          "El <header> que está fuera de <main> expone el rol banner en el árbol de accesibilidad."
+        ]
+      },
+      {
+        explicacion: "Añade la barra <nav class=\"barra-utilidades\" aria-label=\"Accesos rápidos de soporte\"> con un <button type=\"button\" class=\"btn-popover\" popovertarget=\"menu-rapido\" popovertargetaction=\"toggle\"> y tres enlaces internos a #faq, #facturacion y #busqueda-pagina.",
+        comprobar: "Aparece la barra blanca con el botón redondeado «Atajos de asistencia ▾». Todavía no abre nada: el popover se crea en el paso siguiente.",
+        pistas: [
+          "popovertarget debe coincidir exactamente con el id del elemento popover que vas a crear.",
+          "Usa aria-label en <nav> cuando la página pueda tener más de una navegación, para que el lector de pantalla las distinga."
+        ]
+      },
+      {
+        explicacion: "Crea justo debajo el menú flotante <div id=\"menu-rapido\" class=\"menu-popover\" popover=\"auto\"> con un título, una lista <ul> de tres enlaces y un botón final «Cerrar menú» con popovertarget=\"menu-rapido\" y popovertargetaction=\"hide\".",
+        comprobar: "Pulsa «Atajos de asistencia»: el menú aparece en la capa superior. Se cierra con Esc, con un clic fuera o con el botón «Cerrar menú».",
+        pistas: [
+          "Con popover=\"auto\" el navegador gestiona solo el cierre ligero (Esc y clic fuera) y cierra otros popovers auto abiertos.",
+          "Un elemento con popover está oculto por defecto: no necesitas hidden ni CSS para esconderlo."
+        ]
+      },
+      {
+        explicacion: "Dentro de <main>, crea <section id=\"faq\" aria-labelledby=\"t-faq\"> con su <h2 id=\"t-faq\"> y un <div class=\"acordeon\"> con tres <details name=\"faq-cuenta\">, cada uno con su <summary> y un párrafo de respuesta. Deja abierto el primero con el atributo open.",
+        comprobar: "Abre otra pregunta del grupo: la que estaba abierta se cierra sola, porque todos comparten el mismo name.",
+        pistas: [
+          "Los <details> con el mismo valor de name forman un grupo exclusivo: solo uno puede estar abierto a la vez.",
+          "<summary> debe ser el primer hijo de <details>; es el control que se enfoca con el teclado y se activa con Enter o Espacio."
+        ]
+      },
+      {
+        explicacion: "Añade la segunda sección <section id=\"facturacion\" aria-labelledby=\"t-facturacion\"> con su <h2> y otro acordeón de dos <details name=\"faq-facturacion\"> sobre prorrateo y facturas rectificativas.",
+        comprobar: "Puedes tener abierta una pregunta de cuenta y otra de facturación al mismo tiempo: cada grupo es exclusivo solo dentro de su propio name.",
+        pistas: [
+          "Usa un name distinto por grupo; si repites «faq-cuenta», los cinco acordeones se cerrarían entre sí.",
+          "aria-labelledby convierte la <section> en una región con nombre accesible tomado de su encabezado."
+        ]
+      },
+      {
+        explicacion: "Crea <section id=\"busqueda-pagina\" aria-labelledby=\"t-busqueda\"> con una nota que explique el atajo Ctrl + F usando <kbd> y <code>, y debajo un <article class=\"ficha-oculta\" hidden=\"until-found\"> con la referencia técnica sobre webhooks y facturas rectificativas.",
+        comprobar: "La ficha amarilla no se ve al cargar. Pulsa Ctrl + F (o Cmd + F) y busca «reintentan»: el navegador quita el hidden, muestra la ficha y resalta el texto encontrado.",
+        pistas: [
+          "A diferencia de hidden a secas, hidden=\"until-found\" deja el contenido disponible para la búsqueda en página y los enlaces a fragmentos.",
+          "Marca las teclas con <kbd> y los términos técnicos con <code> para que su significado también quede en el HTML."
+        ]
+      },
+      {
+        explicacion: "Construye la tarjeta <section id=\"contacto-directo\" class=\"caja-soporte\"> con dos botones Invoker Commands: «Abrir ventana de soporte» con commandfor=\"modal-contacto\" command=\"show-modal\" y «Ver estado del servicio» con commandfor=\"aviso-estado\" command=\"toggle-popover\". Debajo añade el popover <div id=\"aviso-estado\" class=\"menu-popover\" popover=\"auto\">.",
+        comprobar: "«Ver estado del servicio» abre y cierra el aviso flotante. «Abrir ventana de soporte» todavía no hace nada: el <dialog> llega en el último paso.",
+        pistas: [
+          "commandfor apunta al id del elemento que se controla y command indica la acción: show-modal, close, toggle-popover, show-popover o hide-popover.",
+          "Invoker Commands sustituye al clásico onclick=\"dialog.showModal()\" por atributos declarativos."
+        ]
+      },
+      {
+        explicacion: "Fuera de <main>, crea <dialog id=\"modal-contacto\" class=\"modal\" closedby=\"any\" aria-labelledby=\"t-modal\"> con una cabecera (título <h2 id=\"t-modal\"> y un botón ✕ con command=\"close\" y aria-label=\"Cerrar ventana\") y un <form method=\"dialog\"> con asunto y descripción obligatorios, más los botones «Cancelar» (command=\"close\") y «Registrar consulta» (type=\"submit\").",
+        comprobar: "Abre la ventana de soporte: el fondo se oscurece y el foco queda atrapado dentro. Puedes cerrarla con ✕, «Cancelar», Esc o un clic fuera; «Registrar consulta» la cierra solo si los dos campos están completos.",
+        pistas: [
+          "closedby=\"any\" permite cerrar con Esc y con clic en el fondo; closedby=\"closerequest\" solo con Esc.",
+          "Un <form method=\"dialog\"> cierra su <dialog> al enviarse sin recargar la página, pero antes respeta la validación nativa con required."
+        ]
+      }
+    ]
   },
   {
     numero: 8,
