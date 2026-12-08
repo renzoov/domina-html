@@ -20,7 +20,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "Qué significa HTML realmente" },
+      { type: "h2", text: "1. Qué significa HTML realmente" },
       {
         type: "p",
         text: "HTML viene de HyperText Markup Language (lenguaje de marcado de hipertexto). Su trabajo no es calcular operaciones ni decidir la paleta de colores: su trabajo es envolver contenido con etiquetas para decirle al navegador, a los buscadores y a los lectores de pantalla qué papel cumple cada trozo de información."
@@ -29,7 +29,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
         type: "p",
         text: "Cuando escribes <h1>Noticias</h1> en lugar de un simple texto grande en negrita, estás declarando jerarquía. Cuando usas <button> en lugar de un bloque genérico, el navegador ya sabe que esa pieza recibe foco por teclado y se activa con Enter o Espacio."
       },
-      { type: "h2", text: "HTML5 hoy es un estándar vivo (WHATWG)" },
+      { type: "h2", text: "2. HTML5 hoy es un estándar vivo (WHATWG)" },
       {
         type: "p",
         text: "Durante años se habló de «HTML4» y «HTML5» como versiones congeladas en el tiempo. Hoy el lenguaje evoluciona de forma continua bajo el HTML Living Standard mantenido por WHATWG junto a los fabricantes de navegadores."
@@ -43,7 +43,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
         kind: "tip",
         text: "Regla de oro del curso: antes de buscar CSS o JavaScript para resolver algo interactivo o estructural, pregúntate primero si HTML moderno ya lo trae de serie."
       },
-      { type: "h2", text: "Cómo se reparte el trabajo en la web" },
+      { type: "h2", text: "3. Cómo se reparte el trabajo en la web" },
       {
         type: "ul",
         items: [
@@ -150,7 +150,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
   "antes-de-empezar/tu-entorno-y-herramientas": {
     lead: "Para escribir HTML5 profesional no necesitas instaladores pesados ni servidores complejos: basta un buen editor de texto y las herramientas que ya trae tu navegador.",
     blocks: [
-      { type: "h2", text: "Un editor pensado para código" },
+      { type: "h2", text: "1. Un editor pensado para código" },
       {
         type: "p",
         text: "Evita editores de documentos como Word, porque agregan formatos invisibles y comillas tipográficas que rompen las etiquetas. Usa un editor de código como Visual Studio Code, Zed o Sublime Text."
@@ -159,7 +159,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
         type: "p",
         text: "Conviene activar dos ayudas desde el primer día: guardado automático (o atajo rápido) y ajuste de línea para no hacer scroll horizontal en etiquetas largas."
       },
-      { type: "h2", text: "Tu mejor lupa: las DevTools del navegador" },
+      { type: "h2", text: "2. Tu mejor lupa: las DevTools del navegador" },
       {
         type: "p",
         text: "Cualquier navegador moderno (Firefox, Chrome, Edge o Safari) incluye herramientas de inspección. Pulsa F12 o clic derecho → Inspeccionar sobre cualquier página para abrir la pestaña Elementos."
@@ -419,7 +419,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
   "antes-de-empezar/documentacion-y-validacion": {
     lead: "Ningún desarrollador memoriza todos los atributos de HTML. Lo profesional es saber consultar fuentes fiables y pasar tu código por un validador antes de darlo por bueno.",
     blocks: [
-      { type: "h2", text: "Tres fuentes de verdad para HTML" },
+      { type: "h2", text: "1. Tres fuentes de verdad para HTML" },
       {
         type: "ul",
         items: [
@@ -428,7 +428,7 @@ export const SEC0_LESSONS: Record<string, LessonContent> = {
           "Baseline (en MDN y web.dev): te indica con una insignia clara si una función moderna ya funciona en Chrome, Edge, Firefox y Safari."
         ]
       },
-      { type: "h2", text: "Por qué validar tu HTML aunque «se vea bien»" },
+      { type: "h2", text: "2. Por qué validar tu HTML aunque «se vea bien»" },
       {
         type: "p",
         text: "El navegador rara vez muestra un error visible cuando olvidas cerrar una etiqueta o anidas un bloque prohibido; simplemente intenta adivinar qué querías decir. Ese arreglo automático puede variar o romper lectores de pantalla sin que te des cuenta."

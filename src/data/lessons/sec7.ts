@@ -29,7 +29,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "El arte de escribir el atributo alt" },
+      { type: "h2", text: "1. El arte de escribir el atributo alt" },
       {
         type: "p",
         text: "<img> es un elemento vacío (sin cierre) cuyos dos atributos esenciales son src y alt. El atributo alt comunica la información o función de la imagen cuando no se ve —ya sea por usar lector de pantalla, por conexión lenta o por fallo al cargar el recurso—."
@@ -43,7 +43,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
           "Nunca omitas el atributo alt: si falta, muchos lectores de pantalla leen en voz alta la ruta o el nombre del archivo (img_2026_final_v2.webp)."
         ]
       },
-      { type: "h2", text: "Reservar espacio con width y height (adiós CLS)" },
+      { type: "h2", text: "2. Reservar espacio con width y height (adiós CLS)" },
       {
         type: "p",
         text: "Cuando añades width y height en píxeles enteros directamente en HTML (sin unidades px), el navegador calcula enseguida la proporción (aspect-ratio) antes de descargar la imagen. Combinado con CSS responsivo (img { max-width: 100%; height: auto; }), reserva el hueco exacto y evita el salto brusco de contenido llamado CLS (Cumulative Layout Shift)."
@@ -52,12 +52,32 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         text: "Omitir alt no equivale a alt=\"\". Sin atributo alt, la imagen se vuelve un error de accesibilidad y expone la URL del archivo al usuario."
+      },
+      { type: "h2", text: "3. Zonas clicables en una imagen: <map> y <area>" },
+      {
+        type: "p",
+        text: "Un mapa de imagen convierte partes de una foto en enlaces: el atributo usemap=\"#nombre\" de <img> apunta a un <map name=\"nombre\">, y cada <area> define una zona con shape (rect, circle o poly), coords en píxeles y href. Cada <area> con href necesita su propio alt, porque es lo que anuncia el lector de pantalla."
+      },
+      {
+        type: "code",
+        filename: "mapa-imagen.html",
+        text: `<img src="plano-campus.png" alt="Plano del campus" width="600" height="400" usemap="#campus">
+<map name="campus">
+  <area shape="rect" coords="20,30,220,180" href="/biblioteca" alt="Biblioteca">
+  <area shape="circle" coords="420,200,60" href="/cafeteria" alt="Cafetería">
+</map>`
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        text: "Las coordenadas son píxeles fijos y no se adaptan cuando la imagen cambia de tamaño. Para planos o infografías adaptables suele ser mejor un SVG inline con enlaces <a> dentro, o una lista de enlaces junto a la imagen."
       }
     ],
     summary: [
       "<img> siempre debe llevar atributo alt: texto útil si aporta información o alt=\"\" si es decorativa.",
       "Si una imagen envuelve un enlace o botón, su alt describe la acción.",
-      "Declarar width y height intrínsecos en HTML permite al navegador reservar espacio y prevenir saltos visuales (CLS)."
+      "Declarar width y height intrínsecos en HTML permite al navegador reservar espacio y prevenir saltos visuales (CLS).",
+      "<map> y <area> crean zonas clicables en una imagen; cada <area> con href necesita su propio alt."
     ],
     exercises: {
       topicId: "imagenes-multimedia-graficos/img-alt-y-dimensiones",
@@ -83,6 +103,16 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "Los navegadores modernos derivan aspect-ratio a partir de width y height HTML antes de recibir los píxeles."
+          },
+          {
+            prompt: "En un mapa de imagen, ¿qué necesita cada <area> que tenga href?",
+            options: [
+              "Un atributo alt que describa el destino del enlace",
+              "Un atributo title obligatorio",
+              "Un <figcaption> propio"
+            ],
+            correctIndex: 0,
+            explanation: "Cada zona es un enlace; su alt es el texto que lee la tecnología de apoyo."
           }
         ]
       },
@@ -147,7 +177,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   "imagenes-multimedia-graficos/imagenes-adaptables-srcset-sizes": {
     lead: "Enviar una foto de 2400 píxeles a un teléfono de 360 píxeles desperdicia megabytes y batería. Con srcset y sizes le das al navegador un menú de resoluciones para que elija el archivo exacto.",
     blocks: [
-      { type: "h2", text: "Cambio de resolución con descriptores w y sizes" },
+      { type: "h2", text: "1. Cambio de resolución con descriptores w y sizes" },
       {
         type: "p",
         text: "Cuando una misma foto solo cambia de tamaño según el ancho de pantalla, usa srcset con descriptores de ancho real (400w, 800w, 1200w) junto con sizes para indicar cuánto espacio ocupará la imagen en la maquetación."
@@ -166,7 +196,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   height="533"
 >`
       },
-      { type: "h2", text: "Cómo decide el navegador" },
+      { type: "h2", text: "2. Cómo decide el navegador" },
       {
         type: "ul",
         items: [
@@ -175,7 +205,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
           "Conserva siempre src como respaldo para navegadores antiguos o entornos restringidos."
         ]
       },
-      { type: "h2", text: "Descriptores de densidad (1x, 2x) para iconos o miniaturas fijas" },
+      { type: "h2", text: "3. Descriptores de densidad (1x, 2x) para iconos o miniaturas fijas" },
       {
         type: "p",
         text: "Si una imagen mide siempre lo mismo en CSS (por ejemplo, un avatar de 48×48 px), no hace falta sizes: basta srcset=\"avatar-48.png 1x, avatar-96.png 2x\"."
@@ -281,7 +311,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   "imagenes-multimedia-graficos/picture-y-formatos-modernos": {
     lead: "Mientras srcset deja al navegador elegir tamaño libremente, <picture> te da el volante absoluto: sirve formatos modernos como AVIF o WebP con respaldo automático, o cambia por completo el recorte según la pantalla.",
     blocks: [
-      { type: "h2", text: "Caso 1: formatos modernos (AVIF y WebP) con respaldo" },
+      { type: "h2", text: "1. Caso 1: formatos modernos (AVIF y WebP) con respaldo" },
       {
         type: "p",
         text: "El navegador recorre los <source> de arriba abajo y se queda con el primero cuyo atributo type reconozca. Al final siempre debe vivir un <img> obligatorio: es quien realmente dibuja la imagen, aporta el atributo alt y funciona como respaldo si ningún <source> aplica."
@@ -295,7 +325,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   <img src="/img/plaza.jpg" alt="Plaza mayor al mediodía" width="960" height="640">
 </picture>`
       },
-      { type: "h2", text: "Caso 2: dirección de arte con media" },
+      { type: "h2", text: "2. Caso 2: dirección de arte con media" },
       {
         type: "p",
         text: "A veces una foto panorámica horizontal se vuelve minúscula en móvil. Con el atributo media en <source> puedes entregar un recorte vertical en teléfonos y la toma abierta en escritorio:"
@@ -542,7 +572,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   "imagenes-multimedia-graficos/figure-y-figcaption": {
     lead: "No toda imagen necesita pie de foto, ni <figure> sirve solo para fotos: es el contenedor para cualquier contenido autocontenido —diagramas, código, citas o tablas— que lleva una leyenda explicativa.",
     blocks: [
-      { type: "h2", text: "Cuándo usar <figure> y <figcaption>" },
+      { type: "h2", text: "1. Cuándo usar <figure> y <figcaption>" },
       {
         type: "p",
         text: "<figure> representa contenido autónomo al que normalmente se hace referencia desde el texto principal («como muestra la Figura 2») y que podría moverse a un anexo sin romper la comprensión. Opcionalmente lleva un único <figcaption> como primer hijo o como último hijo."
@@ -560,7 +590,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   <figcaption>Ejemplo 1. Buscador nativo sin atributos ARIA adicionales.</figcaption>
 </figure>`
       },
-      { type: "h2", text: "Diferencia entre alt y <figcaption>" },
+      { type: "h2", text: "2. Diferencia entre alt y <figcaption>" },
       {
         type: "ul",
         items: [
@@ -662,7 +692,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   "imagenes-multimedia-graficos/audio-y-video-nativo": {
     lead: "HTML reproduce sonido y vídeo de forma nativa sin plugins: con <audio>, <video>, múltiples <source> y atributos como controls, poster o playsinline tienes control total de reproducción y experiencia.",
     blocks: [
-      { type: "h2", text: "Anatomía de <video> y <audio>" },
+      { type: "h2", text: "1. Anatomía de <video> y <audio>" },
       {
         type: "p",
         text: "Igual que <picture>, tanto <video> como <audio> aceptan varios <source> internos para que el navegador elija el primer códec compatible (por ejemplo WebM/VP9/Opus antes que MP4/H.264/AAC), más texto de respaldo al final por si el navegador no soporta reproducción."
@@ -682,7 +712,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   <p>Descarga el audio en <a href="/media/entrevista.mp3">formato MP3</a>.</p>
 </audio>`
       },
-      { type: "h2", text: "Atributos clave y reglas de reproducción automática" },
+      { type: "h2", text: "2. Atributos clave y reglas de reproducción automática" },
       {
         type: "ul",
         items: [
@@ -791,7 +821,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   "imagenes-multimedia-graficos/subtitulos-con-track": {
     lead: "Un vídeo sin subtítulos excluye a personas sordas, a quien viaja sin auriculares y a quien no habla el idioma original. HTML lo resuelve con una sola etiqueta vacía: <track>.",
     blocks: [
-      { type: "h2", text: "El elemento <track> y el formato WebVTT" },
+      { type: "h2", text: "1. El elemento <track> y el formato WebVTT" },
       {
         type: "p",
         text: "<track> se coloca dentro de <video> o <audio> (después de los <source>) y apunta a un archivo de texto sincronizado en formato WebVTT (.vtt). Es un elemento vacío: no lleva etiqueta de cierre."
@@ -816,7 +846,7 @@ export const SEC7_LESSONS: Record<string, LessonContent> = {
   >
 </video>`
       },
-      { type: "h2", text: "Tipos de pista (kind) y cuándo usar cada uno" },
+      { type: "h2", text: "2. Tipos de pista (kind) y cuándo usar cada uno" },
       {
         type: "ul",
         items: [

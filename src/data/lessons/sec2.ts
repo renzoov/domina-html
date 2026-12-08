@@ -133,7 +133,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   "metadatos-y-seo/metadatos-para-buscadores": {
     lead: "Los buscadores leen ante todo el contenido real de tu <body>, pero unas pocas etiquetas en <head> les aclaran el resumen, qué páginas indexar y cuál es la URL oficial.",
     blocks: [
-      { type: "h2", text: "Resumen en resultados: <meta name=\"description\">" },
+      { type: "h2", text: "1. Resumen en resultados: <meta name=\"description\">" },
       {
         type: "p",
         text: "Acompaña al título en la ficha del buscador. Conviene escribir una o dos frases claras (~140–155 caracteres) que expliquen de verdad qué resuelve esa URL, sin repetir palabras clave artificialmente."
@@ -149,7 +149,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   <link rel="canonical" href="https://domina-html.pages.dev/semantica-estructural/landmarks-principales">
 </head>`
       },
-      { type: "h2", text: "Control de indexación y URL canónica" },
+      { type: "h2", text: "2. Control de indexación y URL canónica" },
       {
         type: "ul",
         items: [
@@ -157,12 +157,35 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
           "<meta name=\"robots\" content=\"noindex\"> pide a los buscadores que no muestren páginas privadas, resultados internos de búsqueda o borradores.",
           "Recuerda que <meta name=\"keywords\"> hoy está ignorado por los buscadores modernos: no hace falta escribirlo."
         ]
+      },
+      { type: "h2", text: "3. Versiones por idioma o región con hreflang" },
+      {
+        type: "p",
+        text: "Si publicas la misma página para varios países hispanohablantes o en varios idiomas, indícalo con <link rel=\"alternate\" hreflang=\"...\"> en el <head>. Así los buscadores muestran a cada persona la versión de su región (precios en pesos o en euros, por ejemplo) y no la tratan como contenido duplicado."
+      },
+      {
+        type: "ul",
+        items: [
+          "El valor es un código de idioma (es, en) seguido opcionalmente de una región de dos letras: es-ES, es-MX, es-AR.",
+          "Cada versión debe listar todas las demás y también a sí misma, con las mismas etiquetas en todas las páginas.",
+          "hreflang=\"x-default\" señala la página para quien no encaja en ninguna versión, como un selector de país.",
+          "El atributo lang de <html> debe coincidir con el idioma real de cada versión."
+        ]
+      },
+      {
+        type: "code",
+        filename: "head-hreflang.html",
+        text: `<link rel="alternate" hreflang="es-ES" href="https://ejemplo.com/es-es/precios">
+<link rel="alternate" hreflang="es-MX" href="https://ejemplo.com/es-mx/precios">
+<link rel="alternate" hreflang="en" href="https://ejemplo.com/en/pricing">
+<link rel="alternate" hreflang="x-default" href="https://ejemplo.com/precios">`
       }
     ],
     summary: [
       "meta description ofrece un resumen claro de la página para resultados de búsqueda.",
       "link rel=\"canonical\" evita contenido duplicado señalando la URL oficial.",
-      "meta robots=\"noindex\" sirve para páginas que no quieres indexar; meta keywords está obsoleto."
+      "meta robots=\"noindex\" sirve para páginas que no quieres indexar; meta keywords está obsoleto.",
+      "<link rel=\"alternate\" hreflang> conecta las versiones de una página por idioma o región, con x-default como respaldo."
     ],
     exercises: {
       topicId: "metadatos-y-seo/metadatos-para-buscadores",
@@ -184,6 +207,16 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
             options: ["<meta name=\"description\">", "<meta name=\"keywords\">", "<title>"],
             correctIndex: 1,
             explanation: "Los buscadores dejaron de usar meta keywords hace años debido al abuso de relleno de palabras."
+          },
+          {
+            prompt: "¿Qué indica hreflang=\"x-default\"?",
+            options: [
+              "La versión en inglés de la página",
+              "La página que se muestra a quien no encaja en ninguna de las versiones de idioma o región declaradas",
+              "Que la página no debe indexarse"
+            ],
+            correctIndex: 1,
+            explanation: "x-default es la opción de respaldo, normalmente un selector de país o la versión general."
           }
         ]
       },
@@ -247,7 +280,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   "metadatos-y-seo/open-graph-y-redes": {
     lead: "Cuando alguien pega tu enlace en WhatsApp, Slack, LinkedIn o X, la tarjeta con imagen y titular no aparece por arte de magia: la definen las etiquetas Open Graph y de tarjetas sociales en tu <head>.",
     blocks: [
-      { type: "h2", text: "El protocolo Open Graph (og:*)" },
+      { type: "h2", text: "1. El protocolo Open Graph (og:*)" },
       {
         type: "p",
         text: "Open Graph nació para convertir cualquier página web en un objeto rico dentro de redes sociales y aplicaciones de mensajería. A diferencia de los metadatos SEO clásicos que usan name=\"...\", las etiquetas Open Graph utilizan el atributo property=\"og:...\"."
@@ -273,7 +306,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   <meta name="twitter:card" content="summary_large_image">
 </head>`
       },
-      { type: "h2", text: "Las cuatro propiedades mínimas y sus reglas" },
+      { type: "h2", text: "2. Las cuatro propiedades mínimas y sus reglas" },
       {
         type: "ul",
         items: [
@@ -288,7 +321,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
         kind: "ojo",
         text: "Usa siempre URLs absolutas (https://...) en og:image y og:url. Los rastreadores de WhatsApp o Telegram descargan las etiquetas sin navegar tu sitio, así que rutas relativas como /img/portada.png suelen fallar."
       },
-      { type: "h2", text: "Tarjetas en X (twitter:card) y accesibilidad" },
+      { type: "h2", text: "3. Tarjetas en X (twitter:card) y accesibilidad" },
       {
         type: "p",
         text: "Para mostrar una imagen grande encima del título en X basta añadir <meta name=\"twitter:card\" content=\"summary_large_image\">: la plataforma reutiliza automáticamente og:title, og:description y og:image si no declaras sus variantes twitter:*. Además, incluir og:image:alt aporta texto alternativo para lectores de pantalla cuando la tarjeta se comparte."
@@ -391,7 +424,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   "metadatos-y-seo/iconos-y-manifest": {
     lead: "Olvida las listas interminables de veinte favicons de hace diez años. Hoy basta un conjunto compacto de íconos, un color de tema y un manifest.webmanifest para cubrir escritorio, iOS y Android.",
     blocks: [
-      { type: "h2", text: "El conjunto mínimo de íconos modernos" },
+      { type: "h2", text: "1. El conjunto mínimo de íconos modernos" },
       {
         type: "p",
         text: "El navegador busca el ícono de pestaña y marcadores mediante elementos <link> dentro de <head>. La combinación moderna más limpia prioriza un archivo SVG vectorial y mantiene un respaldo clásico para compatibilidad total:"
@@ -415,7 +448,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   <link rel="manifest" href="/manifest.webmanifest">
 </head>`
       },
-      { type: "h2", text: "Por qué usar favicon.svg + apple-touch-icon" },
+      { type: "h2", text: "2. Por qué usar favicon.svg + apple-touch-icon" },
       {
         type: "ul",
         items: [
@@ -424,7 +457,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
           "rel=\"apple-touch-icon\": imagen PNG de 180 × 180 px usada cuando alguien guarda la web en la pantalla de inicio de iOS o iPadOS."
         ]
       },
-      { type: "h2", text: "Color de tema y manifest.webmanifest" },
+      { type: "h2", text: "3. Color de tema y manifest.webmanifest" },
       {
         type: "p",
         text: "Con <meta name=\"theme-color\" content=\"...\"> sugieres al navegador móvil (y a las ventanas de aplicaciones web instaladas) de qué color pintar su barra superior. Incluso puedes declarar dos usando el atributo media para adaptarse al esquema claro u oscuro."
@@ -532,7 +565,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   "metadatos-y-seo/recursos-en-head": {
     lead: "El elemento <head> también decide qué recursos descarga primero el navegador y cómo se resuelven las rutas del documento. Elegir bien <link>, <base>, preconnect y preload evita segundos de espera innecesarios.",
     blocks: [
-      { type: "h2", text: "Hojas de estilo y pistas de conexión (<link>)" },
+      { type: "h2", text: "1. Hojas de estilo y pistas de conexión (<link>)" },
       {
         type: "p",
         text: "El elemento <link> conecta el HTML con recursos externos sin formar parte del contenido visible. Para CSS usas rel=\"stylesheet\". Cuando dependes de otro dominio crítico (por ejemplo un servidor de fuentes), puedes adelantar la negociación de red con rel=\"preconnect\"."
@@ -554,7 +587,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   <link rel="stylesheet" href="/css/estilos.css">
 </head>`
       },
-      { type: "h2", text: "Diferencia entre preconnect, preload y prefetch" },
+      { type: "h2", text: "2. Diferencia entre preconnect, preload y prefetch" },
       {
         type: "ul",
         items: [
@@ -563,7 +596,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
           "rel=\"prefetch\": sugiere al navegador descargar con prioridad baja un recurso pensado para la siguiente navegación probable del usuario."
         ]
       },
-      { type: "h2", text: "El elemento <base>: poder y precaución" },
+      { type: "h2", text: "3. El elemento <base>: poder y precaución" },
       {
         type: "p",
         text: "<base href=\"https://ejemplo.com/docs/\"> fija la URL base desde la que se resuelven todas las rutas relativas del documento. Solo puede existir un <base> por página y debe ir antes de cualquier elemento con URL."
@@ -668,7 +701,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   "metadatos-y-seo/datos-estructurados-json-ld": {
     lead: "Los buscadores entienden mucho mejor tu página cuando, además de HTML semántico, incluyes una ficha estructurada con vocabulario Schema.org usando JSON-LD dentro de <head>.",
     blocks: [
-      { type: "h2", text: "¿Qué es JSON-LD y cómo encaja en HTML?" },
+      { type: "h2", text: "1. ¿Qué es JSON-LD y cómo encaja en HTML?" },
       {
         type: "p",
         text: "JSON-LD (JSON for Linking Data) permite describir de forma explícita si una página trata de un artículo, un curso, una receta o un evento. En HTML se inserta dentro de un elemento <script type=\"application/ld+json\">: ese tipo MIME especial indica al navegador que NO debe ejecutarlo como JavaScript, sino exponerlo como bloque de datos para motores de búsqueda."
@@ -694,7 +727,7 @@ export const SEC2_LESSONS: Record<string, LessonContent> = {
   </script>
 </head>`
       },
-      { type: "h2", text: "JSON-LD frente a Microdata" },
+      { type: "h2", text: "2. JSON-LD frente a Microdata" },
       {
         type: "p",
         text: "Antes de JSON-LD se usaba mucho Microdata, que añade atributos como itemscope, itemtype e itemprop directamente sobre las etiquetas visibles del <body>. Sigue siendo válido en HTML, pero acopla los datos de SEO a la estructura visual del diseño."

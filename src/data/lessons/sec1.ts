@@ -18,7 +18,7 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "Anatomía de un elemento HTML" },
+      { type: "h2", text: "1. Anatomía de un elemento HTML" },
       {
         type: "p",
         text: "Un elemento normal tiene tres partes: etiqueta de apertura (<p>), contenido y etiqueta de cierre (</p>). Los atributos viven siempre dentro de la etiqueta de apertura, en formato nombre=\"valor\"."
@@ -28,12 +28,12 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
         filename: "anatomia.html",
         text: `<a href="/temario" title="Ir al temario completo">Ver temario</a>`
       },
-      { type: "h2", text: "Elementos vacíos (void elements)" },
+      { type: "h2", text: "2. Elementos vacíos (void elements)" },
       {
         type: "p",
         text: "Algunos elementos no envuelven texto ni otros hijos, así que jamás llevan etiqueta de cierre: <img>, <input>, <meta>, <link>, <br>, <hr> o <source>. En HTML5 no hace falta escribir la barra final estilo XHTML (<br />): basta <br>."
       },
-      { type: "h2", text: "La regla de oro del anidamiento" },
+      { type: "h2", text: "3. La regla de oro del anidamiento" },
       {
         type: "p",
         text: "La última etiqueta que abres debe ser la primera que cierras, como muñecas rusas o paréntesis matemáticos. Cruzar etiquetas (<p><strong>Texto</p></strong>) obliga al navegador a adivinar dónde termina cada una."
@@ -299,17 +299,17 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "id y class: identificar frente a agrupar" },
+      { type: "h2", text: "1. id y class: identificar frente a agrupar" },
       {
         type: "p",
         text: "id da un nombre único a un solo elemento de la página: sirve para enlazar directamente a esa sección (#contacto), asociar un <label for=\"...\"> o vincular botones con popovertarget o commandfor. class, en cambio, puede repetirse en tantos elementos como quieras para aplicar estilos o agrupar piezas afines."
       },
-      { type: "h2", text: "lang y dir: idiomas y dirección de escritura" },
+      { type: "h2", text: "2. lang y dir: idiomas y dirección de escritura" },
       {
         type: "p",
         text: "Aunque <html> ya tenga lang=\"es\", puedes poner lang=\"en\" en un <span> o <i> puntual si introduces una palabra extranjera. Con dir=\"ltr\", \"rtl\" o \"auto\" controlas la dirección de lectura (por ejemplo árabe o hebreo, o texto introducido por el usuario con dir=\"auto\")."
       },
-      { type: "h2", text: "title, hidden y data-*" },
+      { type: "h2", text: "3. title, hidden y data-*" },
       {
         type: "ul",
         items: [
@@ -317,12 +317,27 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
           "hidden: oculta un elemento por completo (también para lectores de pantalla). En HTML moderno existe además hidden=\"until-found\" para que Ctrl+F pueda revelarlo.",
           "data-*: te permite inventar atributos propios seguros para guardar datos que luego leerá JavaScript (por ejemplo data-tema=\"oscuro\" o data-orden=\"2\")."
         ]
+      },
+      { type: "h2", text: "4. translate y accesskey: dos globales con matices" },
+      {
+        type: "ul",
+        items: [
+          "translate=\"no\" pide a los traductores automáticos (como el del navegador) que no traduzcan ese fragmento. Úsalo en nombres de marca, código, comandos o nombres propios que deben quedarse tal cual: <span translate=\"no\">Rueda Libre</span>.",
+          "accesskey define un atajo de teclado para un elemento, pero cada navegador y sistema lo activa con una combinación distinta y suele chocar con los atajos de los lectores de pantalla. Hoy se desaconseja: es mejor un orden de foco lógico y enlaces para saltar al contenido."
+        ]
+      },
+      {
+        type: "code",
+        filename: "translate.html",
+        text: `<p>Instala el paquete con <code translate="no">npm install astro</code>.</p>
+<p>Bienvenido a <span translate="no">Rueda Libre</span>, tu taller de barrio.</p>`
       }
     ],
     summary: [
       "id es único en todo el documento; class se puede reutilizar en múltiples elementos.",
       "lang y dir pueden aplicarse a elementos concretos cuando cambia el idioma o sentido del texto.",
-      "hidden oculta un elemento de la vista y de la accesibilidad; data-* almacena datos personalizados válidos."
+      "hidden oculta un elemento de la vista y de la accesibilidad; data-* almacena datos personalizados válidos.",
+      "translate=\"no\" protege marcas y código de la traducción automática; accesskey se desaconseja."
     ],
     exercises: {
       topicId: "anatomia-y-fundamentos/atributos-globales-esenciales",
@@ -344,6 +359,16 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
             options: ["custom-", "data-", "x-"],
             correctIndex: 1,
             explanation: "Cualquier atributo que empiece por data- seguido de al menos un carácter en minúscula es estándar."
+          },
+          {
+            prompt: "¿Para qué sirve translate=\"no\"?",
+            options: [
+              "Para que el navegador no muestre ese texto",
+              "Para que los traductores automáticos no traduzcan ese fragmento, como un nombre de marca o un comando",
+              "Para cambiar el idioma de toda la página"
+            ],
+            correctIndex: 1,
+            explanation: "translate es un atributo global que marca contenido que debe conservarse tal cual al traducir la página."
           }
         ]
       },
@@ -407,17 +432,17 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
   "anatomia-y-fundamentos/espacios-comentarios-entidades": {
     lead: "Si dejas cinco espacios seguidos o diez saltos de línea entre dos palabras en HTML, el navegador los reduce a un solo espacio. Y si quieres escribir el símbolo < en pantalla, necesitas conocer las entidades.",
     blocks: [
-      { type: "h2", text: "El colapso de espacios en blanco" },
+      { type: "h2", text: "1. El colapso de espacios en blanco" },
       {
         type: "p",
         text: "El navegador trata múltiples espacios, tabulaciones y saltos de línea dentro del texto como un único espacio en blanco. Esto es buenísimo porque te permite indentar y ordenar tu código HTML para leerlo cómodo sin que aparezcan huecos raros en pantalla."
       },
-      { type: "h2", text: "Comentarios en HTML" },
+      { type: "h2", text: "2. Comentarios en HTML" },
       {
         type: "p",
         text: "Todo lo que escribas entre <!-- y --> es ignorado por el navegador al dibujar la página. Sirve para dejar notas sobre la estructura, pero recuerda que cualquiera puede verlo en «Ver código fuente»: nunca guardes contraseñas ni datos privados en comentarios."
       },
-      { type: "h2", text: "Entidades HTML para caracteres reservados" },
+      { type: "h2", text: "3. Entidades HTML para caracteres reservados" },
       {
         type: "p",
         text: "Como los signos < y > abren y cierran etiquetas, si quieres mostrar literalmente la palabra <h1> en un tutorial debes escribir sus entidades:"
@@ -533,7 +558,7 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "De archivo plano a árbol genealógico" },
+      { type: "h2", text: "1. De archivo plano a árbol genealógico" },
       {
         type: "p",
         text: "Cuando el navegador descarga tu archivo .html, lo recorre de arriba hacia abajo con su parser y arma una estructura de cajas conectadas como un árbol genealógico:"
@@ -547,7 +572,7 @@ export const SEC1_LESSONS: Record<string, LessonContent> = {
           "Descendientes y ancestros: relación indirecta a cualquier profundidad (<h2> es descendiente de <main>)."
         ]
       },
-      { type: "h2", text: "Por qué importa pensar en árbol" },
+      { type: "h2", text: "2. Por qué importa pensar en árbol" },
       {
         type: "p",
         text: "Entender el DOM te ahorra dolores de cabeza más adelante: tanto los selectores de CSS como las consultas de JavaScript y los lectores de pantalla recorren exactamente este árbol de padres, hijos y hermanos, no tus líneas de texto."

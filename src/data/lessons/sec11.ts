@@ -4,12 +4,12 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   "embebidos-y-puente-css-js/iframe-sandbox-y-seguridad": {
     lead: "Incrustar mapas, demos o documentos de terceros dentro de tu página abre la puerta a código ajeno: aprende a encerrar cada <iframe> en una caja de arena segura.",
     blocks: [
-      { type: "h2", text: "Por qué un <iframe> necesita límites" },
+      { type: "h2", text: "1. Por qué un <iframe> necesita límites" },
       {
         type: "p",
         text: "Un <iframe> inserta un documento HTML completo dentro del tuyo. Si incrustas contenido externo sin restricciones, esa página podría lanzar ventanas emergentes, enviar formularios ocultos o intentar redirigir tu pestaña principal."
       },
-      { type: "h2", text: "El escudo principal: sandbox" },
+      { type: "h2", text: "2. El escudo principal: sandbox" },
       {
         type: "p",
         text: "Cuando añades el atributo booleano sandbox (vacío), el navegador aplica el aislamiento máximo: bloquea JavaScript, formularios, ventanas emergentes y acceso al origen. A partir de esa base cerrada, solo habilitas los permisos mínimos que necesites."
@@ -28,7 +28,7 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
         kind: "ojo",
         text: "Nunca combines allow-scripts y allow-same-origin en contenido externo o editable por usuarios: si el documento incrustado comparte origen contigo, su propio script podría eliminar el atributo sandbox del iframe y anular la protección."
       },
-      { type: "h2", text: "HTML directo con srcdoc, permisos allow y carga diferida" },
+      { type: "h2", text: "3. HTML directo con srcdoc, permisos allow y carga diferida" },
       {
         type: "code",
         filename: "iframe-seguro.html",
@@ -51,12 +51,25 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
           "allow: concede permisos específicos de capacidades del navegador (como fullscreen o clipboard-write).",
           "loading=\"lazy\": retrasa la descarga del iframe hasta que el usuario se acerca haciendo scroll."
         ]
+      },
+      { type: "h2", text: "4. Otros embebidos: <object> y <embed>" },
+      {
+        type: "p",
+        text: "<embed> y <object> nacieron para plugins como Flash, que ya no existen. Hoy <object> todavía sirve para incrustar un PDF, y su ventaja es que admite contenido de respaldo dentro: si el navegador no puede mostrar el archivo, enseña ese contenido. <embed> no tiene respaldo, así que conviene evitarlo. Para casi todo lo demás usa <iframe>, <img>, <video> o <audio>."
+      },
+      {
+        type: "code",
+        filename: "object-pdf.html",
+        text: `<object data="/docs/reglamento.pdf" type="application/pdf" width="100%" height="600">
+  <p>Tu navegador no puede mostrar el PDF. <a href="/docs/reglamento.pdf" download>Descarga el reglamento (PDF, 240 KB)</a>.</p>
+</object>`
       }
     ],
     summary: [
       "Todo <iframe> debe llevar un atributo title descriptivo para lectores de pantalla.",
       "sandbox sin valor aplica aislamiento máximo; evita combinar allow-scripts y allow-same-origin.",
-      "srcdoc permite incrustar HTML aislado en línea y loading=\"lazy\" ahorra ancho de banda."
+      "srcdoc permite incrustar HTML aislado en línea y loading=\"lazy\" ahorra ancho de banda.",
+      "<object> puede incrustar un PDF con contenido de respaldo; <embed> no lo tiene y conviene evitarlo."
     ],
     exercises: {
       topicId: "embebidos-y-puente-css-js/iframe-sandbox-y-seguridad",
@@ -140,7 +153,7 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   "embebidos-y-puente-css-js/conectar-css-con-html": {
     lead: "HTML define qué es cada bloque y CSS decide su aspecto. Conectar ambas capas de forma limpia mantiene tu marcado ligero y fácil de rediseñar.",
     blocks: [
-      { type: "h2", text: "La vía recomendada: <link rel=\"stylesheet\"> en <head>" },
+      { type: "h2", text: "1. La vía recomendada: <link rel=\"stylesheet\"> en <head>" },
       {
         type: "p",
         text: "En proyectos reales, guarda tus reglas visuales en un archivo .css separado y enlázalo dentro de <head>. Así el navegador descarga la hoja antes de pintar la página y la guarda en caché para todas las rutas del sitio."
@@ -164,7 +177,7 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   </main>
 </body>`
       },
-      { type: "h2", text: "<link>, <style> o atributo style=\"\": cuándo usar cada uno" },
+      { type: "h2", text: "2. <link>, <style> o atributo style=\"\": cuándo usar cada uno" },
       {
         type: "ul",
         items: [
@@ -282,12 +295,12 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   "embebidos-y-puente-css-js/conectar-js-con-html": {
     lead: "Un <script> mal colocado frena la lectura del documento. Con defer, async, type=\"module\" y atributos data-* conectas interactividad sin bloquear el render ni ensuciar etiquetas.",
     blocks: [
-      { type: "h2", text: "Por qué un <script> clásico bloquea la página" },
+      { type: "h2", text: "1. Por qué un <script> clásico bloquea la página" },
       {
         type: "p",
         text: "Cuando el parser HTML encuentra un <script src=\"...\"></script> sin atributos en <head>, detiene el análisis del documento hasta descargar y ejecutar ese archivo JavaScript. Para evitar pantallas en blanco, hoy dispones de tres modos no bloqueantes."
       },
-      { type: "h2", text: "defer, async y type=\"module\"" },
+      { type: "h2", text: "2. defer, async y type=\"module\"" },
       {
         type: "ul",
         items: [
@@ -313,7 +326,7 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   </main>
 </body>`
       },
-      { type: "h2", text: "Pasa datos declarativos con data-* en vez de onclick=\"\"" },
+      { type: "h2", text: "3. Pasa datos declarativos con data-* en vez de onclick=\"\"" },
       {
         type: "p",
         text: "Evita mezclar código JavaScript dentro de atributos HTML como onclick=\"exportar()\". En su lugar, coloca atributos data-* (por ejemplo data-accion=\"exportar\") y deja que tu script externo lea element.dataset y escuche eventos limpiamente."
@@ -322,12 +335,44 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         text: "<script> NO es un elemento vacío: aunque tenga atributo src, siempre requiere la etiqueta de cierre </script>. Si la olvidas, el navegador interpretará el resto del HTML como texto de script."
+      },
+      { type: "h2", text: "4. Respaldo y dependencias: <noscript>, importmap, nomodule e integrity" },
+      {
+        type: "ul",
+        items: [
+          "<noscript> muestra su contenido solo cuando JavaScript está desactivado o bloqueado. Úsalo para ofrecer una alternativa útil (un enlace o una explicación), no para un simple «activa JavaScript».",
+          "<script type=\"importmap\"> asigna nombres cortos a URL de módulos, para escribir import { formatear } from \"fechas\" en lugar de la ruta completa. Debe aparecer antes de los módulos que lo usan.",
+          "nomodule marca un script para navegadores antiguos que no entienden type=\"module\". Hoy casi todos los navegadores soportan módulos, así que apenas se necesita.",
+          "integrity con crossorigin=\"anonymous\" (Subresource Integrity) añade el hash del archivo esperado: si alguien modifica el script en el CDN, el navegador se niega a ejecutarlo."
+        ]
+      },
+      {
+        type: "code",
+        filename: "script-avanzado.html",
+        text: `<script type="importmap">
+  { "imports": { "fechas": "/js/vendor/fechas.js" } }
+</script>
+<script type="module" src="/js/app.js"></script>
+
+<script src="https://cdn.ejemplo.com/lib@2.1.0/lib.min.js"
+        integrity="sha384-HASH-DEL-ARCHIVO"
+        crossorigin="anonymous" defer></script>
+
+<noscript>
+  <p>El mapa interactivo necesita JavaScript. <a href="/sucursales">Consulta la lista de sucursales</a>.</p>
+</noscript>`
+      },
+      {
+        type: "callout",
+        kind: "tip",
+        text: "El valor de integrity lo publica el propio CDN junto a la URL del archivo, o lo puedes calcular tú; si el archivo cambia, el hash deja de coincidir y el script no se ejecuta."
       }
     ],
     summary: [
       "Usa defer o type=\"module\" en <head> para descargar JavaScript sin bloquear el HTML.",
       "Reserva async para scripts independientes cuyo orden de ejecución no importe.",
-      "Comunica datos al script con data-* y evita manejadores en línea como onclick=\"\"."
+      "Comunica datos al script con data-* y evita manejadores en línea como onclick=\"\".",
+      "<noscript> ofrece una alternativa sin JavaScript, importmap da nombres cortos a los módulos e integrity bloquea scripts alterados en un CDN."
     ],
     exercises: {
       topicId: "embebidos-y-puente-css-js/conectar-js-con-html",
@@ -349,6 +394,16 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "data-* entrega datos declarativos mediante dataset sin incrustar código JS en el marcado."
+          },
+          {
+            prompt: "¿Qué protege el atributo integrity en un <script> cargado desde un CDN?",
+            options: [
+              "Acelera la descarga del archivo",
+              "Impide que se ejecute el archivo si su contenido no coincide con el hash esperado",
+              "Oculta el código fuente del script"
+            ],
+            correctIndex: 1,
+            explanation: "Subresource Integrity compara el archivo descargado con el hash declarado y lo bloquea si fue modificado."
           }
         ]
       },
@@ -421,12 +476,12 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   "embebidos-y-puente-css-js/template-slot-y-declarative-shadow-dom": {
     lead: "HTML moderno ofrece moldes inertes con <template>, ranuras de inserción con <slot> y encapsulación instantánea desde el servidor mediante Declarative Shadow DOM.",
     blocks: [
-      { type: "h2", text: "<template>: un molde inerte en tu documento" },
+      { type: "h2", text: "1. <template>: un molde inerte en tu documento" },
       {
         type: "p",
         text: "Un <template> clásico guarda fragmentos HTML que el navegador analiza pero no dibuja ni ejecuta al cargar. Es ideal para filas repetibles o tarjetas que JavaScript clonará más tarde."
       },
-      { type: "h2", text: "Declarative Shadow DOM con shadowrootmode=\"open\"" },
+      { type: "h2", text: "2. Declarative Shadow DOM con shadowrootmode=\"open\"" },
       {
         type: "p",
         text: "Cuando añades shadowrootmode=\"open\" a un <template> colocado como hijo directo de un componente anfitrión (por ejemplo <tarjeta-aviso>), el navegador convierte automáticamente ese template en un Shadow Root encapsulado durante la lectura del HTML, sin esperar a JavaScript."
@@ -450,7 +505,7 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
   <p>El portal volverá a estar activo a las 02:00.</p>
 </tarjeta-aviso>`
       },
-      { type: "h2", text: "Cómo funciona <slot> como puente con el contenido real" },
+      { type: "h2", text: "3. Cómo funciona <slot> como puente con el contenido real" },
       {
         type: "ul",
         items: [
@@ -464,12 +519,31 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "Declarative Shadow DOM permite entregar componentes web renderizados desde el servidor (SSR) con estilos aislados desde el primer pintado."
+      },
+      { type: "h2", text: "4. Elementos personalizados: el guion obligatorio" },
+      {
+        type: "p",
+        text: "Las etiquetas propias como <tarjeta-perfil> se llaman elementos personalizados (custom elements). Su nombre debe empezar por una letra minúscula y contener al menos un guion: así nunca chocarán con una etiqueta que el estándar añada en el futuro, porque ninguna etiqueta oficial lleva guion. Mientras JavaScript no la registre con customElements.define(), el navegador la trata como un elemento genérico sin rol, pero con Declarative Shadow DOM su contenido ya se dibuja sin scripts."
+      },
+      {
+        type: "code",
+        filename: "custom-element.html",
+        text: `<!-- Válido: minúsculas y al menos un guion -->
+<tarjeta-perfil>
+  <template shadowrootmode="open">
+    <slot name="nombre"></slot>
+  </template>
+  <span slot="nombre">Ana Pérez</span>
+</tarjeta-perfil>
+
+<!-- No válidos como elementos personalizados: <tarjeta>, <TarjetaPerfil> -->`
       }
     ],
     summary: [
       "<template> almacena HTML inerte que no se muestra hasta clonarse.",
       "<template shadowrootmode=\"open\"> crea un Shadow Root encapsulado directamente desde HTML.",
-      "<slot> y slot=\"nombre\" proyectan el contenido del usuario dentro del diseño aislado."
+      "<slot> y slot=\"nombre\" proyectan el contenido del usuario dentro del diseño aislado.",
+      "Un elemento personalizado empieza por minúscula y lleva al menos un guion, como <tarjeta-perfil>."
     ],
     exercises: {
       topicId: "embebidos-y-puente-css-js/template-slot-y-declarative-shadow-dom",
@@ -495,6 +569,16 @@ export const SEC11_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "El atributo slot=\"titulo\" enlaza el elemento del Light DOM con la ranura <slot name=\"titulo\">."
+          },
+          {
+            prompt: "¿Cuál de estos nombres es válido para un elemento personalizado?",
+            options: [
+              "<tarjeta>",
+              "<tarjeta-perfil>",
+              "<TarjetaPerfil>"
+            ],
+            correctIndex: 1,
+            explanation: "El nombre debe empezar por minúscula y contener un guion; así nunca coincide con una etiqueta estándar presente o futura."
           }
         ]
       },

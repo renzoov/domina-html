@@ -47,12 +47,12 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "HTML comunica estructura, no apariencia" },
+      { type: "h2", text: "1. HTML comunica estructura, no apariencia" },
       {
         type: "p",
         text: "El color, la tipografía y las columnas pertenecen a CSS; el significado pertenece a HTML. Cuando escribes <nav> o <main>, estás describiendo qué papel cumple cada región del documento para cualquier máquina o tecnología de asistencia que lo lea."
       },
-      { type: "h2", text: "¿Quién lee tus etiquetas además del ojo humano?" },
+      { type: "h2", text: "2. ¿Quién lee tus etiquetas además del ojo humano?" },
       {
         type: "ul",
         items: [
@@ -67,7 +67,7 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
         kind: "tip",
         text: "En Chrome, Edge o Firefox DevTools puedes abrir la pestaña Accessibility (Accesibilidad) para inspeccionar el Accessibility Tree que genera tu HTML en tiempo real."
       },
-      { type: "h2", text: "Roles implícitos sin escribir ARIA" },
+      { type: "h2", text: "3. Roles implícitos sin escribir ARIA" },
       {
         type: "p",
         text: "Los elementos estructurales de HTML5 traen incorporado su rol de accesibilidad de fábrica: <main> expone el rol main, <nav> expone navigation, <search> expone search y <aside> expone complementary. Usar la etiqueta nativa evita tener que añadir atributos role manualmente."
@@ -220,7 +220,7 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "Los cuatro landmarks cardinales" },
+      { type: "h2", text: "1. Los cuatro landmarks cardinales" },
       {
         type: "ul",
         items: [
@@ -230,7 +230,7 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
           "<footer>: pie del documento (rol contentinfo cuando es global) o pie de un bloque con autoría, fecha o enlaces relacionados."
         ]
       },
-      { type: "h2", text: "Reglas estrictas de <main>" },
+      { type: "h2", text: "2. Reglas estrictas de <main>" },
       {
         type: "p",
         text: "Según el HTML Living Standard, un documento solo puede tener un <main> visible (sin el atributo hidden). Además, <main> jamás debe ser descendiente de <article>, <aside>, <footer>, <header> ni <nav>: es el contenedor hermano principal de la página."
@@ -525,12 +525,12 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "Qué es <search> y qué reemplaza" },
+      { type: "h2", text: "1. Qué es <search> y qué reemplaza" },
       {
         type: "p",
         text: "<search> representa una parte del documento que contiene controles de formulario u otros controles dedicados a buscar o filtrar información (ya sea dentro del sitio actual, de la web entera o de una lista local). Sustituye directamente al patrón antiguo <div role=\"search\"> o <form role=\"search\">."
       },
-      { type: "h2", text: "Cómo combinar <search> con <form> y otras regiones" },
+      { type: "h2", text: "2. Cómo combinar <search> con <form> y otras regiones" },
       {
         type: "ul",
         items: [
@@ -648,12 +648,12 @@ export const SEC6_LESSONS: Record<string, LessonContent> = {
   "semantica-estructural/div-y-span-cuando-si": {
     lead: "Evitar la «sopa de <div>» no significa prohibir <div> y <span>: significan «aquí hay un envoltorio neutro para diseño o script, sin inventar un significado falso».",
     blocks: [
-      { type: "h2", text: "El peligro de usar etiquetas semánticas por estética" },
+      { type: "h2", text: "1. El peligro de usar etiquetas semánticas por estética" },
       {
         type: "p",
         text: "Muchos desarrolladores reemplazan cada <div> por <section> pensando que «es más moderno». Es un error: llenar la página de <section> o <article> sin contenido temático real ensucia el árbol estructural. Cuando solo quieres alinear dos columnas con CSS Grid o dar un margen conjunto, <div> es la herramienta correcta."
       },
-      { type: "h2", text: "<div> vs <span>: bloque frente a línea" },
+      { type: "h2", text: "2. <div> vs <span>: bloque frente a línea" },
       {
         type: "ul",
         items: [

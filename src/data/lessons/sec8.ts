@@ -61,13 +61,41 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
       {
         type: "p",
         text: "Por su parte, autocomplete=\"on\" en <form> permite autocompletar, y en cada campo conviene usar tokens específicos (name, email, username, current-password, new-password, postal-code) para que el navegador y los gestores rellenen el dato exacto."
+      },
+      { type: "h2", text: "4. Campos ocultos y controles fuera del <form>" },
+      {
+        type: "p",
+        text: "<input type=\"hidden\"> envía un par nombre=valor que el usuario no ve ni edita, como el identificador del pedido que está modificando o un token que genera el servidor. No es un lugar secreto: cualquiera puede leer y cambiar su valor desde «Ver código fuente» o las DevTools, así que el servidor debe validarlo siempre."
+      },
+      {
+        type: "p",
+        text: "El atributo form conecta un control con un formulario aunque esté fuera de él: basta con darle al <form> un id y escribir ese mismo valor en el atributo form del control. Es útil cuando el diseño coloca un botón o un campo lejos del formulario, por ejemplo en el pie de una tarjeta."
+      },
+      {
+        type: "code",
+        filename: "hidden-y-form.html",
+        text: `<form id="pedido" action="/pedidos/actualizar" method="post">
+  <input type="hidden" name="pedido_id" value="A-1048">
+  <label for="direccion">Nueva dirección</label>
+  <input id="direccion" name="direccion" autocomplete="street-address" required>
+</form>
+
+<!-- Fuera del <form>, pero enviado con él gracias a form="pedido" -->
+<button type="submit" form="pedido">Guardar cambios</button>`
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        text: "Nunca guardes contraseñas, precios que decidan un cobro ni permisos en un campo hidden: el usuario puede alterarlos antes de enviar."
       }
     ],
     summary: [
       "action define la URL de destino y method elige entre get (consultas compartibles en URL) o post (mutaciones y datos privados).",
       "Solo los controles con atributo name (y sin disabled) se incluyen en el envío.",
       "enctype=\"multipart/form-data\" es indispensable cuando el formulario sube archivos.",
-      "Tokens semánticos en autocomplete ayudan a rellenar formularios con precisión."
+      "Tokens semánticos en autocomplete ayudan a rellenar formularios con precisión.",
+      "<input type=\"hidden\"> envía datos invisibles pero no secretos; el servidor debe validarlos.",
+      "El atributo form=\"id\" asocia un control a un formulario aunque esté fuera de él."
     ],
     exercises: {
       topicId: "formularios-modernos/como-funciona-form",
@@ -99,6 +127,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 1,
             explanation: "multipart/form-data permite transmitir archivos binarios junto con campos de texto en POST."
+          },
+          {
+            prompt: "¿Por qué no debes confiar en el valor de un <input type=\"hidden\">?",
+            options: [
+              "Porque el navegador no lo envía",
+              "Porque el usuario puede verlo y modificarlo desde el código fuente o las DevTools",
+              "Porque se borra al recargar la página"
+            ],
+            correctIndex: 1,
+            explanation: "hidden solo oculta el campo en pantalla; su valor viaja en claro y se puede alterar, así que el servidor debe validarlo."
           }
         ]
       },
@@ -198,7 +236,7 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "Por qué <label> es insustituible" },
+      { type: "h2", text: "1. Por qué <label> es insustituible" },
       {
         type: "p",
         text: "El elemento <label> vincula un texto descriptivo con un control específico. Sus beneficios son inmediatos: los lectores de pantalla anuncian qué pide el campo al enfocarlo, y al hacer clic o tocar sobre el texto de la etiqueta el navegador enfoca el input (o marca un checkbox/radio)."
@@ -208,7 +246,7 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
         kind: "ojo",
         text: "placeholder nunca sustituye a <label>: desaparece en cuanto empiezas a escribir, suele tener bajo contraste y no siempre se anuncia igual en tecnologías de asistencia. Úsalo solo para pistas breves de formato."
       },
-      { type: "h2", text: "Dos formas válidas de asociar un <label>" },
+      { type: "h2", text: "2. Dos formas válidas de asociar un <label>" },
       {
         type: "ul",
         items: [
@@ -216,7 +254,7 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
           "Asociación implícita: envolver el control dentro de <label>Acepto las condiciones <input type=\"checkbox\" name=\"ok\"></label>. Muy cómoda para checkboxes y radios, siempre con un único control por <label>."
         ]
       },
-      { type: "h2", text: "Agrupar con <fieldset> y <legend>" },
+      { type: "h2", text: "3. Agrupar con <fieldset> y <legend>" },
       {
         type: "p",
         text: "Cuando varios campos forman una unidad lógica (dirección de envío, datos de facturación, o una pregunta con múltiples radios), envuélvelos en <fieldset> y coloca <legend> como su primer hijo directo. Así el lector de pantalla contextualiza el grupo completo."
@@ -328,7 +366,7 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
   "formularios-modernos/campos-de-texto-semanticos": {
     lead: "Escribir siempre type=\"text\" desperdicia superpoderes nativos: email, url, tel, search y password activan teclados adecuados, gestores de claves y validación sin código extra.",
     blocks: [
-      { type: "h2", text: "Cada tipo comunica una intención" },
+      { type: "h2", text: "1. Cada tipo comunica una intención" },
       {
         type: "p",
         text: "Si omites type o el navegador no reconoce su valor, <input> adopta type=\"text\". Pero cuando usas el tipo específico, el navegador adapta la interfaz automáticamente:"
@@ -357,7 +395,7 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
   <input id="clave" name="clave" type="password" autocomplete="new-password" minlength="12" required>
 </form>`
       },
-      { type: "h2", text: "Atributos de texto: readonly vs disabled" },
+      { type: "h2", text: "2. Atributos de texto: readonly vs disabled" },
       {
         type: "p",
         text: "Ambos impiden que el usuario edite el contenido, pero su comportamiento es opuesto al enviar el formulario: un campo readonly sí puede recibir foco con Tab y su valor SÍ se envía al servidor; un campo disabled queda atenuado, no recibe foco y NO se envía en absoluto."
@@ -366,12 +404,32 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "En campos de usuario, correos o códigos técnicos, añade spellcheck=\"false\" para evitar que el corrector ortográfico subraye en rojo nombres propios o identificadores."
+      },
+      { type: "h2", text: "3. autofocus y dirname: dos atributos con matices" },
+      {
+        type: "ul",
+        items: [
+          "autofocus coloca el foco en un campo al cargar la página. Úsalo solo donde el campo es el propósito evidente de la página (un buscador dedicado o el primer campo de un <dialog>) y como mucho una vez por documento: en una página con contenido previo, el lector de pantalla salta directamente al campo y la persona pierde el contexto.",
+          "dirname=\"nombre.dir\" envía, junto al texto, la dirección en que se escribió (ltr o rtl). Sirve en sitios multilingües para que el servidor muestre después un comentario en árabe o hebreo en la dirección correcta."
+        ]
+      },
+      {
+        type: "code",
+        filename: "autofocus-dirname.html",
+        text: `<dialog id="buscar-dialogo">
+  <label for="q">Buscar en la ayuda</label>
+  <input id="q" name="q" type="search" autofocus>
+</dialog>
+
+<label for="comentario">Comentario</label>
+<textarea id="comentario" name="comentario" dirname="comentario.dir"></textarea>`
       }
     ],
     summary: [
       "Elige email, url, tel, search o password en lugar de dejar todo en type=\"text\".",
       "email admite multiple para varios destinatarios; password se beneficia de new-password o current-password.",
-      "readonly bloquea la edición pero envía el valor; disabled bloquea foco y excluye el campo del envío."
+      "readonly bloquea la edición pero envía el valor; disabled bloquea foco y excluye el campo del envío.",
+      "autofocus solo donde el campo es el objetivo claro de la página y, como mucho, una vez por documento."
     ],
     exercises: {
       topicId: "formularios-modernos/campos-de-texto-semanticos",
@@ -389,6 +447,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             options: ["disabled", "readonly", "hidden"],
             correctIndex: 1,
             explanation: "readonly impide modificar el valor pero mantiene el campo incluido en el envío del formulario."
+          },
+          {
+            prompt: "¿Cuándo es razonable usar autofocus?",
+            options: [
+              "En todos los campos de un formulario largo, para ahorrar clics",
+              "En el campo principal de un <dialog> o de una página cuyo único propósito es buscar",
+              "En el primer enlace del menú de navegación"
+            ],
+            correctIndex: 1,
+            explanation: "autofocus mueve el foco sin avisar: solo ayuda cuando ese campo es lo que la persona viene a hacer, y debe aparecer una sola vez."
           }
         ]
       },
@@ -661,13 +729,31 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
       {
         type: "p",
         text: "Cuando quieres ofrecer opciones frecuentes pero permitir que el usuario escriba algo fuera de la lista, vincula un <input list=\"mi-lista\"> con <datalist id=\"mi-lista\"> y sus <option value=\"...\">."
+      },
+      { type: "h2", text: "4. Selección múltiple con <select multiple> y size" },
+      {
+        type: "p",
+        text: "Con el atributo booleano multiple, un <select> permite elegir varias opciones con Ctrl (Cmd en Mac) o Mayús, y el formulario envía el mismo name repetido por cada opción elegida. size indica cuántas filas se ven a la vez. Muchas personas no saben usar Ctrl+clic, así que con pocas opciones suele ser más claro un grupo de checkbox dentro de un <fieldset>."
+      },
+      {
+        type: "code",
+        filename: "select-multiple.html",
+        text: `<label for="idiomas">Idiomas que hablas</label>
+<select id="idiomas" name="idiomas" multiple size="4">
+  <option value="es">Español</option>
+  <option value="en">Inglés</option>
+  <option value="pt">Portugués</option>
+  <option value="fr">Francés</option>
+</select>
+<!-- Envía: idiomas=es&idiomas=pt -->`
       }
     ],
     summary: [
       "Los botones radio deben compartir el mismo name para ser mutuamente excluyentes y tener value propio.",
       "<select> acepta <optgroup> y <hr> nativo como separador visual en HTML Living Standard.",
       "Usa checked en radio/checkbox y selected en <option> para valores iniciales.",
-      "<datalist> ofrece autocompletado flexible manteniendo la escritura libre en el <input>."
+      "<datalist> ofrece autocompletado flexible manteniendo la escritura libre en el <input>.",
+      "<select multiple> envía el mismo name una vez por opción elegida; con pocas opciones, los checkbox son más claros."
     ],
     exercises: {
       topicId: "formularios-modernos/seleccion-radio-checkbox-select-datalist",
@@ -703,6 +789,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "<datalist> asiste al <input> sin restringir el valor final a la lista cerrada."
+          },
+          {
+            prompt: "Si eliges Español y Portugués en <select name=\"idiomas\" multiple>, ¿qué envía el formulario?",
+            options: [
+              "idiomas=es,pt",
+              "idiomas=es&idiomas=pt",
+              "Solo la última opción: idiomas=pt"
+            ],
+            correctIndex: 1,
+            explanation: "Cada opción seleccionada viaja como un par independiente con el mismo name."
           }
         ]
       },
@@ -829,12 +925,29 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "Escribe siempre explícitamente type=\"button\" o type=\"submit\" en cada <button> dentro de un formulario; te ahorrarás envíos inesperados al pulsar botones auxiliares."
+      },
+      { type: "h2", text: "4. Botones que cambian el destino: formaction, formmethod y formtarget" },
+      {
+        type: "p",
+        text: "Igual que formnovalidate, un botón de envío puede sobrescribir los atributos del <form> solo para su propio clic: formaction cambia la URL, formmethod el método y formtarget dónde se abre la respuesta. Así un mismo formulario puede tener «Publicar» y «Vista previa» sin JavaScript."
+      },
+      {
+        type: "code",
+        filename: "formaction.html",
+        text: `<form action="/articulos/publicar" method="post">
+  <label for="texto">Artículo</label>
+  <textarea id="texto" name="texto" rows="6" required></textarea>
+
+  <button type="submit" formaction="/articulos/vista-previa" formtarget="_blank">Vista previa</button>
+  <button type="submit">Publicar</button>
+</form>`
       }
     ],
     summary: [
       "<textarea> requiere etiqueta de cierre </textarea> y coloca su texto inicial entre las etiquetas.",
       "<input type=\"file\"> exige method=\"post\" y enctype=\"multipart/form-data\" en su <form>; admite accept y multiple.",
-      "Todo <button> dentro de <form> sin type actúa como submit; especifica siempre type=\"button\" en botones secundarios."
+      "Todo <button> dentro de <form> sin type actúa como submit; especifica siempre type=\"button\" en botones secundarios.",
+      "formaction, formmethod y formtarget cambian el destino del envío solo para el botón que los lleva."
     ],
     exercises: {
       topicId: "formularios-modernos/textarea-file-y-button",
@@ -860,6 +973,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 1,
             explanation: "<textarea> no tiene atributo value en HTML; su contenido inicial va dentro del elemento."
+          },
+          {
+            prompt: "¿Qué hace formaction=\"/vista-previa\" en un <button type=\"submit\">?",
+            options: [
+              "Cambia la URL de envío solo cuando se pulsa ese botón",
+              "Cambia el action del formulario para todos los botones",
+              "Convierte el botón en un enlace"
+            ],
+            correctIndex: 0,
+            explanation: "Los atributos form* de un botón solo afectan al envío que ese botón provoca."
           }
         ]
       },
@@ -973,12 +1096,30 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         text: "inputmode solo cambia el teclado en pantalla; no valida ni bloquea lo que el usuario pegue desde el portapapeles. Combínalo con pattern o minlength cuando necesites reglas estrictas."
+      },
+      { type: "h2", text: "3. autocapitalize: controla las mayúsculas automáticas" },
+      {
+        type: "p",
+        text: "En los teclados virtuales, autocapitalize decide si se activan las mayúsculas solas: none (u off) para nombres de usuario, códigos o referencias; sentences para texto normal; words para nombres y apellidos; characters para matrículas o códigos en mayúsculas. Los campos email, url y password ya desactivan las mayúsculas por su cuenta."
+      },
+      {
+        type: "code",
+        filename: "autocapitalize.html",
+        text: `<label for="usuario">Nombre de usuario</label>
+<input id="usuario" name="usuario" autocapitalize="none" autocomplete="username" spellcheck="false">
+
+<label for="nombre">Nombre y apellidos</label>
+<input id="nombre" name="nombre" autocapitalize="words" autocomplete="name">
+
+<label for="matricula">Matrícula</label>
+<input id="matricula" name="matricula" autocapitalize="characters">`
       }
     ],
     summary: [
       "inputmode=\"numeric\" y \"decimal\" muestran teclados numéricos en móviles sin los problemas de type=\"number\".",
       "enterkeyhint personaliza el botón de acción del teclado virtual (next, done, search, send, go, previous, enter).",
-      "Para códigos SMS usa type=\"text\", inputmode=\"numeric\", autocomplete=\"one-time-code\" y pattern."
+      "Para códigos SMS usa type=\"text\", inputmode=\"numeric\", autocomplete=\"one-time-code\" y pattern.",
+      "autocapitalize ajusta las mayúsculas automáticas del teclado móvil: none, sentences, words o characters."
     ],
     exercises: {
       topicId: "formularios-modernos/teclados-moviles-inputmode-enterkeyhint",
@@ -1006,6 +1147,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             options: ["inputmode=\"decimal\"", "inputmode=\"numeric\"", "inputmode=\"none\""],
             correctIndex: 0,
             explanation: "decimal incluye la tecla del separador decimal además de los dígitos."
+          },
+          {
+            prompt: "¿Qué valor de autocapitalize conviene en un campo de nombre de usuario?",
+            options: [
+              "words",
+              "characters",
+              "none"
+            ],
+            correctIndex: 2,
+            explanation: "Un nombre de usuario no debe empezar en mayúscula por accidente; none desactiva las mayúsculas automáticas."
           }
         ]
       },
@@ -1116,12 +1267,41 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "En CSS moderno puedes estilizar errores solo después de que el usuario haya interactuado con el campo gracias a :user-valid y :user-invalid, evitando marcar todo en rojo nada más cargar la página."
+      },
+      { type: "h2", text: "3. Mensajes de error accesibles: aria-invalid y aria-describedby" },
+      {
+        type: "p",
+        text: "Los avisos nativos del navegador desaparecen en segundos, no se pueden diseñar y no sirven para los errores que detecta el servidor (un correo ya registrado, por ejemplo). Para esos casos escribe el error como texto visible junto al campo y conéctalo con el control:"
+      },
+      {
+        type: "ul",
+        items: [
+          "aria-describedby enlaza el campo con su ayuda y con su mensaje de error: el lector de pantalla los lee al llegar al campo. Admite varios id separados por espacios.",
+          "aria-invalid=\"true\" anuncia que el valor actual es incorrecto. Ponlo solo cuando de verdad hay un error (al devolver el formulario o tras validar), nunca de entrada en un campo vacío.",
+          "El mensaje debe decir cómo corregirlo («Escribe 5 cifras, por ejemplo 28013»), no solo que algo está mal."
+        ]
+      },
+      {
+        type: "code",
+        filename: "error-accesible.html",
+        text: `<!-- Así lo devuelve el servidor cuando el código postal no es válido -->
+<label for="cp">Código postal</label>
+<input id="cp" name="cp" inputmode="numeric" pattern="[0-9]{5}" required
+       aria-invalid="true" aria-describedby="cp-ayuda cp-error" value="2801">
+<p id="cp-ayuda">Cinco cifras, sin espacios.</p>
+<p id="cp-error" class="error">El código postal debe tener 5 cifras, por ejemplo 28013.</p>`
+      },
+      {
+        type: "callout",
+        kind: "tip",
+        text: "Reparte el trabajo: :user-invalid (del consejo anterior) se encarga del aspecto visual en el navegador, y aria-invalid comunica el estado a las tecnologías de apoyo, también para los errores que solo detecta el servidor."
       }
     ],
     summary: [
       "required, minlength/maxlength, min/max/step y pattern validan sin JavaScript.",
       "pattern valida la cadena completa automáticamente (no necesita ^ ni $) y debe explicarse al usuario.",
-      "formnovalidate en un <button type=\"submit\"> permite enviar borradores saltándose las restricciones solo en ese botón."
+      "formnovalidate en un <button type=\"submit\"> permite enviar borradores saltándose las restricciones solo en ese botón.",
+      "Los errores del servidor se escriben como texto visible, enlazado con aria-describedby y marcado con aria-invalid=\"true\" solo cuando hay error."
     ],
     exercises: {
       topicId: "formularios-modernos/validacion-nativa-sin-js",
@@ -1147,6 +1327,16 @@ export const SEC8_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "HTML ancla automáticamente el patrón al inicio y al final del valor."
+          },
+          {
+            prompt: "¿Cuándo debe aparecer aria-invalid=\"true\" en un campo?",
+            options: [
+              "Siempre, desde que carga la página, para avisar de que es obligatorio",
+              "Solo cuando el valor actual es incorrecto, por ejemplo al devolver el formulario con errores",
+              "Nunca: aria-invalid está obsoleto"
+            ],
+            correctIndex: 1,
+            explanation: "Marcar un campo vacío como inválido desde el inicio hace que el lector de pantalla anuncie un error que la persona aún no ha cometido."
           }
         ]
       },

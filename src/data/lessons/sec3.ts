@@ -31,7 +31,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "De <h1> a <h6>: un esquema sin saltos" },
+      { type: "h2", text: "1. De <h1> a <h6>: un esquema sin saltos" },
       {
         type: "p",
         text: "Los seis niveles de encabezado funcionan como el índice de un libro. <h1> nombra el tema principal del documento; <h2> abre las grandes secciones; <h3> subdivide un <h2>, y así hasta <h6>. Muchas personas con lector de pantalla navegan saltando directamente de encabezado en encabezado, así que saltar de <h1> a <h4> les hace pensar que se perdieron niveles intermedios."
@@ -41,7 +41,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
         kind: "ojo",
         text: "El fin del mito del outline automático: en los inicios de HTML5 se propuso un algoritmo que convertía varios <h1> dentro de <section> en <h2> automáticamente. Ningún navegador ni lector de pantalla lo implementó jamás y el estándar HTML Living lo descartó. Usa un solo <h1> principal y sigue el orden <h2>, <h3>, <h4> de forma explícita."
       },
-      { type: "h2", text: "<hgroup>: antetítulo o subtítulo sin inventar otro heading" },
+      { type: "h2", text: "2. <hgroup>: antetítulo o subtítulo sin inventar otro heading" },
       {
         type: "p",
         text: "A menudo quieres poner una pequeña categoría encima del título o una bajada explicativa debajo. Si usas <h2> para el subtítulo, contaminas el índice del documento con una sección falsa. En el HTML Living Standard actual, <hgroup> agrupa exactamente un encabezado (<h1>–<h6>) junto con uno o más <p> acompañantes."
@@ -160,12 +160,12 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   "texto-y-jerarquia/parrafos-saltos-separadores": {
     lead: "No todo corte en un texto significa lo mismo. HTML distingue entre un nuevo párrafo (<p>), un salto de línea obligatorio (<br>), un punto de corte sugerido (<wbr>) y un cambio de tema (<hr>).",
     blocks: [
-      { type: "h2", text: "<p>: bloques de pensamiento completo" },
+      { type: "h2", text: "1. <p>: bloques de pensamiento completo" },
       {
         type: "p",
         text: "Usa <p> para agrupar frases que forman un párrafo coherente. Un error muy frecuente es insertar párrafos vacíos (<p></p>) o varios <br><br> seguidos para crear separación visual: el espaciado es tarea del diseño, nunca del HTML."
       },
-      { type: "h2", text: "<br> vs <wbr>: salto forzado frente a corte sugerido" },
+      { type: "h2", text: "2. <br> vs <wbr>: salto forzado frente a corte sugerido" },
       {
         type: "ul",
         items: [
@@ -190,7 +190,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   <p>Consulta el módulo en <code>https://ejemplo.com/docs/<wbr>semantica/<wbr>texto-y-jerarquia</code>.</p>
 </article>`
       },
-      { type: "h2", text: "<hr>: cambio temático, no una línea decorativa" },
+      { type: "h2", text: "3. <hr>: cambio temático, no una línea decorativa" },
       {
         type: "p",
         text: "Aunque visualmente se dibuje como una raya horizontal, <hr> significa thematic break (cambio de escena o transición de tema dentro de una sección, como un cambio de escena en una novela). Si solo quieres un borde decorativo entre bloques sin cambio de tema, eso pertenece al estilo visual."
@@ -306,7 +306,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
       }
     ],
     blocks: [
-      { type: "h2", text: "<em> frente a <i>: cambio de tono o voz distinta" },
+      { type: "h2", text: "1. <em> frente a <i>: cambio de tono o voz distinta" },
       {
         type: "ul",
         items: [
@@ -314,7 +314,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
           "<i> (idiomatic / alternate voice): señala texto con voz distinta sin énfasis emocional, como términos técnicos, nombres científicos (<i lang=\"la\">Homo sapiens</i>), pensamientos internos o extranjerismos (<i lang=\"fr\">déjà vu</i>)."
         ]
       },
-      { type: "h2", text: "<strong> frente a <b>: urgencia real o simple resalte" },
+      { type: "h2", text: "2. <strong> frente a <b>: urgencia real o simple resalte" },
       {
         type: "ul",
         items: [
@@ -322,7 +322,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
           "<b> (bring attention to): llama la atención visual sobre palabras clave o nombres de productos en un resumen sin añadir gravedad ni importancia crítica."
         ]
       },
-      { type: "h2", text: "<mark>: texto resaltado por relevancia" },
+      { type: "h2", text: "3. <mark>: texto resaltado por relevancia" },
       {
         type: "p",
         text: "La etiqueta <mark> funciona como un rotulador fluorescente contextual: destaca coincidencias en resultados de búsqueda o un fragmento concreto que quieres señalar dentro de una cita larga."
@@ -331,12 +331,30 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "Si solo quieres poner en cursiva o negrita un bloque entero por estética decorativa, no uses <i> ni <b> por costumbre: usa CSS. Reserva estas etiquetas para cuando aporten el matiz de significado adecuado."
+      },
+      { type: "h2", text: "4. <small> y <u>: letra pequeña y anotaciones" },
+      {
+        type: "ul",
+        items: [
+          "<small> no significa «texto más pequeño», sino comentario al margen o letra pequeña: avisos legales, derechos de autor, condiciones o atribuciones. El tamaño lo decide el CSS.",
+          "<u> marca una anotación sin palabras sobre el texto, como señalar una palabra mal escrita en un corrector o un nombre propio en ciertas escrituras. Úsalo poco: el subrayado se confunde con un enlace. Para destacar usa <em>, <strong> o <mark>, y para títulos de obras usa <cite>."
+        ]
+      },
+      {
+        type: "code",
+        filename: "small-u.html",
+        text: `<footer>
+  <p><small>© 2026 Rueda Libre · Precios con impuestos incluidos.</small></p>
+</footer>
+
+<p>Corrige la palabra <u class="error-ortografia">recivir</u> por «recibir».</p>`
       }
     ],
     summary: [
       "<em> aporta énfasis entonacional que altera el significado; <i> marca extranjerismos, taxonomías o voces alternas.",
       "<strong> transmite importancia o urgencia seria; <b> destaca palabras clave sin gravedad extra.",
-      "<mark> resalta fragmentos relevantes para el contexto actual (como términos buscados)."
+      "<mark> resalta fragmentos relevantes para el contexto actual (como términos buscados).",
+      "<small> es letra pequeña o comentario al margen (avisos, copyright); <u> es una anotación y conviene usarlo poco."
     ],
     exercises: {
       topicId: "texto-y-jerarquia/enfasis-e-importancia",
@@ -354,6 +372,16 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
             options: ["<b>", "<strong>", "<i>"],
             correctIndex: 1,
             explanation: "<strong> expresa importancia grave o urgencia real."
+          },
+          {
+            prompt: "¿Cuál es el uso correcto de <small>?",
+            options: [
+              "Reducir el tamaño de cualquier texto que quieras ver más pequeño",
+              "Marcar letra pequeña o comentarios al margen, como avisos legales o derechos de autor",
+              "Crear subíndices en fórmulas químicas"
+            ],
+            correctIndex: 1,
+            explanation: "<small> aporta significado (letra pequeña); el tamaño visual se controla con CSS. Para subíndices existe <sub>."
           }
         ]
       },
@@ -414,7 +442,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   "texto-y-jerarquia/citas-y-abreviaturas": {
     lead: "Citar fuentes correctamente, definir siglas la primera vez que aparecen y marcar qué término estás explicando convierte un texto común en documentación clara y verificable.",
     blocks: [
-      { type: "h2", text: "Citas en bloque (<blockquote>) y en línea (<q>)" },
+      { type: "h2", text: "1. Citas en bloque (<blockquote>) y en línea (<q>)" },
       {
         type: "p",
         text: "Para citas extensas independientes usa <blockquote>, que suele contener uno o varios <p> y admite el atributo cite=\"https://...\" con la URL de origen. Para citas breves integradas dentro de una frase usa <q>: el navegador añade automáticamente las comillas adecuadas al idioma (lang) del documento, así que no las escribas a mano."
@@ -433,13 +461,13 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   <p>Como recuerda el manual: <q>escribe HTML pensando en el significado, no en los píxeles</q>.</p>
 </article>`
       },
-      { type: "h2", text: "Qué va (y qué NO va) dentro de <cite>" },
+      { type: "h2", text: "2. Qué va (y qué NO va) dentro de <cite>" },
       {
         type: "callout",
         kind: "ojo",
         text: "Según el HTML Living Standard, <cite> representa exclusivamente el título de una obra creativa (un libro, artículo, película, canción o sitio web), no el nombre de una persona. Para nombrar a la autora escribe su nombre en texto normal o dentro de <p> / <footer>."
       },
-      { type: "h2", text: "<abbr> y <dfn>: siglas y definiciones" },
+      { type: "h2", text: "3. <abbr> y <dfn>: siglas y definiciones" },
       {
         type: "ul",
         items: [
@@ -543,7 +571,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   "texto-y-jerarquia/texto-tecnico-y-fechas": {
     lead: "HTML incluye etiquetas dedicadas para distinguir código fuente, bloques preformateados, teclas del usuario, fechas exactas y valores pensados para ser leídos por software.",
     blocks: [
-      { type: "h2", text: "Código, bloques preformateados y entrada de teclado" },
+      { type: "h2", text: "1. Código, bloques preformateados y entrada de teclado" },
       {
         type: "ul",
         items: [
@@ -564,7 +592,7 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   <p>Referencia de catálogo: <data value="SKU-4092">Cuaderno cosido A5</data>.</p>
 </article>`
       },
-      { type: "h2", text: "<time> y <data>: puente entre humanos y máquinas" },
+      { type: "h2", text: "2. <time> y <data>: puente entre humanos y máquinas" },
       {
         type: "p",
         text: "Las personas leen mejor «14 de mayo de 2026» o «dos horas y media», pero los buscadores, calendarios y scripts necesitan un formato estándar sin ambigüedad. Con <time datetime=\"2026-05-14\"> muestras texto natural y entregas un formato ISO 8601 (fechas AAAA-MM-DD, horas 19:30 o duraciones como PT2H30M) en datetime."
@@ -667,12 +695,12 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   "texto-y-jerarquia/ediciones-y-anotaciones": {
     lead: "Más allá de párrafos y títulos, HTML tiene etiquetas precisas para registrar cambios editoriales, aislar nombres en otro sentido de escritura, añadir guías de pronunciación y escribir fórmulas.",
     blocks: [
-      { type: "h2", text: "Control de cambios (<ins> y <del>) frente a <s>" },
+      { type: "h2", text: "1. Control de cambios (<ins> y <del>) frente a <s>" },
       {
         type: "p",
         text: "<del> marca contenido eliminado en una revisión de documento, y <ins> marca contenido añadido (ambos aceptan datetime=\"...\" y cite=\"...\" para documentar cuándo y por qué cambió). En cambio, <s> indica que un dato dejó de ser vigente o exacto sin ser una corrección editorial, por ejemplo un precio antiguo en una oferta."
       },
-      { type: "h2", text: "<bdi>: aislar texto bidireccional desconocido" },
+      { type: "h2", text: "2. <bdi>: aislar texto bidireccional desconocido" },
       {
         type: "p",
         text: "Cuando muestras nombres de usuario o títulos aportados por el público en árabe o hebreo (de derecha a izquierda) junto a números o signos de puntuación en español, el algoritmo bidireccional puede desordenar los números. Envolver el fragmento dinámico con <bdi> aísla su dirección para no alterar lo que lo rodea."
@@ -688,20 +716,27 @@ export const SEC3_LESSONS: Record<string, LessonContent> = {
   <p>Fórmula del agua: H<sub>2</sub>O; área de 12 m<sup>2</sup>.</p>
 </article>`
       },
-      { type: "h2", text: "<ruby>, <sub> y <sup>" },
+      { type: "h2", text: "3. <ruby>, <sub> y <sup>" },
       {
         type: "ul",
         items: [
           "<ruby> agrupa texto base con anotaciones fonéticas encima en <rt> (por ejemplo kanji con su lectura), usando <rp> para paréntesis de respaldo en lectores simples.",
           "<sub> y <sup> representan subíndices químicos/matemáticos (H<sub>2</sub>O) y superíndices (m<sup>2</sup>, 1.<sup>er</sup>, llamadas a notas al pie) únicamente cuando la posición cambia el significado."
         ]
-      }
+      },
+      { type: "h2", text: "4. <bdo>: forzar la dirección del texto" },
+      {
+        type: "p",
+        text: "Mientras <bdi> aísla un texto y deja que el navegador detecte su dirección, <bdo> (bidirectional override) la impone: el atributo dir es obligatorio y el texto se dibuja exactamente en esa dirección, aunque sus letras sean de otro sistema. Se usa muy poco, por ejemplo para mostrar una palabra al revés en un ejemplo didáctico."
+      },
+      { type: "code", filename: "bdo.html", text: "<p>Al revés, «HTML» se lee <bdo dir=\"rtl\">HTML</bdo>.</p>" }
     ],
     summary: [
       "<del> e <ins> registran texto borrado y añadido en revisiones; <s> señala información ya no vigente.",
       "<bdi> protege frases y números cuando insertas texto de dirección desconocida (RTL/LTR).",
       "<ruby> con <rt> y <rp> añade guías de lectura o pronunciación.",
-      "<sub> y <sup> marcan subíndices y superíndices con significado tipográfico real."
+      "<sub> y <sup> marcan subíndices y superíndices con significado tipográfico real.",
+      "<bdo dir=\"...\"> impone una dirección de escritura; <bdi> solo aísla y deja que el navegador la detecte."
     ],
     exercises: {
       topicId: "texto-y-jerarquia/ediciones-y-anotaciones",

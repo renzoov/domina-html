@@ -21,6 +21,20 @@ export const GLOSSARY: GlossaryEntry[] = [
     relatedHref: "/anatomia-y-fundamentos/el-arbol-dom"
   },
   {
+    term: "aria-current",
+    letter: "A",
+    tag: "aria-current=\"page\"",
+    definition: "Atributo ARIA que marca el elemento actual dentro de un conjunto, como el enlace de la página en la que estás dentro de un menú o de unas migas de pan.",
+    relatedHref: "/enlaces-y-navegacion/menus-migas-y-fragmentos"
+  },
+  {
+    term: "aria-invalid",
+    letter: "A",
+    tag: "aria-invalid=\"true\"",
+    definition: "Atributo ARIA que anuncia que el valor de un campo es incorrecto. Se añade solo cuando hay un error real, junto a un mensaje enlazado con aria-describedby.",
+    relatedHref: "/formularios-modernos/validacion-nativa-sin-js"
+  },
+  {
     term: "Atributo global",
     letter: "A",
     definition: "Atributo que puede colocarse en casi cualquier etiqueta HTML (como id, class, lang, dir, hidden, inert o data-*).",
@@ -74,11 +88,24 @@ export const GLOSSARY: GlossaryEntry[] = [
     relatedHref: "/anatomia-y-fundamentos/etiquetas-atributos-anidamiento"
   },
   {
+    term: "Elemento personalizado (custom element)",
+    letter: "E",
+    definition: "Etiqueta propia como <tarjeta-perfil>. Su nombre empieza por minúscula y lleva al menos un guion para no chocar nunca con etiquetas estándar.",
+    relatedHref: "/embebidos-y-puente-css-js/template-slot-y-declarative-shadow-dom"
+  },
+  {
     term: "fetchpriority",
     letter: "F",
     tag: "fetchpriority=\"high\"",
     definition: "Atributo de sugerencia de prioridad de descarga para <img>, <link> o <script> que ayuda a acelerar el contenido principal.",
     relatedHref: "/imagenes-multimedia-graficos/rendimiento-loading-fetchpriority"
+  },
+  {
+    term: "Fragmento de texto",
+    letter: "F",
+    tag: "#:~:text=",
+    definition: "Parte de la URL (#:~:text=) que desplaza la página hasta una frase concreta y la resalta, sin necesidad de id.",
+    relatedHref: "/enlaces-y-navegacion/menus-migas-y-fragmentos"
   },
   {
     term: "<hgroup>",
@@ -93,6 +120,13 @@ export const GLOSSARY: GlossaryEntry[] = [
     tag: "hidden=\"until-found\"",
     definition: "Oculta visualmente un bloque pero permite que la búsqueda en página del navegador (Ctrl+F) lo encuentre y lo abra automáticamente.",
     relatedHref: "/html-interactivo-declarativo/inert-y-hidden-until-found"
+  },
+  {
+    term: "hreflang",
+    letter: "H",
+    tag: "<link rel=\"alternate\" hreflang=\"...\">",
+    definition: "Valor de <link rel=\"alternate\"> que indica a los buscadores qué versión de una página corresponde a cada idioma o región (es-ES, es-MX, x-default).",
+    relatedHref: "/metadatos-y-seo/metadatos-para-buscadores"
   },
   {
     term: "inert",
@@ -120,6 +154,12 @@ export const GLOSSARY: GlossaryEntry[] = [
     tag: "<main>",
     definition: "Contiene el contenido dominante y único del documento; no debe repetirse lo que pertenece a cabecera o pie global.",
     relatedHref: "/semantica-estructural/landmarks-principales"
+  },
+  {
+    term: "Migas de pan (breadcrumbs)",
+    letter: "M",
+    definition: "Navegación secundaria que muestra la ruta desde la portada hasta la página actual. Se marca con <nav aria-label>, una <ol> y aria-current=\"page\" en el último nivel.",
+    relatedHref: "/enlaces-y-navegacion/menus-migas-y-fragmentos"
   },
   {
     term: "popover",
@@ -154,6 +194,20 @@ export const GLOSSARY: GlossaryEntry[] = [
     letter: "S",
     definition: "Enlace al inicio del documento (por ejemplo href=\"#contenido\") para que usuarios de teclado salten directo al contenido principal.",
     relatedHref: "/enlaces-y-navegacion/enlaces-especiales-y-skip-links"
+  },
+  {
+    term: "Subresource Integrity (SRI)",
+    letter: "S",
+    tag: "integrity=\"sha384-...\"",
+    definition: "Atributo integrity de <script> o <link> con el hash esperado del archivo: si un CDN lo modifica, el navegador se niega a usarlo.",
+    relatedHref: "/embebidos-y-puente-css-js/conectar-js-con-html"
+  },
+  {
+    term: "translate",
+    letter: "T",
+    tag: "translate=\"no\"",
+    definition: "Atributo global que, con el valor no, pide a los traductores automáticos que no traduzcan un fragmento, como un nombre de marca o un comando.",
+    relatedHref: "/anatomia-y-fundamentos/atributos-globales-esenciales"
   },
   {
     term: "WHATWG",

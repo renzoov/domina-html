@@ -9,9 +9,9 @@
 | | |
 |---|---|
 | **13 secciones** | de «Antes de empezar» hasta «Estándares, legado y futuro» (HTML Living Standard) |
-| **80 lecciones** | 100% publicadas, una idea concreta por tema y código resaltado con botón para copiar |
+| **82 lecciones** | 100% publicadas, una idea concreta por tema y código resaltado con botón para copiar |
 | **Visor DOM & A11y** | editor HTML5 en vivo + árbol de nodos y roles implícitos de accesibilidad + vista previa aislada |
-| **4 retos por lección** | Autoevaluación paso a paso, Ordenar marcado, Detective de errores y Laboratorio en vivo (`320` ejercicios en total) |
+| **4 retos por lección** | Autoevaluación paso a paso, Ordenar marcado, Detective de errores y Laboratorio en vivo (`328` ejercicios en total) |
 | **Proyectos HTML5** | sección [`/proyectos`](https://domina-html.pages.dev/proyectos) en Bento Grid con descargas `.zip`, demo viva y guía paso a paso |
 | **Glosario A–W** | términos, etiquetas modernas y conceptos de accesibilidad con filtro instantáneo y enlace directo al temario |
 
@@ -59,19 +59,19 @@ Desde el botón **Proyectos** en la cabecera superior accedes al [mapa en Bento 
 
 ![Guía paso a paso del Proyecto 01 (Ficha editorial de perfil) con captura previa, descargas zip, demo en vivo y panel de avance](docs/capturas/proyecto-01.png)
 
-## El temario completo (`80/80` temas publicados)
+## El temario completo (`82/82` temas publicados)
 
 0. **Antes de empezar** (4 temas)
 1. **Anatomía y fundamentos del documento** (6 temas)
 2. **Metadatos, `<head>` y SEO técnico** (7 temas)
 3. **Texto, significado y jerarquía** (7 temas)
-4. **Enlaces y navegación** (4 temas)
+4. **Enlaces y navegación** (5 temas)
 5. **Listas y tablas de datos** (6 temas)
 6. **Semántica estructural y arquitectura de página** (6 temas)
 7. **Imágenes, multimedia y gráficos en HTML** (9 temas)
 8. **Formularios modernos y validación nativa** (10 temas)
 9. **HTML interactivo y declarativo** (`<details>`, `<dialog>`, `popover`, Invoker Commands, `inert`, `hidden="until-found"`) (7 temas)
-10. **Accesibilidad (a11y) desde el HTML** (5 temas)
+10. **Accesibilidad (a11y) desde el HTML** (6 temas)
 11. **Embebidos y puente mínimo con CSS y JS** (5 temas)
 12. **Estándares, legado y qué sigue** (4 temas)
 
@@ -126,7 +126,7 @@ Si no se define, los enlaces de **Ver el proyecto terminado** usan la copia loca
 ├── src/
 │   ├── components/         BrandMark, Sidebar, ThemeToggle, BotonProyectos, HtmlDomVisor, PracticeSuite, CodeBlock, Callout y proyectos/PasoProyecto
 │   ├── data/
-│   │   ├── curriculum.ts   13 secciones y 80 temas completos
+│   │   ├── curriculum.ts   13 secciones y 82 temas completos
 │   │   ├── glossary.ts     glosario A–W enlazado a lecciones
 │   │   ├── proyectos.ts    metadatos, pasos, pistas y lecciones de cada proyecto
 │   │   └── lessons/        contenido y 4 ejercicios por tema (sec0.ts .. sec12.ts)

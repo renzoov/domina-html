@@ -553,6 +553,187 @@ export const SEC10_LESSONS: Record<string, LessonContent> = {
     }
   },
 
+  "accesibilidad-desde-html/probar-con-teclado-y-lector-de-pantalla": {
+    lead: "Las herramientas automáticas solo detectan una parte de los problemas de accesibilidad. En diez minutos, con el teclado y un lector de pantalla gratuito, descubrirás lo que ningún validador ve: si tu página se entiende y se puede usar sin mirarla.",
+    visorHeading: "En el visor: lo que el lector de pantalla puede recorrer",
+    visorPresets: [
+      {
+        label: "Página fácil de recorrer",
+        note: "Observa en el árbol los landmarks (banner, navigation, main), los encabezados y el nombre accesible de cada control: es lo que recorren los atajos del lector.",
+        code: `<header>
+  <h1>Reservas del taller</h1>
+</header>
+<nav aria-label="Principal">
+  <a href="#reservar">Reservar</a>
+</nav>
+<main id="reservar">
+  <h2>Elige día</h2>
+  <label for="dia">Día</label>
+  <input id="dia" type="date">
+  <button type="button">Reservar</button>
+</main>`
+      },
+      {
+        label: "Página difícil de recorrer",
+        note: "Sin landmarks ni encabezados, y con un campo sin etiqueta: en el árbol no hay nada a lo que saltar y el campo no tiene nombre.",
+        code: `<div class="cabecera">Reservas del taller</div>
+<div class="contenido">
+  <div class="titulo">Elige día</div>
+  Día <input type="date">
+  <div class="boton">Reservar</div>
+</div>`
+      }
+    ],
+    blocks: [
+      { type: "h2", text: "1. La prueba de teclado en dos minutos" },
+      {
+        type: "p",
+        text: "Deja el ratón a un lado y recorre la página solo con Tab (avanzar), Mayús+Tab (retroceder), Enter (activar enlaces y botones), Espacio (marcar casillas y pulsar botones), las flechas (dentro de radios y selects) y Esc (cerrar diálogos y popovers)."
+      },
+      {
+        type: "ul",
+        items: [
+          "¿Ves siempre dónde está el foco? Si desaparece, falta un estilo de foco visible.",
+          "¿El orden sigue la lectura de la página? Si salta de un lado a otro, revisa el orden del HTML o un tabindex positivo.",
+          "¿Llegas a todo lo que se puede pulsar? Un <div onclick> no recibe foco.",
+          "¿Puedes salir de cada componente? Si el foco queda atrapado fuera de un modal, hay una trampa de teclado."
+        ]
+      },
+      { type: "h2", text: "2. Primeros pasos con NVDA y VoiceOver" },
+      {
+        type: "p",
+        text: "NVDA es gratuito para Windows; VoiceOver viene incluido en macOS e iOS. No hace falta dominarlos: con unos pocos atajos ya puedes recorrer la página como lo hace mucha gente que los usa a diario."
+      },
+      {
+        type: "ul",
+        items: [
+          "NVDA (Windows): H salta al siguiente encabezado, D al siguiente landmark, K al siguiente enlace, F al siguiente campo de formulario y B al siguiente botón. NVDA+F7 abre la lista de elementos (la tecla NVDA suele ser Insert).",
+          "VoiceOver (macOS): Cmd+F5 lo activa y desactiva. Las órdenes usan la tecla VO (Control+Opción): VO+flechas recorren el contenido y VO+U abre el rotor, con listas de encabezados, enlaces, landmarks y campos.",
+          "VoiceOver (iOS): actívalo en Ajustes › Accesibilidad. Desliza a la derecha para avanzar, toca dos veces para activar y gira dos dedos para usar el rotor."
+        ]
+      },
+      { type: "h2", text: "3. Qué escuchar en cada elemento" },
+      {
+        type: "ul",
+        items: [
+          "La lista de encabezados reproduce el índice de la página: si está vacía o desordenada, revisa <h1>–<h6>.",
+          "Los landmarks (banner, navegación, principal, pie) deben existir y tener nombre cuando se repiten.",
+          "Cada control anuncia rol, nombre y estado: «Correo, cuadro de edición, obligatorio». Si oyes «cuadro de edición» sin nombre, falta un <label>.",
+          "Las imágenes informativas leen su alt y las decorativas no se anuncian."
+        ]
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        text: "La pestaña Accesibilidad de las DevTools y herramientas como Lighthouse o axe son un buen primer filtro, pero no sustituyen esta prueba manual: no saben si un alt describe bien la imagen ni si el orden de lectura tiene sentido."
+      }
+    ],
+    summary: [
+      "Recorre la página solo con Tab, Mayús+Tab, Enter, Espacio, flechas y Esc: foco visible, orden lógico y sin trampas.",
+      "NVDA (Windows) y VoiceOver (macOS e iOS) son gratuitos; con H, D, K y F, o con el rotor, ya puedes auditar.",
+      "Cada control debe anunciar rol, nombre y estado; un «cuadro de edición» sin nombre delata un <label> ausente.",
+      "Las herramientas automáticas son un primer filtro, no una auditoría completa."
+    ],
+    exercises: {
+      topicId: "accesibilidad-desde-html/probar-con-teclado-y-lector-de-pantalla",
+      quiz: {
+        title: "Auditar con teclado y lector de pantalla",
+        questions: [
+          {
+            prompt: "En NVDA, ¿qué tecla te lleva al siguiente encabezado de la página?",
+            options: [
+              "K",
+              "H",
+              "Tab"
+            ],
+            correctIndex: 1,
+            explanation: "H recorre los encabezados; K los enlaces y Tab solo los elementos que reciben foco."
+          },
+          {
+            prompt: "Al llegar a un campo, el lector solo dice «cuadro de edición». ¿Qué falta casi seguro?",
+            options: [
+              "Un placeholder más largo",
+              "Un <label> asociado que le dé nombre accesible",
+              "El atributo autofocus"
+            ],
+            correctIndex: 1,
+            explanation: "Sin nombre accesible, el control solo anuncia su rol. Un <label for> lo soluciona."
+          },
+          {
+            prompt: "¿Por qué no basta con pasar Lighthouse o axe?",
+            options: [
+              "Porque solo funcionan en Chrome",
+              "Porque no pueden juzgar si un alt es adecuado ni si el orden de lectura tiene sentido",
+              "Porque modifican el HTML de la página"
+            ],
+            correctIndex: 1,
+            explanation: "Las herramientas automáticas detectan fallos técnicos, pero la comprensión del contenido exige una prueba humana."
+          }
+        ]
+      },
+      order: {
+        title: "Una página fácil de recorrer",
+        instruction: "Ordena las líneas para que el lector de pantalla encuentre primero el enlace para saltar, después la cabecera, la navegación y el contenido principal.",
+        items: [
+          "<main id=\"contenido\">",
+          "<a class=\"saltar\" href=\"#contenido\">Saltar al contenido</a>",
+          "  <h1>Reservas del taller</h1>",
+          "<nav aria-label=\"Principal\"><a href=\"#reservar\">Reservar</a></nav>",
+          "</main>",
+          "<header><p>Rueda Libre</p></header>"
+        ],
+        correctOrder: [1, 5, 3, 0, 2, 4],
+        explanation: "El enlace para saltar va primero, luego los landmarks banner y navigation, y el <main> con el <h1> que abre el contenido."
+      },
+      detective: {
+        title: "El campo sin nombre",
+        symptom: "Con NVDA, al pulsar F para saltar al campo, solo se oye «cuadro de edición». Visualmente la etiqueta «Correo» está justo encima.",
+        lines: [
+          "<form action=\"/reservar\" method=\"post\">",
+          "  <label>Correo</label>",
+          "  <input id=\"correo\" name=\"correo\" type=\"email\" required>",
+          "  <button type=\"submit\">Reservar</button>",
+          "</form>"
+        ],
+        bugLineIndex: 1,
+        hint: "La etiqueta existe, pero ¿está conectada con el campo?",
+        fixes: [
+          "Añadir for=\"correo\" al <label> para asociarlo al input",
+          "Cambiar el <label> por un <p>",
+          "Añadir placeholder=\"Correo\" al input"
+        ],
+        correctFixIndex: 0,
+        explanation: "Un <label> sin for (y sin envolver al input) no está asociado: el campo se queda sin nombre accesible."
+      },
+      lab: {
+        title: "Haz recorrible una página de reservas",
+        instruction: "Repara el fragmento para que un lector de pantalla pueda recorrerlo: un <h1> real, una imagen con alt, un <label for=\"correo\"> asociado y un <button> en lugar del <div> clicable.",
+        initialCode: `<div class="titulo">Reserva tu revisión</div>
+<img src="bici.jpg">
+Correo
+<input id="correo" name="correo" type="email">
+<div class="boton" onclick="reservar()">Reservar</div>`,
+        rules: [
+          { label: "El título es un <h1>", type: "selector", selector: "h1" },
+          { label: "La imagen tiene un alt descriptivo", type: "attr", selector: "img", attr: "alt" },
+          { label: "El campo tiene un <label for=\"correo\">", type: "selector", selector: "label[for=\"correo\"]" },
+          { label: "La acción es un <button> con el texto «Reservar»", type: "text", selector: "button", expectedText: "reservar" },
+          { label: "No queda ningún <div> con onclick", type: "forbidSelector", selector: "div[onclick]" }
+        ],
+        hints: [
+          "Convierte el <div class=\"titulo\"> en <h1> y añade alt a la imagen describiendo la foto.",
+          "Envuelve «Correo» en <label for=\"correo\"> y cambia el <div onclick> por <button type=\"submit\">."
+        ],
+        solution: `<h1>Reserva tu revisión</h1>
+<img src="bici.jpg" alt="Bicicleta urbana en el banco de trabajo del taller">
+<label for="correo">Correo</label>
+<input id="correo" name="correo" type="email">
+<button type="submit">Reservar</button>`,
+        solutionNote: "Ahora el lector encuentra el encabezado con H, anuncia la imagen, nombra el campo y el botón se activa con teclado."
+      }
+    }
+  },
+
   "accesibilidad-desde-html/reto-de-marcado": {
     lead: "Cierre de la Sección 10: ponte en el papel de auditor de accesibilidad para detectar y reparar barreras de teclado, semántica y nombres accesibles en un fragmento real.",
     blocks: [

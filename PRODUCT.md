@@ -16,11 +16,11 @@ Enseñar HTML5 moderno (estándar WHATWG vigente hasta 2026) paso a paso, median
 
 ## Positioning
 
-Curso hermano de `domina-js`, con una estructura editorial y pedagógica equivalente (13 secciones y 80 temas en Astro, `/temario`, `/glosario`, búsqueda rápida y progreso local exportable), pero con una identidad visual totalmente nueva y 100 % enfocada en HTML5 declarativo y moderno — dejando fuera Rayos X y contenidos profundos de CSS o JavaScript. Incluye una sección propia de 8 proyectos integradores solo con HTML5.
+Curso hermano de `domina-js`, con una estructura editorial y pedagógica equivalente (13 secciones y 82 temas en Astro, `/temario`, `/glosario`, búsqueda rápida y progreso local exportable), pero con una identidad visual totalmente nueva y 100 % enfocada en HTML5 declarativo y moderno — dejando fuera Rayos X y contenidos profundos de CSS o JavaScript. Incluye una sección propia de 8 proyectos integradores solo con HTML5.
 
 ## Operating Context
 
-Lectura y práctica interactiva en navegador (escritorio y móvil). El curso opera como sitio estático en Astro (`astro: ^7.4.14`), con 13 secciones numeradas (0 a 12), 80 temas (incluyendo retos de marcado al cierre de cada sección), barra lateral persistente con buscador (`/`), página de `/temario` con respaldo/carga de progreso en `localStorage` `/glosario` alfabético de etiquetas y atributos HTML, y `/proyectos` con 8 proyectos guiados (submódulo Git `proyectos/` → `domina-html-proyectos`).
+Lectura y práctica interactiva en navegador (escritorio y móvil). El curso opera como sitio estático en Astro (`astro: ^7.4.14`), con 13 secciones numeradas (0 a 12), 82 temas (incluyendo retos de marcado al cierre de cada sección), barra lateral persistente con buscador (`/`), página de `/temario` con respaldo/carga de progreso en `localStorage` `/glosario` alfabético de etiquetas y atributos HTML, y `/proyectos` con 8 proyectos guiados (submódulo Git `proyectos/` → `domina-html-proyectos`).
 
 ## Capabilities and Constraints
 
@@ -41,7 +41,7 @@ Lectura y práctica interactiva en navegador (escritorio y móvil). El curso ope
 ## Evidence on Hand
 
 - Estructura verificada del proyecto hermano `domina-js` (`https://domina-js.pages.dev/`): arquitectura por secciones, `/temario`, `/glosario`, mecánicas de práctica y guardado local.
-- Índice maestro de 13 secciones y 80 temas definido y aprobado por el usuario.
+- Índice maestro de 13 secciones definido y aprobado por el usuario: 80 temas originales más 2 añadidos en diciembre de 2026 (menús y migas de pan en la sección 4; prueba con teclado y lector de pantalla en la sección 10).
 - No hay testimonios, métricas de usuarios ni reseñas externas; futuras superficies no deben inventar cifras de alumnos o valoraciones.
 
 ## Product Principles

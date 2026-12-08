@@ -168,12 +168,12 @@ export const SEC4_LESSONS: Record<string, LessonContent> = {
   "enlaces-y-navegacion/target-download-rel-seguridad": {
     lead: "Abrir pestañas nuevas o iniciar descargas desde HTML exige cuidar tres atributos clave: target, download y rel, evitando sorpresas al usuario y riesgos de seguridad.",
     blocks: [
-      { type: "h2", text: "target=\"_blank\": úsalo con criterio y avisa" },
+      { type: "h2", text: "1. target=\"_blank\": úsalo con criterio y avisa" },
       {
         type: "p",
         text: "Por defecto, los enlaces se abren en el contexto actual (target=\"_self\"). Usar target=\"_blank\" fuerza una pestaña o ventana nueva, lo que rompe el botón «Atrás» y puede desorientar a usuarios de lectores de pantalla o móviles. Resérvalo para casos justificados (por ejemplo, consultar documentación mientras se rellena un formulario) e indica en el texto que se abrirá en una pestaña nueva."
       },
-      { type: "h2", text: "Seguridad y contexto con rel" },
+      { type: "h2", text: "2. Seguridad y contexto con rel" },
       {
         type: "p",
         text: "Cuando un enlace abre una pestaña externa con target=\"_blank\", conviene acompañar el atributo con rel=\"noopener\" (o rel=\"noopener noreferrer\"). Aunque los navegadores modernos aplican noopener por defecto en _blank, declararlo evita que una página de terceros manipule tu ventana de origen mediante window.opener en entornos antiguos y deja clara la intención en el código."
@@ -186,7 +186,7 @@ export const SEC4_LESSONS: Record<string, LessonContent> = {
           "nofollow / ugc / sponsored: indican a buscadores relaciones editoriales o enlaces patrocinados."
         ]
       },
-      { type: "h2", text: "Forzar descargas con download" },
+      { type: "h2", text: "3. Forzar descargas con download" },
       {
         type: "p",
         text: "El atributo booleano o con nombre download le pide al navegador que descargue el recurso en lugar de abrirlo en pantalla. Si le das un valor (download=\"guia-html5.pdf\"), sugiere ese nombre de archivo al guardar."
@@ -446,6 +446,196 @@ export const SEC4_LESSONS: Record<string, LessonContent> = {
   </main>
 </body>`,
         solutionNote: "Has combinado navegación rápida por teclado, estado de página activa y enlaces directos de contacto."
+      }
+    }
+  },
+
+  "enlaces-y-navegacion/menus-migas-y-fragmentos": {
+    lead: "Un sitio con varias páginas necesita decirle a cada persona dónde está y cómo volver. Un menú con aria-current, unas migas de pan bien marcadas y los enlaces a fragmentos de texto resuelven la orientación solo con HTML.",
+    visorHeading: "En el visor: menú principal con página actual y migas de pan",
+    visorPresets: [
+      {
+        label: "Migas de pan",
+        note: "Fíjate en el árbol: navigation con nombre «Migas de pan» y una lista ordenada cuyo último elemento es la página actual.",
+        code: `<nav aria-label="Migas de pan">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/cursos">Cursos</a></li>
+    <li><a href="/cursos/html" aria-current="page">HTML5</a></li>
+  </ol>
+</nav>`
+      },
+      {
+        label: "Menú con página actual",
+        note: "aria-current=\"page\" hace que el lector anuncie «página actual» en el enlace activo.",
+        code: `<nav aria-label="Principal">
+  <ul>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/cursos" aria-current="page">Cursos</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+  </ul>
+</nav>`
+      }
+    ],
+    blocks: [
+      { type: "h2", text: "1. El menú principal y la página actual" },
+      {
+        type: "p",
+        text: "Un menú es una lista de enlaces dentro de <nav>: la <ul> le dice al lector de pantalla cuántas opciones hay. Si la página tiene más de un <nav> (menú principal, migas, pie), dale a cada uno un nombre con aria-label para distinguirlos."
+      },
+      {
+        type: "p",
+        text: "Para marcar la sección en la que está la persona, añade aria-current=\"page\" al enlace correspondiente. Una clase como class=\"activo\" solo cambia el aspecto: quien no ve la pantalla no se entera. Con aria-current el lector anuncia «página actual», y puedes usar el mismo atributo como selector en CSS: [aria-current=\"page\"]."
+      },
+      { type: "h2", text: "2. Migas de pan accesibles" },
+      {
+        type: "ul",
+        items: [
+          "Envuélvelas en <nav aria-label=\"Migas de pan\">: son navegación, y el nombre las distingue del menú principal.",
+          "Usa una lista ordenada <ol>, porque el orden de los niveles importa (de lo general a lo concreto).",
+          "El último elemento es la página actual: márcalo con aria-current=\"page\".",
+          "Dibuja los separadores (›, /) con CSS y no como texto, para que el lector no lea «barra» entre cada enlace."
+        ]
+      },
+      {
+        type: "code",
+        filename: "migas.html",
+        text: `<nav aria-label="Migas de pan" class="migas">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/tienda">Tienda</a></li>
+    <li><a href="/tienda/bicicletas">Bicicletas</a></li>
+    <li><a href="/tienda/bicicletas/urbana-7v" aria-current="page">Urbana 7V</a></li>
+  </ol>
+</nav>`
+      },
+      { type: "h2", text: "3. Enlaces a una frase concreta: fragmentos de texto" },
+      {
+        type: "p",
+        text: "Además de #id, la URL puede apuntar a un texto exacto con #:~:text=. El navegador desplaza la página hasta esa frase y la resalta, aunque no tenga id. Es ideal para citar una línea de la documentación o compartir una respuesta concreta."
+      },
+      {
+        type: "code",
+        filename: "fragmentos-de-texto.html",
+        text: `<!-- Lleva a la primera aparición de «validación nativa» y la resalta -->
+<a href="/guia#:~:text=validación%20nativa">Ver la validación nativa</a>
+
+<!-- Un rango: desde «Paso 1» hasta «enviar» -->
+<a href="/guia#:~:text=Paso%201,enviar">Leer los pasos</a>`
+      },
+      {
+        type: "callout",
+        kind: "tip",
+        text: "Los espacios se escriben %20 y las comas que formen parte del texto, %2C. Si el texto no existe en la página, esta se abre normalmente sin error, así que no rompe nada en navegadores sin soporte. El resaltado se puede estilizar en CSS con ::target-text."
+      }
+    ],
+    summary: [
+      "Un menú es una lista de enlaces dentro de <nav>; con varios <nav>, cada uno necesita su aria-label.",
+      "aria-current=\"page\" anuncia la página actual; una clase CSS solo cambia el aspecto.",
+      "Las migas de pan van en <nav aria-label> con una <ol> y los separadores se dibujan con CSS.",
+      "#:~:text= enlaza a una frase concreta y la resalta, aunque no tenga id."
+    ],
+    exercises: {
+      topicId: "enlaces-y-navegacion/menus-migas-y-fragmentos",
+      quiz: {
+        title: "Orientarse dentro de un sitio",
+        questions: [
+          {
+            prompt: "¿Cómo indicas de forma accesible cuál es la página actual dentro de un menú?",
+            options: [
+              "Con class=\"activo\" en el enlace",
+              "Con aria-current=\"page\" en el enlace de la página actual",
+              "Quitando el href del enlace actual sin más"
+            ],
+            correctIndex: 1,
+            explanation: "aria-current=\"page\" se anuncia en el lector de pantalla y además sirve como selector CSS."
+          },
+          {
+            prompt: "¿Por qué las migas de pan usan <ol> y no <ul>?",
+            options: [
+              "Porque <ol> es más corto de escribir",
+              "Porque el orden de los niveles importa: van de lo general a lo concreto",
+              "Porque <ul> no se permite dentro de <nav>"
+            ],
+            correctIndex: 1,
+            explanation: "Cada miga es un nivel de la jerarquía; una lista ordenada comunica esa secuencia."
+          },
+          {
+            prompt: "¿Qué hace un enlace a /guia#:~:text=formulario?",
+            options: [
+              "Busca un elemento con id=\"formulario\"",
+              "Desplaza la página hasta la primera aparición del texto «formulario» y la resalta",
+              "Abre la guía en una pestaña nueva"
+            ],
+            correctIndex: 1,
+            explanation: "Los fragmentos de texto apuntan a un texto exacto de la página, sin necesidad de id."
+          }
+        ]
+      },
+      order: {
+        title: "Migas de pan accesibles",
+        instruction: "Ordena las líneas para construir unas migas de pan de tres niveles.",
+        items: [
+          "    <li><a href=\"/cursos/html\" aria-current=\"page\">HTML5</a></li>",
+          "<nav aria-label=\"Migas de pan\">",
+          "  </ol>",
+          "    <li><a href=\"/\">Inicio</a></li>",
+          "</nav>",
+          "  <ol>",
+          "    <li><a href=\"/cursos\">Cursos</a></li>"
+        ],
+        correctOrder: [1, 5, 3, 6, 0, 2, 4],
+        explanation: "Primero <nav aria-label>, después la <ol> con los niveles de lo general a lo concreto, la página actual al final con aria-current, y se cierran </ol> y </nav>."
+      },
+      detective: {
+        title: "El lector no sabe dónde estoy",
+        symptom: "Con lector de pantalla, el menú se anuncia bien, pero nadie sabe cuál es la página actual: visualmente el enlace está resaltado en naranja.",
+        lines: [
+          "<nav aria-label=\"Principal\">",
+          "  <ul>",
+          "    <li><a href=\"/\">Inicio</a></li>",
+          "    <li><a href=\"/talleres\" class=\"activo\">Talleres</a></li>",
+          "    <li><a href=\"/contacto\">Contacto</a></li>",
+          "  </ul>",
+          "</nav>"
+        ],
+        bugLineIndex: 3,
+        hint: "Busca el enlace que solo está marcado para la vista.",
+        fixes: [
+          "Añadir aria-current=\"page\" al enlace de Talleres",
+          "Cambiar <ul> por <ol>",
+          "Añadir title=\"Talleres\" al enlace"
+        ],
+        correctFixIndex: 0,
+        explanation: "class=\"activo\" solo cambia el color; aria-current=\"page\" es lo que comunica la página actual a la tecnología de apoyo."
+      },
+      lab: {
+        title: "Convierte un rastro de texto en migas de pan",
+        instruction: "Transforma este rastro con separadores de texto en unas migas de pan accesibles: <nav aria-label=\"Migas de pan\">, una <ol> con al menos tres <li> enlazados y aria-current=\"page\" en el último.",
+        initialCode: `<div class="migas">
+  <a href="/">Inicio</a> &gt;
+  <a href="/tienda">Tienda</a> &gt;
+  <a href="/tienda/cascos">Cascos</a>
+</div>`,
+        rules: [
+          { label: "Usa <nav> con aria-label", type: "attr", selector: "nav", attr: "aria-label" },
+          { label: "Los niveles están en una lista ordenada dentro del <nav>", type: "selector", selector: "nav ol" },
+          { label: "Hay al menos 3 <li> con enlace", type: "countAtLeast", selector: "nav ol li a", min: 3 },
+          { label: "La página actual lleva aria-current=\"page\"", type: "attr", selector: "nav a", attr: "aria-current", value: "page" },
+          { label: "Ya no quedan separadores dentro de un <div class=\"migas\">", type: "forbidSelector", selector: "div.migas" }
+        ],
+        hints: [
+          "Cambia el <div> por <nav aria-label=\"Migas de pan\"> y mete cada enlace en un <li> dentro de una <ol>.",
+          "Borra los &gt; y añade aria-current=\"page\" al último enlace."
+        ],
+        solution: `<nav aria-label="Migas de pan">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/tienda">Tienda</a></li>
+    <li><a href="/tienda/cascos" aria-current="page">Cascos</a></li>
+  </ol>
+</nav>`,
+        solutionNote: "La estructura ya comunica navegación, orden y página actual; los separadores se añadirían con CSS."
       }
     }
   },

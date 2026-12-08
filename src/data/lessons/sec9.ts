@@ -244,6 +244,12 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         text: "Añade siempre aria-labelledby apuntando al encabezado del <dialog> (o aria-label si no hay título visible) para que el lector de pantalla anuncie el propósito del modal nada más abrirse."
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        calloutTitle: "Compatibilidad",
+        text: "<dialog> y method=\"dialog\" funcionan en todos los navegadores modernos desde hace años. closedby es más reciente: lo soportan Chrome y Edge desde la versión 134 y Firefox desde la 141. Revisa su insignia Baseline en MDN antes de depender de él. Si un navegador no lo reconoce, el <dialog> sigue funcionando: solo pierde el cierre que configuraste, y un modal abierto con showModal() se seguirá cerrando con Esc."
       }
     ],
     summary: [
@@ -380,7 +386,8 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "ul",
         items: [
           "popover (o popover=\"auto\"): comportamiento estándar. Al abrirlo cierra otros popovers automáticos abiertos y se cierra solo al hacer clic fuera o pulsar Escape (light-dismiss).",
-          "popover=\"manual\": no cierra otros popovers ni se cierra al hacer clic fuera; resulta útil para notificaciones tipo toast o paneles persistentes que deben cerrarse explícitamente."
+          "popover=\"manual\": no cierra otros popovers ni se cierra al hacer clic fuera; resulta útil para notificaciones tipo toast o paneles persistentes que deben cerrarse explícitamente.",
+          "popover=\"hint\" (novedad, por ahora solo en Chromium): pensado para tooltips. Se cierra con clic fuera como auto, pero al abrirse no cierra los popovers auto que ya estén abiertos, así que puedes mostrar una pista sobre un menú desplegado."
         ]
       },
       { type: "h2", text: "2. Conectar botones con popovertarget y popovertargetaction" },
@@ -405,6 +412,12 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "tip",
         text: "El botón disparador debe apuntar exactamente al id del elemento que lleva popover. Si olvidas el atributo popover en el destino, el botón no abrirá nada."
+      },
+      {
+        type: "callout",
+        kind: "tip",
+        calloutTitle: "Compatibilidad y siguiente paso",
+        text: "popover (auto y manual) es Baseline desde 2024: funciona en Chrome, Edge, Firefox y Safari. popover=\"hint\" es más nuevo y conviene tratarlo como mejora progresiva. Por defecto el navegador centra los popovers en la pantalla; para pegarlos al botón que los abre se usa CSS Anchor Positioning (position-anchor y position-area), que ya es trabajo de CSS y no de HTML."
       }
     ],
     summary: [
@@ -433,6 +446,16 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
             options: ["\"close\"", "\"hide\"", "\"none\""],
             correctIndex: 1,
             explanation: "popovertargetaction acepta \"toggle\", \"show\" y \"hide\"."
+          },
+          {
+            prompt: "¿Qué diferencia a popover=\"hint\" de popover=\"auto\"?",
+            options: [
+              "hint bloquea el fondo como un modal",
+              "hint está pensado para tooltips y al abrirse no cierra los popovers auto que ya estaban abiertos",
+              "hint no se puede cerrar con Escape"
+            ],
+            correctIndex: 1,
+            explanation: "Un tooltip debe poder aparecer sobre un menú abierto sin cerrarlo; por eso hint no cierra los popovers auto. Aún es una novedad sin soporte en todos los navegadores."
           }
         ]
       },
@@ -540,7 +563,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         items: [
           "Para <dialog>: command=\"show-modal\" lo abre como modal en la capa superior; command=\"close\" lo cierra de inmediato; command=\"request-close\" solicita el cierre respetando closedby y el evento cancel.",
           "Para elementos [popover]: command=\"toggle-popover\", command=\"show-popover\" y command=\"hide-popover\" equivalen a usar popovertarget.",
-          "Comandos personalizados (--*): cualquier nombre que empiece por doble guion, como --toggle-popover o --rotar-vista, está reservado para comandos propios que puedes escuchar en JavaScript con el evento command sin chocar con futuros comandos estándar del navegador."
+          "Comandos personalizados (--*): cualquier nombre que empiece por doble guion, como --rotar-vista o --marcar-favorito, está reservado para comandos propios que puedes escuchar en JavaScript con el evento command sin chocar con futuros comandos estándar del navegador."
         ]
       },
       {
@@ -562,6 +585,12 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
         type: "callout",
         kind: "ojo",
         text: "Los atributos command y commandfor solo funcionan en elementos <button> (y nunca en <a> ni en <div>). Además, dentro de un <form>, recuerda usar type=\"button\" para que no envíe el formulario al pulsarse."
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        calloutTitle: "Compatibilidad",
+        text: "Invoker Commands llegó a los tres motores a finales de 2025: Chrome y Edge desde la versión 135, Firefox desde la 144 y Safari 26.2. En un navegador anterior el botón no hace nada, así que en acciones críticas (pagar, borrar o enviar datos) conserva un respaldo, como un enlace o un pequeño script, mientras tu público use versiones antiguas."
       }
     ],
     summary: [
@@ -586,7 +615,7 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
             explanation: "Se necesita un <button> con commandfor apuntando al id del <dialog> y command=\"show-modal\"."
           },
           {
-            prompt: "¿Para qué reserva la especificación los comandos que empiezan con doble guion (--), como --toggle-popover?",
+            prompt: "¿Para qué reserva la especificación los comandos que empiezan con doble guion (--), como --rotar-vista?",
             options: [
               "Para comandos obsoletos de Internet Explorer",
               "Para comandos personalizados definidos por el autor mediante el evento command",
@@ -697,6 +726,12 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
   <h2>Condiciones de garantía extendida</h2>
   <p>Cubre fallos eléctricos y baterías durante 36 meses.</p>
 </section>`
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        calloutTitle: "Compatibilidad",
+        text: "inert es Baseline desde 2023. hidden=\"until-found\" funciona en Chrome y Edge desde 2022 y en Firefox desde la versión 139. En un navegador sin soporte, el bloque se comporta como un hidden normal: queda oculto y la búsqueda en página no lo encuentra. No escondas ahí información imprescindible sin otra forma de llegar a ella, como un <details> o un enlace."
       }
     ],
     summary: [
@@ -729,6 +764,16 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
             ],
             correctIndex: 0,
             explanation: "hidden=\"until-found\" mantiene el texto indexable por la búsqueda en página del navegador."
+          },
+          {
+            prompt: "¿Qué ocurre con un bloque hidden=\"until-found\" en un navegador que no soporta ese valor?",
+            options: [
+              "Se muestra siempre visible",
+              "Se comporta como hidden: queda oculto y Ctrl+F no lo encuentra",
+              "El navegador muestra un error y no carga la página"
+            ],
+            correctIndex: 1,
+            explanation: "Un valor desconocido de hidden equivale a hidden normal. Por eso no conviene esconder ahí contenido imprescindible sin un camino alternativo."
           }
         ]
       },
@@ -820,13 +865,13 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
       { type: "h2", text: "3. El <select> moderno y personalizable" },
       {
         type: "p",
-        text: "El elemento <select> también ha evolucionado en HTML Living Standard y Baseline 2025 para superar las limitaciones históricas de diseño sin perder accesibilidad nativa:"
+        text: "El elemento <select> también ha evolucionado para superar sus limitaciones históricas de diseño sin perder accesibilidad nativa. Ojo: estas dos novedades no tienen el mismo soporte en los navegadores."
       },
       {
         type: "ul",
         items: [
-          "Separadores nativos con <hr>: puedes colocar <hr> directamente entre <option> o <optgroup> para dividir bloques visualmente.",
-          "<select> personalizable (con CSS appearance: base-select): permite incluir un <button><selectedcontent></selectedcontent></button> para controlar el botón disparador y colocar iconos o subtítulos dentro de cada <option>, manteniendo navegación por teclado y envío en <form>."
+          "Separadores nativos con <hr>: puedes colocar <hr> directamente entre <option> o <optgroup> para dividir bloques visualmente. Funciona hoy en los navegadores principales.",
+          "<select> personalizable (con CSS appearance: base-select, por ahora solo en navegadores Chromium como Chrome y Edge 135 o posteriores): permite incluir un <button><selectedcontent></selectedcontent></button> para controlar el botón disparador y colocar iconos o subtítulos dentro de cada <option>, manteniendo navegación por teclado y envío en <form>."
         ]
       },
       {
@@ -840,13 +885,19 @@ export const SEC9_LESSONS: Record<string, LessonContent> = {
   <hr>
   <option value="otro">Otro país</option>
 </select>`
+      },
+      {
+        type: "callout",
+        kind: "ojo",
+        calloutTitle: "Mejora progresiva, no Baseline",
+        text: "El <select> personalizable todavía no es Baseline: Firefox y Safari aún no lo incorporan. Úsalo como mejora progresiva: un navegador sin soporte descarta el <button> y el <selectedcontent> al leer el HTML y muestra el <select> clásico, que sigue funcionando con teclado y enviándose en el formulario. Consulta su insignia en MDN antes de depender de él."
       }
     ],
     summary: [
       "contenteditable=\"plaintext-only\" habilita edición en línea evitando que se pegue HTML no deseado.",
       "spellcheck=\"false\" evita marcas ortográficas en campos técnicos o código.",
       "draggable=\"true\" permite arrastrar elementos distintos de <a> e <img>.",
-      "<select> moderno admite <hr> como separador nativo y, con appearance: base-select, <button><selectedcontent></selectedcontent></button> y opciones enriquecidas."
+      "<select> moderno admite <hr> como separador nativo y, con appearance: base-select (por ahora solo en Chromium), <button><selectedcontent></selectedcontent></button> y opciones enriquecidas."
     ],
     exercises: {
       topicId: "html-interactivo-declarativo/edicion-arrastre-y-select-moderno",

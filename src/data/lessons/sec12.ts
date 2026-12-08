@@ -4,12 +4,12 @@ export const SEC12_LESSONS: Record<string, LessonContent> = {
   "estandares-legado-y-futuro/tolerancia-del-parser-vs-validez": {
     lead: "HTML casi nunca detiene la pantalla con un error de sintaxis: el navegador repara tu código roto en silencio, pero esa amabilidad esconde trampas en CSS, JavaScript y accesibilidad.",
     blocks: [
-      { type: "h2", text: "Por qué el navegador «perdona» casi todo en HTML" },
+      { type: "h2", text: "1. Por qué el navegador «perdona» casi todo en HTML" },
       {
         type: "p",
         text: "En lenguajes estrictos como XML o JavaScript, una etiqueta sin cerrar o un paréntesis olvidado detiene la ejecución. En cambio, la especificación HTML5 (WHATWG) definió reglas exactas de recuperación de errores para que los sitios antiguos no dejaran de verse y todos los navegadores construyeran el mismo árbol DOM ante código defectuoso."
       },
-      { type: "h2", text: "Que se vea bien no significa que sea válido" },
+      { type: "h2", text: "2. Que se vea bien no significa que sea válido" },
       {
         type: "p",
         text: "Cuando anidas elementos prohibidos (como un <button> dentro de un <a>, o un <div> directo dentro de <ul>) o cruzas etiquetas (<b><i>texto</b></i>), el parser mueve nodos de sitio o crea etiquetas vacías por detrás. Las consecuencias aparecen cuando menos lo esperas:"
@@ -149,12 +149,12 @@ export const SEC12_LESSONS: Record<string, LessonContent> = {
   "estandares-legado-y-futuro/museo-html-obsoleto": {
     lead: "Los navegadores aún entienden reliquias de los años noventa por compatibilidad histórica, pero usar etiquetas obsoletas rompe la accesibilidad, el móvil y la separación de capas.",
     blocks: [
-      { type: "h2", text: "Por qué quedaron obsoletas estas etiquetas" },
+      { type: "h2", text: "1. Por qué quedaron obsoletas estas etiquetas" },
       {
         type: "p",
         text: "En los primeros años de la web no existía CSS maduro, así que HTML cargó con tareas visuales como centrar texto, elegir colores o mover letreros. Cuando CSS asumió la presentación y se priorizó la accesibilidad en múltiples pantallas, el estándar declaró obsoletas esas piezas."
       },
-      { type: "h2", text: "Piezas de museo y su reemplazo actual" },
+      { type: "h2", text: "2. Piezas de museo y su reemplazo actual" },
       {
         type: "ul",
         items: [
@@ -275,7 +275,7 @@ export const SEC12_LESSONS: Record<string, LessonContent> = {
   "estandares-legado-y-futuro/evolucion-whatwg-y-siguiente-paso": {
     lead: "HTML no se congeló en 2014: sigue evolucionando cada año bajo WHATWG y Baseline, y ahora tienes la base sólida para dar el salto hacia CSS y JavaScript.",
     blocks: [
-      { type: "h2", text: "HTML Living Standard y Baseline: cómo mantenerte al día" },
+      { type: "h2", text: "1. HTML Living Standard y Baseline: cómo mantenerte al día" },
       {
         type: "p",
         text: "El estándar vive en html.spec.whatwg.org como un documento continuo. En lugar de esperar años por una versión llamada «HTML6», las novedades (como <search>, popover, commandfor o <details name>) llegan conforme los principales navegadores las implementan."
@@ -284,7 +284,7 @@ export const SEC12_LESSONS: Record<string, LessonContent> = {
         type: "p",
         text: "Para decidir si una novedad ya es segura en producción, mira la insignia Baseline en MDN: cuando una característica es Baseline Newly o Widely available, funciona de forma estable en Chrome, Edge, Firefox y Safari."
       },
-      { type: "h2", text: "La tríada web: qué sigue después de HTML" },
+      { type: "h2", text: "2. La tríada web: qué sigue después de HTML" },
       {
         type: "ul",
         items: [

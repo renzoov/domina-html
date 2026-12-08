@@ -285,7 +285,7 @@ export const SECTIONS: SectionMeta[] = [
     number: 4,
     slug: "enlaces-y-navegacion",
     title: "Enlaces y navegación",
-    description: "Rutas, fragmentos, descargas, seguridad en pestañas nuevas y enlaces de salto accesibles.",
+    description: "Rutas, fragmentos, descargas, seguridad en pestañas nuevas, skip links, menús y migas de pan.",
     topics: [
       {
         slug: "etiqueta-a-y-rutas",
@@ -314,6 +314,17 @@ export const SECTIONS: SectionMeta[] = [
         minutes: 7,
         exercises: 4,
         published: true,
+        badge: "A11y"
+      },
+      {
+        slug: "menus-migas-y-fragmentos",
+        sectionSlug: "enlaces-y-navegacion",
+        title: "Menús, migas de pan y enlaces a fragmentos de texto (#:~:text=)",
+        summary: "Marca la página actual con aria-current, construye migas de pan accesibles y enlaza a una frase concreta.",
+        minutes: 8,
+        exercises: 4,
+        published: true,
+        hasVisor: true,
         badge: "A11y"
       },
       {
@@ -744,7 +755,7 @@ export const SECTIONS: SectionMeta[] = [
     number: 10,
     slug: "accesibilidad-desde-html",
     title: "Accesibilidad (a11y) desde el HTML",
-    description: "Árbol de accesibilidad, foco por teclado, reglas de WAI-ARIA y auditoría de marcado.",
+    description: "Árbol de accesibilidad, foco por teclado, reglas de WAI-ARIA y auditoría con lector de pantalla.",
     topics: [
       {
         slug: "el-arbol-de-accesibilidad",
@@ -782,6 +793,17 @@ export const SECTIONS: SectionMeta[] = [
         sectionSlug: "accesibilidad-desde-html",
         title: "Atributos ARIA clave (aria-label, aria-labelledby, aria-live, aria-expanded)",
         summary: "Los pocos atributos ARIA que de verdad necesitas conocer junto al HTML.",
+        minutes: 9,
+        exercises: 4,
+        published: true,
+        hasVisor: true,
+        badge: "A11y"
+      },
+      {
+        slug: "probar-con-teclado-y-lector-de-pantalla",
+        sectionSlug: "accesibilidad-desde-html",
+        title: "Prueba tu HTML con teclado y lector de pantalla (NVDA y VoiceOver)",
+        summary: "Una auditoría manual de diez minutos: foco, orden, encabezados, landmarks y nombres accesibles.",
         minutes: 9,
         exercises: 4,
         published: true,
