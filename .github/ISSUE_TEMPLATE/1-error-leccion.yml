@@ -1,0 +1,45 @@
+name: Error en una lección o ejercicio
+description: Algo está mal explicado, un ejemplo no hace lo que dice o un ejercicio no se puede resolver.
+title: "[Lección] "
+labels: ["contenido"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por avisar! Cada reporte ayuda a que el curso sea mejor para todos.
+        Si llegaste desde el enlace al final de una lección o de una guía de proyecto, la página ya viene completada.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: La dirección de la lección, del reto o de la guía de proyecto donde viste el problema.
+      placeholder: https://domina-html.pages.dev/formularios-modernos/validacion-nativa-sin-js
+    validations:
+      required: true
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde está el problema?
+      options:
+        - En el texto de la lección
+        - En un ejemplo de código
+        - En el visor DOM y A11y
+        - En un ejercicio (Autoevaluación, Ordenar, Detective o Laboratorio)
+        - En un reto de marcado
+        - En una guía de proyecto (pasos, pistas, solución o archivos zip)
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué está mal?
+      description: Si es un ejercicio, di cuál (su título) y qué respondiste o escribiste.
+      placeholder: En el Laboratorio «Convierte un rastro de texto en migas de pan», mi código ya tiene aria-current="page", pero esa regla sigue en rojo.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué esperabas?
+      description: Opcional. Si sabes cuál sería lo correcto, cuéntalo.

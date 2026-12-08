@@ -5,6 +5,7 @@ import Sidebar from "../components/Sidebar.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import BrandMark from "../components/BrandMark.astro";
 import BotonProyectos from "../components/BotonProyectos.astro";
+import { REPO, REPORTAR } from "../data/sitio";
 
 interface Props {
   title: string;
@@ -122,7 +123,7 @@ const isProyectos = currentPath.startsWith("/proyectos");
               <span class="author-handle">@renzoov</span>
               <a
                 class="github-repo-link"
-                href="https://github.com/renzoov/domina-html"
+                href={REPO}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Código del repositorio en GitHub (se abre en otra pestaña)"
@@ -138,6 +139,7 @@ const isProyectos = currentPath.startsWith("/proyectos");
             <a href="/temario">Temario completo</a>
             <a href="/glosario">Glosario HTML5</a>
             <a href="/proyectos">Proyectos</a>
+            <a href={REPORTAR} target="_blank" rel="noopener noreferrer">Reportar un problema<span class="sr-only"> (se abre en otra pestaña, en GitHub)</span></a>
           </div>
         </footer>
       </div>

@@ -5,6 +5,7 @@ import PracticeSuite, { type LessonExercises } from "../components/PracticeSuite
 import Callout from "../components/Callout.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import { topicUrl, type SectionMeta, type TopicMeta } from "../data/curriculum";
+import { reportarLeccion } from "../data/sitio";
 
 export interface LessonBlock {
   type: "h2" | "h3" | "p" | "ul" | "code" | "callout";
@@ -35,6 +36,7 @@ interface Props {
 }
 
 const { section, topic, indexInSection, prev, next, content } = Astro.props;
+const urlReporte = reportarLeccion(topicUrl(topic), topic.isChallenge ? `${section.title} · ${topic.title}` : topic.title, topic.isChallenge ? "Reto" : "Lección");
 ---
 
 <BaseLayout title={`${topic.title} · domina-html`} description={topic.summary}>
@@ -129,6 +131,12 @@ const { section, topic, indexInSection, prev, next, content } = Astro.props;
           </a>
         )}
       </nav>
+
+      <p class="reporte">
+        ¿Viste un error {topic.isChallenge ? "en este reto" : "en esta lección"}?{" "}
+        <a href={urlReporte} target="_blank" rel="noopener noreferrer">Avísame en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>{" "}
+        y lo corrijo.
+      </p>
     </article>
 
     <aside class="lesson-practice-rail" aria-label="Panel lateral de práctica">
@@ -138,6 +146,28 @@ const { section, topic, indexInSection, prev, next, content } = Astro.props;
 </BaseLayout>
 
 <style>
+
+  .reporte {
+    margin: 1.75rem 0 0;
+    padding-top: 1rem;
+    border-top: 1.5px dashed var(--border-soft);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .reporte a {
+    color: var(--ink-strong);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--border-soft);
+    text-underline-offset: 3px;
+  }
+
+  .reporte a:hover,
+  .reporte a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
   .lesson-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(380px, 30vw, 520px);
