@@ -12,13 +12,15 @@ interface Props {
   description?: string;
   hideSidebar?: boolean;
   backLink?: { href: string; label: string };
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Aprende HTML5 moderno en español, paso a paso, viendo su estructura real en el árbol DOM y practicando en vivo.",
   hideSidebar = false,
-  backLink = { href: "/", label: "Volver al curso" }
+  backLink = { href: "/", label: "Volver al curso" },
+  noindex = false
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -33,6 +35,7 @@ const isProyectos = currentPath.startsWith("/proyectos");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#E3D9C3" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
