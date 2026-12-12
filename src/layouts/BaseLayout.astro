@@ -256,6 +256,13 @@ const isProyectos = currentPath.startsWith("/proyectos");
           badge.classList.toggle("done", isDone);
           if (isDone) doneTopics++;
         });
+        document.querySelectorAll("[data-sec-count]").forEach((counter) => {
+          const ids = (counter.getAttribute("data-sec-count") || "").split(" ").filter(Boolean);
+          const done = ids.filter((id) => solved[id] && solved[id].completed).length;
+          const doneEl = counter.querySelector("[data-sec-done]");
+          if (doneEl) doneEl.textContent = String(done);
+          counter.classList.toggle("is-complete", ids.length > 0 && done === ids.length);
+        });
         const pill = document.querySelector("[data-sidebar-progress]");
         if (pill) {
           pill.textContent = `${doneTopics} ${doneTopics === 1 ? "resuelto" : "resueltos"}`;

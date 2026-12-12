@@ -72,7 +72,11 @@ const normalizedPath = currentPath.replace(/\/$/, "") || "/";
           <summary class="sec-summary">
             <span class="sec-num">{String(sec.number).padStart(2, "0")}</span>
             <span class="sec-title">{sec.title}</span>
-            <span class="sec-count">{publishedCount}/{sec.topics.length}</span>
+            <span
+              class="sec-count"
+              data-sec-count={sec.topics.filter((t) => t.published).map((t) => `${t.sectionSlug}/${t.slug}`).join(" ")}
+              title={`Lecciones completadas de ${publishedCount}`}
+            ><span data-sec-done>0</span>/{publishedCount}</span>
           </summary>
           <ul class="topic-list">
             {sec.topics.map((t) => {
@@ -340,6 +344,11 @@ const normalizedPath = currentPath.replace(/\/$/, "") || "/";
     font-size: 0.76rem;
     color: var(--ink-muted);
     flex-shrink: 0;
+  }
+
+  .sec-count.is-complete {
+    color: var(--ok);
+    font-weight: 700;
   }
 
   .topic-list {

@@ -327,7 +327,7 @@ const tabs = [
   </div>
 
   <footer class="practice-footer">
-    <p class="practice-foot-note">Resuelve los 4 retos para marcar la lección como completada.</p>
+    <p class="practice-foot-note">Al resolver los 4 retos la lección se marca como completada.</p>
     <div class="foot-bars" aria-hidden="true">
       {tabs.map((t, i) => (
         <span class:list={["foot-bar", { active: i === 0 }]} data-foot-bar={t.key}></span>
@@ -351,9 +351,13 @@ const tabs = [
 
   function saveTopicState(topicId, state) {
     const all = loadProgress();
+    const prev = all[topicId] || {};
+    const isAll = (x) => Boolean(x.quiz && x.order && x.detective && x.lab);
+    // Resolver los 4 retos marca la lección; después manda el check manual del final de la lección.
     all[topicId] = {
+      ...prev,
       ...state,
-      completed: Boolean(state.quiz && state.order && state.detective && state.lab),
+      completed: isAll(state) && !isAll(prev) ? true : Boolean(prev.completed),
       updatedAt: new Date().toISOString()
     };
     try {
